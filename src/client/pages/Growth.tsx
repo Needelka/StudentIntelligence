@@ -20,7 +20,7 @@ const blank = (): Draft => ({ kind: "project", title: "", organization: "", date
 export function Growth() {
   const { t, lang, date } = useI18n();
   const toast = useToast();
-  const res = useAsync(() => get<{ achievements: Achievement[]; goals: Goal[]; insights: GrowthInsights }>("/growth"), []);
+  const res = useAsync(() => get<{ achievements: Achievement[]; goals: Goal[]; insights: GrowthInsights }>("/growth"), [], "growth");
   const [editing, setEditing] = useState<{ id: number | null; d: Draft } | null>(null);
   const [filter, setFilter] = useState<AchievementKind | "all">("all");
   const [busy, setBusy] = useState(false);

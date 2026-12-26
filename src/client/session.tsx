@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Profile, SystemStatus } from "../shared/schema";
-import { del, get, post } from "./lib";
+import { del, forget, get, post } from "./lib";
 
 interface SessionCtx {
   profile: Profile | null;
@@ -36,10 +36,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const startGuest = useCallback(async () => setProfile((await post<{ profile: Profile }>("/session/guest")).profile), []);
   const logout = useCallback(async () => {
     await post("/session/logout");
+    forget();
     setProfile(null);
   }, []);
   const deleteAccount = useCallback(async () => {
     await del("/account");
+    forget();
     setProfile(null);
   }, []);
 

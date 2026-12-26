@@ -10,8 +10,8 @@ const FINAL: ApplicationStatus[] = ["submitted", "interview", "accepted", "rejec
 export function Plan() {
   const { t, date } = useI18n();
   const toast = useToast();
-  const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), []);
-  const opps = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?status=all"), []);
+  const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), [], "apps");
+  const opps = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?status=all"), [], "opps");
   const [removeId, setRemoveId] = useState<number | null>(null);
   const [adding, setAdding] = useState(false);
 

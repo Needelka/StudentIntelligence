@@ -46,9 +46,12 @@ export const del = <T,>(url: string) => api<T>("DELETE", url);
 
 /* ───────────── hooks ───────────── */
 
-export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {
+const memo = new Map<string, unknown>();
+export const forget = () => memo.clear();
+
+export function useAsync<T>(fn: () => Promise<T>, deps: unknown[], key?: string) {
   const [state, setState] = useState<{ data: T | null; error: ApiError | null; loading: boolean }>({
-    data: null,
+    data: key ? ((memo.get(`${apiLang}:${key}`) as T | undefined) ?? null) : null,
     error: null,
     loading: true,
   });
@@ -57,7 +60,11 @@ export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {
     const my = ++seq.current;
     setState((s) => ({ ...s, loading: true, error: null }));
     fn().then(
-      (data) => seq.current === my && setState({ data, error: null, loading: false }),
+      (data) => {
+        if (seq.current !== my) return;
+        if (key) memo.set(`${apiLang}:${key}`, data);
+        setState({ data, error: null, loading: false });
+      },
       (e) => seq.current === my && setState({ data: null, error: e instanceof ApiError ? e : new ApiError(0, "error", String(e?.message ?? e)), loading: false }),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps

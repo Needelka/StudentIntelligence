@@ -12,8 +12,8 @@ export function Essays() {
   const { t, date } = useI18n();
   const nav = useNavigate();
   const toast = useToast();
-  const list = useAsync(() => get<{ essays: Essay[] }>("/essays"), []);
-  const opps = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?status=all"), []);
+  const list = useAsync(() => get<{ essays: Essay[] }>("/essays"), [], "essays");
+  const opps = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?status=all"), [], "opps");
   const [sp] = useSearchParams();
   const [creating, setCreating] = useState(sp.get("new") === "1");
   const [title, setTitle] = useState("");

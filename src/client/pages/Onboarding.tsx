@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ACHIEVEMENT_KINDS, INTERESTS, type AchievementKind, type Interest, type Profile } from "../../shared/schema";
 import { ISO_COUNTRIES, countryName, interestLabel } from "../../shared/labels";
 import { Field, Icon, Spinner, TagInput, BrandMark, ErrorNote } from "../components/ui";
+import { HeroLines } from "../components/HeroLines";
 import { useI18n } from "../i18n";
 import { post, put, cx } from "../lib";
 import { useSession } from "../session";
@@ -120,6 +121,9 @@ export function Onboarding() {
 
   return (
     <div className="shell dz dz-solo">
+    <div className="dz-bg" aria-hidden>
+      <HeroLines />
+    </div>
     <div className="page" style={{ maxWidth: 760 }}>
       <div className="dz-meter">
         <BrandMark />

@@ -22,9 +22,12 @@ function Gate() {
   const { pathname } = useLocation();
   const { loading } = useSession();
   const [done, setDone] = useState("");
+  const { profile } = useSession();
+  // signed in and already loaded once: tabs switch at once, no loading screen
+  const quiet = !!profile && done !== "";
   return (
-    <Booted.Provider value={done === pathname}>
-      <PageBoot page={pathname} ready={!loading} onDone={setDone} />
+    <Booted.Provider value={quiet || done === pathname}>
+      {!quiet && <PageBoot page={pathname} ready={!loading} onDone={setDone} />}
       <Pages />
     </Booted.Provider>
   );

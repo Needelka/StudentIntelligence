@@ -15,13 +15,13 @@ export function Overview() {
   const { status } = useSession();
   const toast = useToast();
 
-  const next = useAsync(() => get<NextMoveResponse>("/next-move"), []);
-  const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), []);
-  const growth = useAsync(() => get<{ achievements: Achievement[] }>("/growth"), []);
-  const opps = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?status=all"), []);
+  const next = useAsync(() => get<NextMoveResponse>("/next-move"), [], "next");
+  const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), [], "apps");
+  const growth = useAsync(() => get<{ achievements: Achievement[] }>("/growth"), [], "growth");
+  const opps = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?status=all"), [], "opps");
 
   const byId = useMemo(() => Object.fromEntries((opps.data?.items ?? []).map((i) => [i.opportunity.id, i])), [opps.data]);
-  const essays = useAsync(() => get<{ essays: Essay[] }>("/essays"), []);
+  const essays = useAsync(() => get<{ essays: Essay[] }>("/essays"), [], "essays");
   const [adding, setAdding] = useState<string | null>(null);
 
   const addToPlan = async (id: string) => {

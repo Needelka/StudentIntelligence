@@ -6,7 +6,11 @@ import { ApiError, cx } from "../lib";
 /* ───────────── icons (hand-drawn set, 1.6 stroke) ───────────── */
 
 const PATHS: Record<string, string> = {
-  home: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
+  home: "M4 4h7v7H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 13h7v7H4z",
+  bell: "M6 17v-6a6 6 0 0112 0v6l2 1H4zM10 21h4",
+  gear: "M12 9a3 3 0 100 6 3 3 0 000-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2",
+  map: "M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14",
+  download: "M12 4v11M7 11l5 5 5-5M5 20h14",
   chat: "M4 5h16v11H11l-5 4v-4H4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01",
   compass: "M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z",
   pen: "M4 20l1-5L16 4l4 4L9 19zM13 7l4 4",
