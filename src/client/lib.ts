@@ -35,6 +35,8 @@ export async function api<T>(method: string, url: string, body?: unknown): Promi
   } catch {
     /* empty body */
   }
+  // the server no longer knows this browser: drop to the signed-out state instead of showing errors
+  if (res.status === 401 && data?.error === "no_session") window.dispatchEvent(new Event("session-lost"));
   if (!res.ok) throw new ApiError(res.status, data?.error ?? "error", data?.message ?? `Request failed (${res.status})`);
   return data as T;
 }

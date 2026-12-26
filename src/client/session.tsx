@@ -33,6 +33,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    const lost = () => {
+      forget();
+      setProfile(null);
+    };
+    window.addEventListener("session-lost", lost);
+    return () => window.removeEventListener("session-lost", lost);
+  }, []);
+
   const startGuest = useCallback(async () => setProfile((await post<{ profile: Profile }>("/session/guest")).profile), []);
   const logout = useCallback(async () => {
     await post("/session/logout");
