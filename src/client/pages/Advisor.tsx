@@ -86,20 +86,10 @@ export function Advisor() {
           <h1 className="h1">{t("adv.setup.h")}</h1>
         </div>
         <div className="setup">
-          <p className="serif" style={{ fontSize: 20, lineHeight: 1.45, maxWidth: "52ch" }}>
-            {t("adv.setup.b")}
-          </p>
-          <pre className="mono" style={{ margin: "22px 0" }}>{`cp .env.example .env
-# ${t("adv.setup.edit")}
-GROQ_API_KEY=gsk_...        # or ANTHROPIC_API_KEY=sk-ant-...
-npm run dev`}</pre>
-          <p className="hint">{t("adv.setup.fallback")}</p>
+          <p>{t("adv.setup.b")}</p>
           <div className="row" style={{ marginTop: 18 }}>
             <Link className="btn" to="/opportunities">
               {t("nav.opportunities")}
-            </Link>
-            <Link className="btn btn-quiet" to="/">
-              {t("nav.overview")}
             </Link>
           </div>
         </div>

@@ -21,7 +21,7 @@ export const en: Record<string, string> = {
   "cmd.newEssay": "Start a new essay",
   "cmd.placeholder": "Type a page, an action or an opportunity…",
   "cmd.none": "Nothing matches",
-  "demo.bar": "Demo account.",
+  "demo.bar": "Demo data",
   "demo.bar2": "Everything under this profile — name, achievements, essay — is invented sample data, not a real student.",
   "demo.leave": "Leave demo",
   "foot.data": "{n} records, every record hand-checked against its official source, last check {date}",
@@ -251,7 +251,7 @@ export const en: Record<string, string> = {
   "z.s.2b": "Published criteria only. Unknown stays unknown.",
   "z.s.2n": "Every record shows its source and check date.",
   "z.s.3h": "Get your next move",
-  "z.s.3b": "A short plan and a second pair of eyes on your essay.",
+  "z.s.3b": "A short plan with your next step.",
   "z.s.3n": "It does the sorting. You do the applying.",
   "z.s.ex": "Example",
   "z.s.real": "Real record",
@@ -747,8 +747,8 @@ export const en: Record<string, string> = {
   "adv.clear.t": "Clear the conversation?",
   "adv.clear.b": "This deletes the chat history. Your profile and records stay.",
   "adv.cleared": "Conversation cleared",
-  "adv.setup.h": "The advisor needs an API key.",
-  "adv.setup.b": "This server has no AI key configured, so the advisor, essay feedback and AI framing are switched off. Nothing is faked in their place.",
+  "adv.setup.h": "The advisor is off for now.",
+  "adv.setup.b": "Everything else works.",
   "adv.setup.edit": "put your key here, then restart",
   "adv.setup.fallback": "Everything else works without it: opportunities, the eligibility checker, Next Move ranking, the plan tracker, growth and the essay editor.",
 
@@ -876,7 +876,7 @@ export const en: Record<string, string> = {
   "ed.brief.created": "Started {d}",
 
   /* growth */
-  "g.h": "What you have actually done.",
+  "g.h": "Growth",
   "g.lede": "A plain record of projects, competitions, awards and skills. Insights come from this record only — no scores, no invented ratings.",
   "g.record": "Record",
   "g.add": "Add entry",
@@ -895,7 +895,7 @@ export const en: Record<string, string> = {
   "g.evidenceLink": "evidence",
   "g.noEvidence": "no evidence link",
   "g.empty.t": "Your record is empty",
-  "g.empty.b": "Add one real thing you have done. It helps the matching and gives your essays something true to build on.",
+  "g.empty.b": "Add one real thing you have done.",
   "g.del.t": "Delete this entry?",
   "g.del.b": "It will be removed from your record.",
   "g.insights": "Insights",
@@ -915,7 +915,7 @@ export const en: Record<string, string> = {
   "g.goals.date": "Target date",
 
   /* plan */
-  "pl.h": "Applications in motion.",
+  "pl.h": "My plan",
   "pl.lede": "Status, deadlines, documents and tasks for everything you are applying to. Starter tasks come only from the organiser's published requirements.",
   "pl.upcoming": "Coming up",
   "pl.apps": "Applications",
@@ -937,7 +937,7 @@ export const en: Record<string, string> = {
   "pl.remove.b": "Its tasks, documents and notes are deleted. The opportunity itself stays in the database.",
 
   /* profile */
-  "pf.h": "Your profile.",
+  "pf.h": "Profile",
   "pf.lede": "Everything the matching and the advisor know about you. Empty is fine; we mark those checks as unknown.",
   "pf.demo": "This is the demo student — invented sample data. Edit freely; sign out to leave it behind.",
   "pf.basics": "About you",
@@ -957,7 +957,7 @@ export const en: Record<string, string> = {
   "pf.signout.hint": "Signing out does not delete anything on the server, but without the cookie you cannot get back in. Delete removes everything permanently.",
   "pf.delete": "Delete all my data",
   "pf.delete.t": "Delete everything?",
-  "pf.delete.b": "Profile, record, plan, essays and chat are removed permanently. This cannot be undone.",
+  "pf.delete.b": "Profile, record, plan and chat are removed permanently. This cannot be undone.",
 
   /* roadmap */
   "rm.h": "What is not built yet.",
@@ -1035,7 +1035,7 @@ export const en: Record<string, string> = {
   "au.59": "Find programmes that fit you",
   "au.60": "and apply in time.",
   "z.cta2": "See how it works",
-  "dz.home": "My path",
+  "dz.home": "Home",
   "dz.next": "Your next step",
   "dz.start": "Start here",
   "dz.done": "Done",
@@ -1068,4 +1068,12 @@ export const en: Record<string, string> = {
   "dz.org": "Organiser",
   "dz.checked": "Checked on",
   "dz.what": "What next?",
+  "dz.todo": "Not filled",
+  "dz.fill": "Fill in",
+  "dz.fits": "{n} fit you",
+  "dz.choose": "Choose",
+  "dz.inplan": "{n} in plan",
+  "dz.open": "Open",
+  "dz.tab.fit": "For you",
+  "dz.checklist": "Checklist and documents",
 };

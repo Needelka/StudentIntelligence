@@ -5,7 +5,6 @@ import { ToastProvider } from "./components/ui";
 import { I18nProvider, pathLang, useI18n } from "./i18n";
 import { SessionProvider, useSession } from "./session";
 import { Advisor } from "./pages/Advisor";
-import { EssayEditor, Essays } from "./pages/Essays";
 import { Growth } from "./pages/Growth";
 import { Onboarding } from "./pages/Onboarding";
 import { OpportunityDetail } from "./pages/OpportunityDetail";
@@ -61,8 +60,6 @@ function Pages() {
         <Route path="advisor" element={<Advisor />} />
         <Route path="opportunities" element={<Opportunities />} />
         <Route path="opportunities/:id" element={<OpportunityDetail />} />
-        <Route path="essays" element={<Essays />} />
-        <Route path="essays/:id" element={<EssayEditor />} />
         <Route path="growth" element={<Growth />} />
         <Route path="plan" element={<Plan />} />
         <Route path="profile" element={<Profile />} />

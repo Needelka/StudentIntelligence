@@ -127,3 +127,5 @@ Build command `npm install && npm run build`, start command `npm start` (with `N
 ## App interface (after sign-in)
 
 Side menu (bottom bar on phones), a seven-step path on the home screen that fills in from the student's own records, and a stats column. The landing page no longer has a demo button; the labelled demo session is still available through `POST /api/session/demo`.
+
+Essay Lab was removed from the interface (its API endpoints remain). Home shows three steps: profile, opportunities, plan.

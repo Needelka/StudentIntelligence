@@ -31,8 +31,8 @@ const part = (t: number, a: number, b: number) => ease(Math.min(1, Math.max(0, (
 const scrollAt = (ms: number) => 0.55 * part(ms, 1200, 2050) + 0.45 * part(ms, 2300, 3150);
 const TABS = ["t1", "t2", "t4"] as const;
 const CAPS = [1, 2, 4];
-const SIDE = ["nav.overview", "nav.advisor", "nav.opportunities", "nav.essays", "nav.growth", "nav.plan"];
-const SIDE_ON = [0, 2, 5];
+const SIDE = ["nav.overview", "nav.advisor", "nav.opportunities", "nav.growth", "nav.plan"];
+const SIDE_ON = [0, 2, 4];
 
 /** A 21 second scripted tour of the real UI: three stages of 7 s, a moving cursor, a timeline underneath. */
 export function Demo() {

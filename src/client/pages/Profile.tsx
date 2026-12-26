@@ -96,12 +96,6 @@ export function Profile() {
         <p className="lede">{t("pf.lede")}</p>
       </div>
 
-      {p.isDemo && (
-        <div className="banner warn" style={{ marginBottom: 28 }}>
-          <div>{t("pf.demo")}</div>
-        </div>
-      )}
-
       <Section n="01" label={t("pf.basics")}>
         <form
           className="form-grid"
@@ -164,20 +158,6 @@ export function Profile() {
             {dirty && <span className="mono muted small">{t("ed.dirty")}</span>}
           </div>
         </form>
-      </Section>
-
-      <Section n="02" label={t("pf.system")}>
-        <dl className="kv">
-          <dt>{t("pf.ai")}</dt>
-          <dd>{status?.ai.configured ? `${t("pf.ai.on")}, ${status.ai.model}` : t("pf.ai.off")}</dd>
-          <dt>{t("pf.data")}</dt>
-          <dd>{status ? t("foot.data", { n: status.opportunityCount, date: status.dataVerifiedOn }) : "—"}</dd>
-          <dt>{t("pf.account")}</dt>
-          <dd>{p.isDemo ? t("pf.account.demo") : t("pf.account.guest")}</dd>
-        </dl>
-        <p className="hint" style={{ marginTop: 14, maxWidth: "64ch" }}>
-          {t("pf.storage")}
-        </p>
       </Section>
 
       <Section n="03" label={t("pf.yourdata")}>

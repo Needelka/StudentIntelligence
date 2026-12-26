@@ -4860,3 +4860,44 @@ html:has(.shell.dz), body:has(.shell.dz) { background: #000; }
 .shell.dz .dz-link.open { background: transparent; }
 @media (max-width: 1100px) { .shell.dz .dz-link.open { background: linear-gradient(90deg, rgba(111, 151, 255, .24), rgba(111, 151, 255, .08)); border-color: rgba(111, 151, 255, .45); color: #fff; } }
 @media (max-width: 1000px) { .dz-bg .hx-lines { display: none; } }
+
+/* ── r28: less on screen: no ledes, no side notes; home is three steps ── */
+.shell.dz .page-head .lede, .shell.dz .page-head .eyebrow { display: none; }
+.shell.dz .page-head { padding-bottom: 16px; }
+.shell.dz .dz-start { max-width: 980px; padding-top: clamp(32px, 9vh, 96px); }
+.dz-start .h1 { margin-bottom: 28px; }
+.dz-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.dz-steps li { display: flex; }
+.dz-step { flex: 1; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 22px; border: 1px solid var(--line); border-radius: 22px; background: rgba(11, 12, 18, .92); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+.dz-step:hover { border-color: #6f97ff; transform: translateY(-2px); }
+.dz-step.now { border-color: rgba(111, 151, 255, .65); background: radial-gradient(100% 80% at 100% 0%, rgba(91, 133, 245, .4), transparent 70%), #090c18; box-shadow: 0 30px 80px -40px rgba(91, 133, 245, .9); }
+.dz-step > svg { color: #6f97ff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dz-num { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px dashed var(--line-strong); color: var(--ink-3); font-weight: 700 !important; }
+.dz-step.done .dz-num { border: 0; background: #3b62d6; color: #fff; }
+.dz-step b { margin-top: 8px; font-size: 14px; color: var(--ink-3); font-weight: 600 !important; }
+.dz-step strong { font-size: 24px; line-height: 1.2; font-weight: 700 !important; letter-spacing: -.02em; }
+.shell.dz .dz-step .btn { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; align-self: stretch; }
+.shell.dz .rb-filters { flex-wrap: nowrap; }
+.shell.dz .rb-search { flex: 1 1 auto; }
+.shell.dz .rb-filters .select { flex: 0 0 200px; }
+.rb-row { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 236px) 144px 144px auto; }
+@media (max-width: 1320px) { .rb-row { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr); } .rb-row > .rb-fit { grid-column: 2; } .rb-row > .rb-state { grid-column: 3; } .rb-row > .rb-view { grid-column: 3; } }
+@media (max-width: 760px) {
+  .dz-steps { grid-template-columns: 1fr; }
+  .shell.dz .dz-start { padding-top: 24px; }
+  .shell.dz .rb-filters { flex-wrap: wrap; }
+  .shell.dz .rb-filters .select { flex: 1 1 100%; }
+  .rb-row { grid-template-columns: 40px minmax(0, 1fr); }
+}
+
+/* ── r29: long blocks stay folded until asked for ── */
+.shell.dz .fold { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; background: rgba(11, 12, 18, .92); padding: 0 18px; }
+.shell.dz .fold > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; cursor: pointer; font-weight: 700 !important; list-style: none; }
+.shell.dz .fold > summary::-webkit-details-marker { display: none; }
+.shell.dz .fold > summary::after { content: "+"; color: #6f97ff; font-size: 22px; line-height: 1; }
+.shell.dz .fold[open] > summary::after { content: "−"; }
+.shell.dz .fold[open] { padding-bottom: 18px; }
+.shell.dz .app-item .fold { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 0; margin: 0; }
+@media (min-width: 761px) { .shell.dz .dz-start { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding-top: 24px; } .dz-start .h1 { font-size: 40px; } .dz-step { min-height: 260px; } .dz-step strong { font-size: 28px; } }
+.shell.dz .main { display: flex; flex-direction: column; }
+.shell.dz .main > .dz-start { flex: 1; width: 100%; }

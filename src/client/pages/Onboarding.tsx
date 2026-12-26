@@ -112,11 +112,11 @@ export function Onboarding() {
     if (step === 0 && birthErr) return setError(new Error(birthErr));
     if (step < 2) {
       if (await save(false)) setStep(step + 1);
-    } else if (await save(true)) nav("/");
+    } else if (await save(true)) nav("/opportunities");
   };
   const skip = async () => {
     if (step < 2) setStep(step + 1);
-    else if (await save(true)) nav("/");
+    else if (await save(true)) nav("/opportunities");
   };
 
   return (

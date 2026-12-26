@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { APPLICATION_STATUSES, type ApplicationRecord, type ApplicationStatus, type OpportunityListItem } from "../../shared/schema";
-import { ConfirmModal, Empty, ErrorNote, Icon, LoadingBlock, Section, Spinner, Stamp, useToast } from "../components/ui";
+import { ConfirmModal, Empty, ErrorNote, Icon, LoadingBlock, Spinner, Stamp, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
 import { ApiError, cx, del, get, patch, post, useAsync } from "../lib";
 
@@ -13,13 +13,9 @@ export function Plan() {
   const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), [], "apps");
   const opps = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?status=all"), [], "opps");
   const [removeId, setRemoveId] = useState<number | null>(null);
-  const [adding, setAdding] = useState(false);
 
   const byId = useMemo(() => Object.fromEntries((opps.data?.items ?? []).map((i) => [i.opportunity.id, i])), [opps.data]);
   const list = apps.data?.applications ?? [];
-  const inPlan = new Set(list.map((a) => a.opportunityId));
-  const addable = (opps.data?.items ?? []).filter((i) => i.eligibility.availability !== "closed" && !inPlan.has(i.opportunity.id));
-
   const run = async (fn: () => Promise<unknown>) => {
     try {
       await fn();
@@ -28,23 +24,6 @@ export function Plan() {
       toast((e as ApiError).message, true);
     }
   };
-
-  const add = async (id: string) => {
-    setAdding(true);
-    await run(() => post("/applications", { opportunityId: id }));
-    setAdding(false);
-  };
-
-  const upcoming = useMemo(() => {
-    const rows: { when: string; text: string; app: string; id: string }[] = [];
-    for (const a of list) {
-      const name = byId[a.opportunityId]?.opportunity.name ?? a.opportunityId;
-      if (a.deadline && !FINAL.includes(a.status)) rows.push({ when: a.deadline, text: t("ov.deadlineOf"), app: name, id: a.opportunityId });
-      for (const k of a.tasks) if (k.due && !k.done && k.due !== a.deadline) rows.push({ when: k.due, text: k.title, app: name, id: a.opportunityId });
-    }
-    return rows.sort((x, y) => x.when.localeCompare(y.when)).slice(0, 6);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [list, byId]);
 
   return (
     <div className="page">
@@ -59,27 +38,7 @@ export function Plan() {
 
       {apps.data && (
         <>
-          {upcoming.length > 0 && (
-            <Section n="00" label={t("pl.upcoming")}>
-              <ul className="deadline-list">
-                {upcoming.map((u, i) => {
-                  const n = Math.ceil((Date.parse(`${u.when}T23:59:00`) - Date.now()) / 86_400_000);
-                  return (
-                    <li key={i}>
-                      <span className={cx("when", n < 0 ? "late" : n <= 14 ? "soon" : "")}>{date(u.when, { day: "2-digit", month: "short" })}</span>
-                      <span>
-                        <Link to={`/opportunities/${u.id}`} style={{ fontWeight: 550 }}>{u.app}</Link>
-                        <span className="muted"> — {u.text}</span>
-                        <span className="muted"> ({n < 0 ? t("ov.overdue") : t("ov.daysLeft", { n })})</span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </Section>
-          )}
-
-          <Section n="01" label={t("pl.apps")}>
+          <div>
             {list.length === 0 && (
               <Empty title={t("pl.empty.t")} action={<Link className="btn" to="/opportunities">{t("nav.opportunities")}</Link>}>
                 {t("pl.empty.b")}
@@ -88,27 +47,8 @@ export function Plan() {
             {list.map((a) => (
               <AppItem key={a.id} a={a} item={byId[a.opportunityId]} run={run} onRemove={() => setRemoveId(a.id)} />
             ))}
-          </Section>
+          </div>
 
-          <Section n="02" label={t("pl.add")}>
-            {addable.length === 0 ? (
-              <p className="muted">{t("pl.add.none")}</p>
-            ) : (
-              <ul className="lines">
-                {addable.map((i) => (
-                  <li key={i.opportunity.id} style={{ alignItems: "center", justifyContent: "space-between" }}>
-                    <span>
-                      <Link to={`/opportunities/${i.opportunity.id}`} style={{ fontWeight: 550 }}>{i.opportunity.name}</Link>
-                      <span className="muted small" style={{ display: "block" }}>{i.opportunity.cycle.deadlineText ?? t("ov.noDeadline")}</span>
-                    </span>
-                    <button className="btn btn-sm" disabled={adding} onClick={() => add(i.opportunity.id)}>
-                      {adding ? <Spinner /> : <Icon name="plus" size={14} />} {t("det.addPlan")}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Section>
         </>
       )}
 
@@ -181,6 +121,8 @@ function AppItem({ a, item, run, onRemove }: { a: ApplicationRecord; item?: Oppo
         </div>
       </div>
 
+      <details className="fold">
+        <summary>{t("dz.checklist")}</summary>
       <div className="app-body">
         <div>
           <p className="eyebrow" style={{ marginBottom: 8 }}>{t("pl.tasks")}</p>
@@ -257,6 +199,7 @@ function AppItem({ a, item, run, onRemove }: { a: ApplicationRecord; item?: Oppo
           </div>
         </div>
       </div>
+      </details>
     </article>
   );
 }

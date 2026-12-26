@@ -64,17 +64,6 @@ export function OpportunityDetail() {
     }
   };
 
-  const newEssay = async () => {
-    setBusy("essay");
-    try {
-      const r = await post<{ essay: { id: number } }>("/essays", { title: o.name, opportunityId: o.id });
-      nav(`/essays/${r.essay.id}`);
-    } catch (e) {
-      toast((e as ApiError).message, true);
-      setBusy(null);
-    }
-  };
-
   const ask = `${t("det.askPrefix")} ${o.name}`;
 
   return (
@@ -111,9 +100,6 @@ export function OpportunityDetail() {
           <button className="btn" disabled={busy === "plan" || closed} onClick={addPlan} title={closed ? t("det.closedPlan") : undefined}>
             {busy === "plan" ? <Spinner /> : <Icon name="plus" />} {t("det.addPlan")}
           </button>
-          <button className="btn btn-quiet" disabled={busy === "essay"} onClick={newEssay}>
-            <Icon name="edit" /> {t("det.essay")}
-          </button>
           <Link className="btn btn-quiet" to={`/advisor?ask=${encodeURIComponent(ask)}`}>
             {t("det.ask")}
           </Link>
@@ -139,9 +125,6 @@ export function OpportunityDetail() {
         <div className="row" style={{ marginBottom: 18 }}>
           <Verdict v={el.verdict} />
         </div>
-        <p className="muted" style={{ maxWidth: "62ch", marginBottom: 20 }}>
-          {t(`det.verdict.${el.verdict}`)}
-        </p>
         {el.caveats.length > 0 && (
           <ul className="lines" style={{ marginBottom: 20 }}>
             {el.caveats.map((c, i) => (
@@ -178,12 +161,10 @@ export function OpportunityDetail() {
             </ul>
           </div>
         )}
-        <p className="hint" style={{ marginTop: 18, maxWidth: "62ch" }}>
-          {t("det.engineNote")}
-        </p>
       </Section>
 
-      <Section n="02" label={t("det.dates")}>
+      <details className="fold">
+        <summary>{t("det.dates")}</summary>
         <dl className="kv">
           <dt>{t("det.cycle")}</dt>
           <dd>{o.cycle.label}</dd>
@@ -220,9 +201,10 @@ export function OpportunityDetail() {
           <dt>{t("det.format")}</dt>
           <dd>{t(`format.${o.format}`)}</dd>
         </dl>
-      </Section>
+      </details>
 
-      <Section n="03" label={t("det.requirements")}>
+      <details className="fold">
+        <summary>{t("det.requirements")}</summary>
         {o.requirements.length ? (
           <ol className="lines">
             {o.requirements.map((r, i) => (
@@ -252,9 +234,10 @@ export function OpportunityDetail() {
             </ul>
           </div>
         )}
-      </Section>
+      </details>
 
-      <Section n="04" label={t("det.provenance")}>
+      <details className="fold">
+        <summary>{t("det.provenance")}</summary>
         <dl className="kv" style={{ marginBottom: 22 }}>
           <dt>{t("det.status")}</dt>
           <dd>
@@ -289,7 +272,7 @@ export function OpportunityDetail() {
             </li>
           ))}
         </ul>
-      </Section>
+      </details>
     </div>
   );
 }

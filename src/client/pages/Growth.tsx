@@ -164,7 +164,7 @@ export function Growth() {
                     ))}
                   </select>
                 </Field>
-                <Field label={t("g.date")} error={errs.date} hint={t("g.date.hint")}>
+                <Field label={t("g.date")} error={errs.date}>
                   <input type="date" className="input" max={todayIso()} value={editing.d.date} onChange={(e) => setEditing({ ...editing, d: { ...editing.d, date: e.target.value } })} />
                 </Field>
                 <Field label={t("g.title")} error={errs.title} className="span2">
@@ -173,13 +173,13 @@ export function Growth() {
                 <Field label={t("g.org")}>
                   <input className="input" maxLength={120} value={editing.d.organization} onChange={(e) => setEditing({ ...editing, d: { ...editing.d, organization: e.target.value } })} />
                 </Field>
-                <Field label={t("g.evidence")} error={errs.url} hint={t("g.evidence.hint")}>
+                <Field label={t("g.evidence")} error={errs.url}>
                   <input className="input" inputMode="url" placeholder="https://" value={editing.d.evidenceUrl} onChange={(e) => setEditing({ ...editing, d: { ...editing.d, evidenceUrl: e.target.value } })} />
                 </Field>
                 <Field label={t("g.desc")} className="span2">
                   <textarea className="textarea" rows={3} maxLength={1000} value={editing.d.description} onChange={(e) => setEditing({ ...editing, d: { ...editing.d, description: e.target.value } })} />
                 </Field>
-                <Field label={t("f.skills")} className="span2" hint={t("g.skills.hint")}>
+                <Field label={t("f.skills")} className="span2">
                   <TagInput value={editing.d.skills} onChange={(skills) => setEditing({ ...editing, d: { ...editing.d, skills } })} placeholder={t("f.skills.ph")} max={12} />
                 </Field>
                 <div className="span2">
@@ -250,55 +250,6 @@ export function Growth() {
                         <Icon name="trash" size={15} />
                       </button>
                     </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Section>
-
-          <Section n="02" label={t("g.insights")}>
-            <p className="muted" style={{ maxWidth: "62ch", marginBottom: 26 }}>{t("g.insights.b")}</p>
-
-            <p className="eyebrow" style={{ marginBottom: 12 }}>{t("g.coverage")}</p>
-            <div className="stack" style={{ marginBottom: 34 }}>
-              {data.insights.interestCoverage.length === 0 ? (
-                <p className="muted">{t("g.coverage.none")}</p>
-              ) : (
-                data.insights.interestCoverage.map((c) => (
-                  <div className="bar-row" key={c.interest}>
-                    <span>{interestLabel(c.interest, lang)}</span>
-                    <span className={cx("bar", c.count === 0 && "zero")}>
-                      <i style={{ width: `${(c.count / maxCover) * 100}%` }} />
-                    </span>
-                    <span className="mono num">{c.count}</span>
-                  </div>
-                ))
-              )}
-            </div>
-
-            <p className="eyebrow" style={{ marginBottom: 12 }}>{t("g.skills")}</p>
-            {data.insights.skills.length === 0 ? (
-              <p className="muted" style={{ marginBottom: 34 }}>{t("g.skills.none")}</p>
-            ) : (
-              <div className="chips" style={{ marginBottom: 34 }}>
-                {data.insights.skills.map((s) => (
-                  <span key={s.skill} className="tag" style={{ paddingRight: 10 }} title={s.selfReportedOnly ? t("g.skill.self") : t("g.skill.evidence", { n: s.count })}>
-                    {s.skill}
-                    <span className="mono muted small">{s.selfReportedOnly ? t("g.self") : `×${s.count}`}</span>
-                  </span>
-                ))}
-              </div>
-            )}
-
-            <p className="eyebrow" style={{ marginBottom: 12 }}>{t("g.gaps")}</p>
-            {data.insights.gaps.length === 0 ? (
-              <p className="muted">{t("g.gaps.none")}</p>
-            ) : (
-              <ul className="lines">
-                {data.insights.gaps.map((g) => (
-                  <li key={g.id}>
-                    <span className="tick" aria-hidden />
-                    <span>{g.text}</span>
                   </li>
                 ))}
               </ul>

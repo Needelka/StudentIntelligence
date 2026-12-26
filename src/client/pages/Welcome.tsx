@@ -152,10 +152,6 @@ function Board({ n }: { n: number }) {
               </div>
             ))}
           </div>
-          <div className="rh-card">
-            <p className="rh-h">{t("z.rh.essay")}</p>
-            <div className="rh-quote">{t("z.rh.quote")}</div>
-          </div>
         </>
       )}
     </div>

@@ -37,15 +37,10 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
       ["/", "nav.overview"],
       ["/advisor", "nav.advisor"],
       ["/opportunities", "nav.opportunities"],
-      ["/essays", "nav.essays"],
       ["/growth", "nav.growth"],
       ["/plan", "nav.plan"],
       ["/profile", "nav.profile"],
-      ["/roadmap", "nav.roadmap"],
     ].map(([to, key]) => ({ id: to, group: t("cmd.pages"), label: t(key), run: go(to) }));
-    const actions: Item[] = [
-      { id: "new-essay", group: t("cmd.actions"), label: t("cmd.newEssay"), run: go("/essays?new=1") },
-    ];
     const o: Item[] = opps.map(({ opportunity: x, eligibility }) => ({
       id: `o:${x.id}`,
       group: t("cmd.opps"),
@@ -54,7 +49,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
       run: go(`/opportunities/${x.id}`),
     }));
     const needle = q.trim().toLowerCase();
-    const all = [...pages, ...actions, ...o];
+    const all = [...pages, ...o];
     return needle ? all.filter((i) => i.label.toLowerCase().includes(needle)) : all.slice(0, 12);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, opps]);
