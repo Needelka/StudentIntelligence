@@ -1,16 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { ChatMessage, OpportunityListItem } from "../../shared/schema";
-import { interestLabel, countryName } from "../../shared/labels";
 import { Rich } from "../components/Rich";
 import { ConfirmModal, ErrorNote, Icon, LoadingBlock, Spinner, Verdict, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
 import { ApiError, del, get, post, useAsync } from "../lib";
-import { useProfile, useSession } from "../session";
+import { useSession } from "../session";
 
 export function Advisor() {
-  const { t, lang } = useI18n();
-  const profile = useProfile();
+  const { t } = useI18n();
   const { status } = useSession();
   const toast = useToast();
   const [params, setParams] = useSearchParams();
@@ -105,7 +103,7 @@ export function Advisor() {
         <p className="lede">{t("adv.lede")}</p>
       </div>
 
-      <div className="advisor">
+      <div className="sr-chat">
         <div>
           {hist.loading && !hist.data && <LoadingBlock rows={3} />}
           {hist.error && <ErrorNote error={hist.error} retry={hist.reload} />}
@@ -146,7 +144,7 @@ export function Advisor() {
                                 <span className="mono">{o.cycle.deadlineText ?? t("ov.noDeadline")}</span>
                               </div>
                             </div>
-                            <Verdict v={it.eligibility.verdict} />
+                            {(o.verification.status === "verified" || o.verification.status === "partial") && <Verdict v={it.eligibility.verdict} />}
                           </Link>
                         );
                       })}
@@ -219,45 +217,17 @@ export function Advisor() {
                 {t("adv.send")}
               </button>
             </div>
-            <p className="hint" style={{ marginTop: 8 }}>
-              {t("adv.disclaimer")}
-            </p>
+            <div className="row between" style={{ marginTop: 8 }}>
+              <p className="hint">{t("adv.disclaimer")}</p>
+              {messages.length > 0 && (
+                <button type="button" className="btn btn-sm btn-quiet" onClick={() => setConfirmClear(true)}>
+                  {t("adv.clear")}
+                </button>
+              )}
+            </div>
           </form>
         </div>
 
-        <aside className="ctx-panel" aria-label={t("adv.ctx")}>
-          <div>
-            <p className="eyebrow" style={{ marginBottom: 10 }}>
-              {t("adv.ctx")}
-            </p>
-            <p className="hint" style={{ marginBottom: 12 }}>
-              {t("adv.ctx.b")}
-            </p>
-            <dl className="kv">
-              <dt>{t("f.grade")}</dt>
-              <dd>{profile.grade ?? "—"}</dd>
-              <dt>{t("f.country")}</dt>
-              <dd>{profile.country ? countryName(profile.country, lang) : "—"}</dd>
-              <dt>{t("f.interests")}</dt>
-              <dd>{profile.interests.length ? profile.interests.map((i) => interestLabel(i, lang)).join(", ") : "—"}</dd>
-              <dt>{t("f.skills")}</dt>
-              <dd>{profile.skills.length ? profile.skills.slice(0, 6).join(", ") : "—"}</dd>
-            </dl>
-            <Link className="link small" to="/profile" style={{ display: "inline-block", marginTop: 12 }}>
-              {t("adv.ctx.edit")}
-            </Link>
-          </div>
-          {status?.ai.model && (
-            <p className="mono muted small">
-              {t("adv.model")}: {status.ai.model}
-            </p>
-          )}
-          {messages.length > 0 && (
-            <button className="btn btn-sm btn-quiet" onClick={() => setConfirmClear(true)}>
-              {t("adv.clear")}
-            </button>
-          )}
-        </aside>
       </div>
 
       {confirmClear && <ConfirmModal title={t("adv.clear.t")} body={t("adv.clear.b")} confirmLabel={t("adv.clear")} danger onConfirm={clear} onCancel={() => setConfirmClear(false)} />}

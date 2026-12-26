@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { config } from "./config";
-import { opportunityFileSchema, type Opportunity } from "../shared/schema";
+import { opportunityFileSchema, type Field, type Opportunity } from "../shared/schema";
+import { catalog } from "./catalog";
+import { liveItems, deadLinks } from "./sync";
 
 let cache: { items: Opportunity[]; verifiedOn: string } | null = null;
 
@@ -47,5 +49,30 @@ export function loadOpportunities() {
   return cache;
 }
 
-export const allOpportunities = () => loadOpportunities().items;
+const fieldOf = (o: Opportunity): Field =>
+  o.category === "hackathon" ? "hackathon"
+  : o.category === "exchange" || o.category === "scholarship" || o.category === "summer_school" ? "study"
+  : o.tags.includes("space") ? "space"
+  : o.tags.includes("entrepreneurship") ? "business"
+  : o.tags.includes("writing") ? "writing"
+  : o.tags.includes("tech") ? "coding"
+  : o.tags.includes("science") ? "science"
+  : "social";
+
+const nameKey = (s: string) => s.toLowerCase().replace(/\b20\d\d\b|\(.*?\)|[^a-zа-я0-9]+/g, "");
+
+/** Hand-checked records first, then the link catalog, then the live feeds. Duplicates by name are dropped. */
+export function allOpportunities(): Opportunity[] {
+  const seen = new Set<string>();
+  const out: Opportunity[] = [];
+  const curated = loadOpportunities().items.map((o) => (o.field ? o : { ...o, field: fieldOf(o) }));
+  const extra = process.env.CATALOG === "0" ? [] : [...catalog().filter((o) => !deadLinks().has(o.officialUrl!)), ...liveItems()];
+  for (const o of [...curated, ...extra]) {
+    const k = nameKey(o.name) || o.id;
+    if (seen.has(k) || seen.has(o.id)) continue;
+    seen.add(k).add(o.id);
+    out.push(o);
+  }
+  return out;
+}
 export const getOpportunity = (id: string) => allOpportunities().find((o) => o.id === id) ?? null;

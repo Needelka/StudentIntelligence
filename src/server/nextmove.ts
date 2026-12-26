@@ -47,7 +47,7 @@ export function scoreOpportunity(opp: Opportunity, ctx: MatchContext, el: Eligib
   if (el.verdict === "meets_published") s += 25;
   else if (el.verdict === "cannot_verify") s += 5;
   else s -= 100;
-  s += { verified: 10, partial: 5, unverified: -15 }[opp.verification.status];
+  s += { verified: 10, partial: 5, unverified: -15, listed: 0, auto: 0 }[opp.verification.status];
   const days = daysUntil(opp.cycle.deadline, now);
   if (days != null && days >= 0) s += days <= 60 ? 15 : days <= 120 ? 8 : 3;
   if (ctx.saved.has(opp.id)) s += 10;
@@ -107,6 +107,8 @@ function whyMatches(opp: Opportunity, ctx: MatchContext, el: EligibilityResult, 
       verified: t(lang, `Checked against official sources on ${opp.verification.lastVerified}.`, `Сверено с официальными источниками ${opp.verification.lastVerified}.`, `Rasmiy manbalar bilan ${opp.verification.lastVerified} da solishtirilgan.`),
       partial: t(lang, `Partly verified on ${opp.verification.lastVerified}; some details are not published.`, `Проверено частично ${opp.verification.lastVerified}; часть данных не опубликована.`, `${opp.verification.lastVerified} da qisman tekshirilgan; ba’zi ma’lumotlar e’lon qilinmagan.`),
       unverified: t(lang, "Not verified: no official source found.", "Не проверено: официальный источник не найден.", "Tekshirilmagan: rasmiy manba topilmadi."),
+      listed: t(lang, "Official link only: check dates and rules there.", "Только официальная ссылка: даты и правила проверьте там.", "Faqat rasmiy havola: sana va qoidalarni o‘sha yerda tekshiring."),
+      auto: t(lang, "Imported from the organiser's platform.", "Загружено с площадки организатора.", "Tashkilotchi platformasidan olingan."),
     }[opp.verification.status],
   );
   if (ctx.saved.has(opp.id)) out.push(t(lang, "You saved this.", "Вы сохранили это.", "Siz buni saqlagansiz."));

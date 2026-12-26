@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { INTERESTS, type Interest, type Profile as ProfileT } from "../../shared/schema";
 import { interestLabel } from "../../shared/labels";
 import { ConfirmModal, Field, Section, Spinner, TagInput, useToast } from "../components/ui";
@@ -11,7 +11,7 @@ import { CountrySelect, validateBirth } from "./Onboarding";
 export function Profile() {
   const { t, lang } = useI18n();
   const p = useProfile();
-  const { setProfile, logout, deleteAccount, status } = useSession();
+  const { setProfile, logout, deleteAccount } = useSession();
   const toast = useToast();
   const nav = useNavigate();
 
@@ -46,6 +46,7 @@ export function Profile() {
   const save = async () => {
     setShowErr(true);
     if (!name.trim() || birthErr) return;
+    if (!birth || !country || !interests.length) return toast(t("sr.required"), true);
     setBusy(true);
     try {
       const r = await put<{ profile: ProfileT }>("/profile", {
@@ -95,6 +96,9 @@ export function Profile() {
         <h1 className="h1">{t("pf.h")}</h1>
         <p className="lede">{t("pf.lede")}</p>
       </div>
+      <Link className="btn" to="/growth">
+        {t("nav.growth")} →
+      </Link>
 
       <Section n="01" label={t("pf.basics")}>
         <form
@@ -107,10 +111,10 @@ export function Profile() {
           <Field label={t("f.name")} error={showErr && !name.trim() ? t("err.name") : null}>
             <input className="input" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} />
           </Field>
-          <Field label={t("f.birth")} hint={t("f.birth.hint")} error={showErr ? birthErr : null}>
+          <Field label={t("f.birth")} error={showErr ? birthErr : null}>
             <input type="date" className="input" value={birth} onChange={(e) => setBirth(e.target.value)} />
           </Field>
-          <Field label={t("f.grade")} hint={t("f.grade.hint")}>
+          <Field label={t("f.grade")}>
             <select className="select" value={grade} onChange={(e) => setGrade(e.target.value)}>
               <option value="">—</option>
               {Array.from({ length: 12 }, (_, i) => i + 1).map((g) => (

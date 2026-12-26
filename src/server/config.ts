@@ -30,7 +30,7 @@ export const config = {
       ? {
           provider,
           apiKey: groqKey,
-          model: (process.env.GROQ_MODEL || "llama-3.3-70b-versatile").trim(),
+          model: (process.env.GROQ_MODEL || "openai/gpt-oss-120b").trim(),
           baseUrl: (process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/$/, ""),
           timeoutMs: Number(process.env.AI_TIMEOUT_MS ?? 60_000),
         }

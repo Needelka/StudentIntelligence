@@ -37,6 +37,7 @@ export function OpportunityDetail() {
   const o = it.opportunity;
   const el = it.eligibility;
   const closed = el.availability === "closed";
+  const linkOnly = o.verification.status === "listed" || o.verification.status === "auto";
 
   const toggleSave = async () => {
     setBusy("save");
@@ -75,7 +76,7 @@ export function OpportunityDetail() {
       <div className="detail-top">
         <div>
           <p className="eyebrow">
-            {o.organization}, {t(`cat.${o.category}`).toLowerCase()}
+            {o.organization}, {t(`field.${o.field ?? "social"}`)}
           </p>
           <h1 className="h1" style={{ marginTop: 14, fontSize: "clamp(32px, 5.2vw, 68px)" }}>
             {o.name}
@@ -84,8 +85,8 @@ export function OpportunityDetail() {
             {L(o.summary)}
           </p>
           <div className="row" style={{ marginTop: 22, gap: 18 }}>
-            <Avail a={el.availability} />
-            <Verdict v={el.verdict} />
+            {el.availability !== "unknown" && <Avail a={el.availability} />}
+            {!linkOnly && <Verdict v={el.verdict} />}
             <Stamp status={o.verification.status} date={o.verification.lastVerified} />
           </div>
         </div>
@@ -110,7 +111,7 @@ export function OpportunityDetail() {
         </div>
       </div>
 
-      {(o.verification.status !== "verified" || o.verification.conflicts.length > 0) && (
+      {!linkOnly && (o.verification.status !== "verified" || o.verification.conflicts.length > 0) && (
         <div className="banner warn" style={{ marginTop: 28 }}>
           <div className="stack" style={{ gap: 6 }}>
             <b>{t(`ver.${o.verification.status}.hint`)}</b>
@@ -121,7 +122,9 @@ export function OpportunityDetail() {
         </div>
       )}
 
-      <Section n="01" label={t("det.eligibility")}>
+      {linkOnly && <p className="sr-note">{t("sr.check")}</p>}
+
+      {!linkOnly && <Section n="01" label={t("det.eligibility")}>
         <div className="row" style={{ marginBottom: 18 }}>
           <Verdict v={el.verdict} />
         </div>
@@ -161,7 +164,7 @@ export function OpportunityDetail() {
             </ul>
           </div>
         )}
-      </Section>
+      </Section>}
 
       <details className="fold">
         <summary>{t("det.dates")}</summary>
@@ -203,7 +206,7 @@ export function OpportunityDetail() {
         </dl>
       </details>
 
-      <details className="fold">
+      {!linkOnly && <details className="fold">
         <summary>{t("det.requirements")}</summary>
         {o.requirements.length ? (
           <ol className="lines">
@@ -234,7 +237,7 @@ export function OpportunityDetail() {
             </ul>
           </div>
         )}
-      </details>
+      </details>}
 
       <details className="fold">
         <summary>{t("det.provenance")}</summary>

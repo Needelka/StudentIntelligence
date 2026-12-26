@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ACHIEVEMENT_KINDS, INTERESTS, type AchievementKind, type Interest, type Profile } from "../../shared/schema";
+import { INTERESTS, type Interest, type Profile } from "../../shared/schema";
 import { ISO_COUNTRIES, countryName, interestLabel } from "../../shared/labels";
-import { Field, Icon, Spinner, TagInput, BrandMark, ErrorNote } from "../components/ui";
+import { Field, Icon, Spinner, BrandMark, ErrorNote } from "../components/ui";
 import { HeroLines } from "../components/HeroLines";
 import { useI18n } from "../i18n";
-import { post, put, cx } from "../lib";
+import { put, cx } from "../lib";
 import { useSession } from "../session";
 
 const CENTRAL_ASIA = ["UZ", "KZ", "KG", "TJ", "TM"];
@@ -59,178 +59,127 @@ export function Onboarding() {
   const p = profile as Profile;
   const [step, setStep] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [tried, setTried] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
   const [name, setName] = useState(p.displayName);
   const [birth, setBirth] = useState(p.birthDate ?? "");
-  const [country, setCountry] = useState(p.country ?? "UZ");
+  const [country, setCountry] = useState(p.country ?? "");
   const [citizenship, setCitizenship] = useState(p.citizenship ?? "");
   const [grade, setGrade] = useState(p.grade ? String(p.grade) : "");
-  const [languages, setLanguages] = useState<string[]>(p.languages);
   const [interests, setInterests] = useState<Interest[]>(p.interests);
-  const [skills, setSkills] = useState<string[]>(p.skills);
-  const [goals, setGoals] = useState(p.goals);
-  const [projects, setProjects] = useState(p.currentProjects);
-  const [aTitle, setATitle] = useState("");
-  const [aKind, setAKind] = useState<AchievementKind>("competition");
 
   const birthErr = validateBirth(birth, t);
+  const need = t("sr.required");
+  const aboutOk = !!name.trim() && !!birth && !birthErr && !!country && !!citizenship && !!grade;
 
-  const save = async (final: boolean) => {
-    setBusy(true);
+  const next = async () => {
+    setTried(true);
     setError(null);
+    if (step === 0) {
+      if (!aboutOk) return;
+      setTried(false);
+      return setStep(1);
+    }
+    if (!interests.length) return;
+    setBusy(true);
     try {
-      const body = {
-        displayName: name.trim() || t("onb.defaultName"),
-        birthDate: birth && !birthErr ? birth : null,
-        country: country || null,
-        citizenship: citizenship || country || null,
-        grade: grade ? Number(grade) : null,
-        languages,
+      const r = await put<{ profile: Profile }>("/profile", {
+        displayName: name.trim(),
+        birthDate: birth,
+        country,
+        citizenship,
+        grade: grade === "none" ? null : Number(grade),
         interests,
-        skills,
-        goals,
-        currentProjects: projects,
-        onboarded: final ? true : p.onboarded,
-      };
-      const r = await put<{ profile: Profile }>("/profile", body);
+        onboarded: true,
+      });
       setProfile(r.profile);
-      if (final && aTitle.trim()) {
-        await post("/achievements", { kind: aKind, title: aTitle.trim(), tags: interests.slice(0, 3) });
-      }
-      return true;
+      nav("/");
     } catch (e) {
       setError(e as Error);
-      return false;
     } finally {
       setBusy(false);
     }
   };
 
-  const next = async () => {
-    if (step === 0 && !name.trim()) return setError(new Error(t("err.name")));
-    if (step === 0 && birthErr) return setError(new Error(birthErr));
-    if (step < 2) {
-      if (await save(false)) setStep(step + 1);
-    } else if (await save(true)) nav("/opportunities");
-  };
-  const skip = async () => {
-    if (step < 2) setStep(step + 1);
-    else if (await save(true)) nav("/opportunities");
-  };
-
   return (
     <div className="shell dz dz-solo">
-    <div className="dz-bg" aria-hidden>
-      <HeroLines />
-    </div>
-    <div className="page" style={{ maxWidth: 760 }}>
-      <div className="dz-meter">
-        <BrandMark />
-        <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={3} aria-valuenow={step + 1}>
-          <i style={{ width: `${((step + 1) / 3) * 100}%` }} />
+      <div className="dz-bg" aria-hidden>
+        <HeroLines />
+      </div>
+      <form
+        className="sr-onb"
+        noValidate
+        onSubmit={(e) => {
+          e.preventDefault();
+          void next();
+        }}
+      >
+        <div className="dz-meter">
+          <BrandMark />
+          <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={2} aria-valuenow={step + 1}>
+            <i style={{ width: `${((step + 1) / 2) * 100}%` }} />
+          </div>
+          <b>{step + 1}/2</b>
         </div>
-        <b>{step + 1}/3</b>
-      </div>
-      <div className="page-head">
-                <h1 className="h1">{t(`onb.h${step + 1}`)}</h1>
-        <p className="lede">{t(`onb.l${step + 1}`)}</p>
-      </div>
+        <h1>{t(step === 0 ? "sr.onb1" : "sr.onb2")}</h1>
 
-      <div className="stack-lg" >
-        {step === 0 && (
+        {step === 0 ? (
           <div className="form-grid">
-            <Field label={t("f.name")} className="span2">
+            <Field label={t("f.name")} className="span2" error={tried && !name.trim() ? need : null}>
               <input className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} autoFocus />
             </Field>
-            <Field label={t("f.birth")} hint={t("f.birth.hint")} error={birthErr}>
-              <input className="input" type="date" value={birth} onChange={(e) => setBirth(e.target.value)} aria-invalid={!!birthErr} max={new Date().toISOString().slice(0, 10)} />
+            <Field label={t("f.birth")} error={birthErr ?? (tried && !birth ? need : null)}>
+              <input className="input" type="date" value={birth} onChange={(e) => setBirth(e.target.value)} max={new Date().toISOString().slice(0, 10)} />
             </Field>
-            <Field label={t("f.grade")} hint={t("f.grade.hint")}>
+            <Field label={t("f.grade")} error={tried && !grade ? need : null}>
               <select className="select" value={grade} onChange={(e) => setGrade(e.target.value)}>
-                <option value="">—</option>
-                {[6, 7, 8, 9, 10, 11, 12].map((g) => (
+                <option value="">{t("sr.choose")}</option>
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((g) => (
                   <option key={g} value={g}>
                     {g}
                   </option>
                 ))}
+                <option value="none">{t("sr.noSchool")}</option>
               </select>
             </Field>
-            <Field label={t("f.country")}>
-              <CountrySelect value={country} onChange={setCountry} />
+            <Field label={t("f.country")} error={tried && !country ? need : null}>
+              <CountrySelect value={country} onChange={setCountry} allowEmpty emptyLabel={t("sr.choose")} />
             </Field>
-            <Field label={t("f.citizenship")} hint={t("f.citizenship.hint")}>
-              <CountrySelect value={citizenship} onChange={setCitizenship} allowEmpty emptyLabel={t("f.sameAsCountry")} />
-            </Field>
-            <Field label={t("f.languages")} className="span2" hint={t("f.tags.hint")}>
-              <TagInput value={languages} onChange={setLanguages} placeholder={t("f.languages.ph")} max={10} />
+            <Field label={t("f.citizenship")} error={tried && !citizenship ? need : null}>
+              <CountrySelect value={citizenship} onChange={setCitizenship} allowEmpty emptyLabel={t("sr.choose")} />
             </Field>
           </div>
-        )}
-
-        {step === 1 && (
-          <div className="stack-lg">
-            <div className="stack">
-              <span className="label">{t("f.interests")}</span>
-              <div className="chips" role="group" aria-label={t("f.interests")}>
-                {INTERESTS.map((i) => (
-                  <button key={i} type="button" className={cx("chip", interests.includes(i) && "on")} aria-pressed={interests.includes(i)} onClick={() => setInterests(interests.includes(i) ? interests.filter((x) => x !== i) : [...interests, i])}>
-                    {interests.includes(i) && <Icon name="check" size={13} />}
+        ) : (
+          <>
+            <div className="sr-picks" role="group" aria-label={t("f.interests")}>
+              {INTERESTS.map((i) => {
+                const on = interests.includes(i);
+                return (
+                  <button key={i} type="button" className={cx("sr-pick", on && "on")} aria-pressed={on} onClick={() => setInterests(on ? interests.filter((x) => x !== i) : [...interests, i])}>
+                    {on && <Icon name="check" size={14} />}
                     {interestLabel(i, lang)}
                   </button>
-                ))}
-              </div>
+                );
+              })}
             </div>
-            <Field label={t("f.skills")} hint={t("f.tags.hint")}>
-              <TagInput value={skills} onChange={setSkills} placeholder={t("f.skills.ph")} max={30} />
-            </Field>
-          </div>
-        )}
-
-        {step === 2 && (
-          <div className="form-grid">
-            <Field label={t("f.achievement")} hint={t("f.achievement.hint")} className="span2">
-              <div className="row" style={{ flexWrap: "nowrap" }}>
-                <select className="select" style={{ width: 170, flex: "none" }} value={aKind} onChange={(e) => setAKind(e.target.value as AchievementKind)} aria-label={t("g.kind")}>
-                  {ACHIEVEMENT_KINDS.map((k) => (
-                    <option key={k} value={k}>
-                      {t(`kind.${k}`)}
-                    </option>
-                  ))}
-                </select>
-                <input className="input" value={aTitle} onChange={(e) => setATitle(e.target.value)} maxLength={120} placeholder={t("f.achievement.ph")} />
-              </div>
-            </Field>
-            <Field label={t("f.projects")} className="span2">
-              <textarea className="textarea" rows={2} value={projects} onChange={(e) => setProjects(e.target.value)} maxLength={800} />
-            </Field>
-            <Field label={t("f.goals")} className="span2" hint={t("f.goals.hint")}>
-              <textarea className="textarea" rows={3} value={goals} onChange={(e) => setGoals(e.target.value)} maxLength={800} />
-            </Field>
-          </div>
+            {tried && !interests.length && <p className="sr-err" role="alert">{t("sr.pickOne")}</p>}
+          </>
         )}
 
         {error && <ErrorNote error={error} />}
 
-        <div className="row between" style={{ paddingTop: 12 }}>
-          <button className="btn btn-ghost" disabled={step === 0 || busy} onClick={() => setStep(step - 1)}>
-            <Icon name="back" /> {t("common.back")}
-          </button>
-          <div className="row">
-            {step > 0 && (
-              <button className="btn btn-quiet" disabled={busy} onClick={skip}>
-                {t("onb.skip")}
-              </button>
-            )}
-            <button className="btn btn-accent" disabled={busy} onClick={next}>
-              {busy ? <Spinner /> : step < 2 ? t("common.next") : t("onb.finish")}
-             
+        <div className="sr-onb-foot">
+          {step === 1 && (
+            <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => setStep(0)}>
+              <Icon name="back" /> {t("common.back")}
             </button>
-          </div>
+          )}
+          <button className="btn btn-accent" disabled={busy}>
+            {busy ? <Spinner /> : step === 0 ? t("common.next") : t("sr.start")}
+          </button>
         </div>
-        <p className="hint">{t("onb.privacy")}</p>
-      </div>
-    </div>
+      </form>
     </div>
   );
 }

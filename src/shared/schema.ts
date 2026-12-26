@@ -13,6 +13,10 @@ export const INTERESTS = [
   "writing",
   "arts",
   "study_abroad",
+  "chess",
+  "music",
+  "environment",
+  "debate",
 ] as const;
 export type Interest = (typeof INTERESTS)[number];
 
@@ -27,6 +31,10 @@ export const CATEGORIES = [
   "leadership",
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
+
+/** What an opportunity is about. Drives the Explore filter. */
+export const FIELDS = ["hackathon", "coding", "math", "science", "space", "robotics", "chess", "art", "music", "film", "writing", "debate", "business", "environment", "social", "languages", "study"] as const;
+export type Field = (typeof FIELDS)[number];
 
 export const ACHIEVEMENT_KINDS = [
   "project",
@@ -87,6 +95,7 @@ export const opportunitySchema = z.object({
   name: z.string(),
   organization: z.string(),
   category: z.enum(CATEGORIES),
+  field: z.enum(FIELDS).optional(),
   tags: z.array(z.enum(INTERESTS)),
   format: z.enum(["online", "in_person", "hybrid", "unknown"]),
   summary: localized,
@@ -115,7 +124,8 @@ export const opportunitySchema = z.object({
   requirements: z.array(localized),
   documents: z.array(localized).default([]),
   verification: z.object({
-    status: z.enum(["verified", "partial", "unverified"]),
+    /** listed: official link only, dates/rules not read yet. auto: imported from the organising platform's feed. */
+    status: z.enum(["verified", "partial", "unverified", "listed", "auto"]),
     lastVerified: isoDate,
     gaps: z.array(localized),
     conflicts: z.array(localized),
@@ -167,7 +177,7 @@ export const profileInputSchema = z.object({
   citizenship: z.string().length(2).nullable().optional(),
   grade: z.number().int().min(1).max(12).nullable().optional(),
   languages: z.array(z.string().trim().min(1).max(30)).max(10).optional(),
-  interests: z.array(z.enum(INTERESTS)).max(10).optional(),
+  interests: z.array(z.enum(INTERESTS)).max(14).optional(),
   skills: z.array(z.string().trim().min(1).max(40)).max(30).optional(),
   goals: z.string().trim().max(800).optional(),
   currentProjects: z.string().trim().max(800).optional(),

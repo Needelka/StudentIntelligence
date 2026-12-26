@@ -23,7 +23,7 @@ async function boot(port: number, env: Record<string, string>): Promise<ChildPro
   const db = `/tmp/si-test-${port}.db`;
   for (const s of ["", "-wal", "-shm"]) rmSync(db + s, { force: true });
   const child = spawn("npx", ["tsx", "src/server/index.ts"], {
-    env: { ...process.env, PORT: String(port), DB_PATH: db, NODE_ENV: "production", ANTHROPIC_API_KEY: "", AUTH_RATE_MAX: "1000", SIGNIN_RATE_MAX: "1000", ...env },
+    env: { ...process.env, PORT: String(port), DB_PATH: db, NODE_ENV: "production", ANTHROPIC_API_KEY: "", AUTH_RATE_MAX: "1000", ENABLE_DEMO: "1", CATALOG: "0", SYNC: "0", SIGNIN_RATE_MAX: "1000", ...env },
     stdio: "ignore",
   });
   for (let i = 0; i < 60; i++) {
@@ -302,15 +302,16 @@ async function phaseB() {
 async function phaseD() {
   console.log("Phase D — Groq provider (OpenAI-format wire, translated)");
   const gstub = await startGroqStub(3299); // 3299 is taken by phase B, which has been closed
-  const child3 = await boot(3204, { GROQ_API_KEY: "gsk-test", GROQ_BASE_URL: "http://localhost:3299" });
+  const child3 = await boot(3204, { GROQ_MODEL: "llama-3.3-70b-versatile", GROQ_API_KEY: "gsk-test", GROQ_BASE_URL: "http://localhost:3299" });
   try {
     const c = new Client("http://localhost:3204");
     await c.req("POST", "/session/guest");
     await c.req("PUT", "/profile", { displayName: "T", birthDate: "2010-03-14", country: "UZ", grade: 10, interests: ["space"], onboarded: true });
     const st = await c.req("GET", "/system/status");
-    ok(st.json.ai.configured === true && st.json.ai.provider === "groq" && st.json.ai.model === "llama-3.3-70b-versatile", "Groq selected by GROQ_API_KEY, default model reported", st.json.ai);
+    ok(st.json.ai.configured === true && st.json.ai.provider === "groq" && st.json.ai.model === null, "Groq selected by GROQ_API_KEY, model name not exposed", st.json.ai);
     const ch = await c.req("POST", "/advisor/chat", { message: "What is open?" });
     ok(ch.status === 200 && ch.json.assistant.opportunityIds.includes("yygs-2027"), "advisor tool loop works through Groq", ch);
+    ok(gstub.calls.filter((x) => x === "retired").length === 1, "a retired model is replaced once and the chat still works", gstub.calls);
     ok(gstub.calls.includes("advisor:tool_calls") && gstub.calls.includes("advisor:final"), "Groq stub saw the tool call and the tool result");
     ok(gstub.problems.length === 0, "request translated to OpenAI format correctly", gstub.problems);
     const e = await c.req("POST", "/essays", { title: "E" });
@@ -340,9 +341,29 @@ async function phaseCheck() {
   }
 }
 
+async function phaseCatalog() {
+  console.log("Phase E — catalog and required questionnaire");
+  const child = await boot(3388, { CATALOG: "1" });
+  try {
+    const c = new Client("http://localhost:3388");
+    await c.req("POST", "/session/guest");
+    const skip = await c.req("PUT", "/profile", { displayName: "T", onboarded: true });
+    ok(skip.status === 400 && skip.json.error === "profile_incomplete", "questionnaire cannot be skipped", skip);
+    const all = await c.req("GET", "/opportunities?status=all");
+    const items = all.json.items as any[];
+    ok(items.length >= 150, "at least 150 events", items.length);
+    ok(new Set(items.map((i) => i.opportunity.field)).size >= 15, "many different fields");
+    ok(items.every((i) => i.opportunity.sources.length && i.opportunity.field), "every event has a source and a field");
+    ok(items.filter((i) => i.opportunity.verification.status === "listed").every((i) => !i.opportunity.cycle.deadline && i.eligibility.verdict === "cannot_verify"), "link-only records claim no dates or eligibility");
+  } finally {
+    child.kill();
+  }
+}
+
 await phaseA();
 await phaseCheck();
 await phaseB();
 await phaseD();
+await phaseCatalog();
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

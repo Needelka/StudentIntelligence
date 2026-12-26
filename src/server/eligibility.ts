@@ -220,6 +220,10 @@ function placeCriterion(
 }
 
 export function evaluate(opp: Opportunity, profile: Profile | null, now: Date, lang: Lang): EligibilityResult {
+  // Only the link is known for these records: no rule has been read, so nothing is checked.
+  if (opp.verification.status === "listed" || opp.verification.status === "auto") {
+    return { verdict: "cannot_verify", availability: availabilityOf(opp, now), criteria: [], confirm: [], caveats: [] };
+  }
   const criteria = [
     ageCriterion(opp, profile, now, lang),
     gradeCriterion(opp, profile, lang),

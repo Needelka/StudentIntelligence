@@ -123,8 +123,8 @@ export function buildRouter(): Router {
   r.get("/system/status", (_req, res) => {
     const data = loadOpportunities();
     const body: SystemStatus = {
-      ai: { configured: aiConfigured(), model: aiConfigured() ? config.ai.model : null, provider: config.ai.provider },
-      opportunityCount: data.items.length,
+      ai: { configured: aiConfigured(), model: null, provider: config.ai.provider },
+      opportunityCount: allOpportunities().length,
       dataVerifiedOn: data.verifiedOn,
       now: now().toISOString(),
     };
@@ -137,11 +137,13 @@ export function buildRouter(): Router {
     setSession(res, token);
     res.status(201).json({ profile: db.userByToken(token) });
   });
-  r.post("/session/demo", (req, res) => {
-    const { token } = seedDemoUser(req.lang);
-    setSession(res, token);
-    res.status(201).json({ profile: db.userByToken(token) });
-  });
+  // Sample account for automated tests only; never enabled on the live site.
+  if (process.env.ENABLE_DEMO === "1")
+    r.post("/session/demo", (req, res) => {
+      const { token } = seedDemoUser(req.lang);
+      setSession(res, token);
+      res.status(201).json({ profile: db.userByToken(token) });
+    });
   /* ───────────── accounts: e-mail + password (verified via Resend), Google, password reset ───────────── */
 
   const baseUrl = (req: Request) => config.appUrl || `${req.protocol}://${req.get("host")}`;
@@ -324,6 +326,11 @@ export function buildRouter(): Router {
   r.put("/profile", (req, res) => {
     const u = requireUser(req);
     const patch = parse(profileInputSchema.partial(), req.body);
+    if (patch.onboarded) {
+      const m = { ...u, ...Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined)) } as Profile;
+      const missing = [!m.displayName && "name", !m.birthDate && "birthDate", !m.country && "country", !m.interests?.length && "interests"].filter(Boolean);
+      if (missing.length) throw new HttpError(400, `Fill in: ${missing.join(", ")}`, "profile_incomplete");
+    }
     res.json({ profile: db.updateProfile(u.id, patch) });
   });
 
@@ -346,7 +353,7 @@ export function buildRouter(): Router {
     q: z.string().trim().max(100).optional(),
     category: z.enum(CATEGORIES).optional(),
     status: z.enum(["open", "closed", "all"]).optional(),
-    verification: z.enum(["verified", "partial", "unverified"]).optional(),
+    verification: z.enum(["verified", "partial", "unverified", "listed", "auto"]).optional(),
     verdict: z.enum(["meets_published", "cannot_verify", "not_eligible"]).optional(),
     interest: z.enum(INTERESTS).optional(),
     country: z.string().length(2).optional(),
@@ -368,7 +375,7 @@ export function buildRouter(): Router {
     const at = now();
     const birth = new Date(Date.UTC(at.getUTCFullYear() - q.age, at.getUTCMonth() - 6, at.getUTCDate()));
     const profile = { birthDate: birth.toISOString().slice(0, 10), grade: q.grade, country: q.country, citizenship: q.country } as Profile;
-    const rows = allOpportunities().map((o) => ({ o, el: evaluate(o, profile, at, req.lang) }));
+    const rows = loadOpportunities().items.map((o) => ({ o, el: evaluate(o, profile, at, req.lang) }));
     const count = (v: string) => rows.filter((x) => x.el.verdict === v).length;
     const body: LockCheck = {
       total: rows.length,
@@ -417,7 +424,7 @@ export function buildRouter(): Router {
     });
 
     const sort = q.sort ?? (req.user ? "match" : "deadline");
-    const rank = { verified: 0, partial: 1, unverified: 2 };
+    const rank = { verified: 0, partial: 1, auto: 2, listed: 3, unverified: 4 };
     items.sort((a, b) => {
       if (sort === "match") return b.matchScore - a.matchScore;
       if (sort === "name") return a.opportunity.name.localeCompare(b.opportunity.name);

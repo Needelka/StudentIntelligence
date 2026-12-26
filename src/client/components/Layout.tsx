@@ -13,19 +13,18 @@ type Item = { to: string; key: string; icon: string; count?: number };
 
 export function Layout() {
   const { t } = useI18n();
-  const { profile, logout } = useSession();
+  const { profile } = useSession();
   const [cmd, setCmd] = useState(false);
   const loc = useLocation();
   const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), [loc.pathname], "apps");
   const list = apps.data?.applications ?? [];
   const nav: Item[] = [
-    { to: "/", key: "dz.home", icon: "home" },
-    { to: "/opportunities", key: "nav.opportunities", icon: "compass" },
-    { to: "/plan", key: "nav.plan", icon: "flag", count: list.length },
-    { to: "/growth", key: "nav.growth", icon: "chart" },
-    { to: "/advisor", key: "nav.advisor", icon: "chat" },
+    { to: "/", key: "sr.explore", icon: "compass" },
+    { to: "/plan", key: "sr.mine", icon: "flag", count: list.length },
+    { to: "/advisor", key: "sr.ai", icon: "chat" },
+    { to: "/profile", key: "sr.me", icon: "gear" },
   ];
-  const here = (to: string) => (to === "/" ? loc.pathname === "/" : loc.pathname.startsWith(to));
+  const here = (to: string) => (to === "/" ? loc.pathname === "/" || loc.pathname.startsWith("/opportunities") : to === "/profile" ? loc.pathname.startsWith("/profile") || loc.pathname.startsWith("/growth") : loc.pathname.startsWith(to));
 
 
   useEffect(() => {
@@ -75,45 +74,18 @@ export function Layout() {
           </Link>
         </div>
       </header>
-      <div className="dz-body">
-        <aside className="dz-side">
-          <nav className="dz-nav" aria-label="Main">
-            {nav.map((n) => (
-              <div key={n.to} className="dz-group">
-                <Link to={n.to} title={t(n.key)} aria-current={here(n.to) ? "page" : undefined} className={`dz-link${here(n.to) ? " active" : ""}`}>
-                  <Icon name={n.icon} size={21} />
-                  <span>{t(n.key)}</span>
-                  {!!n.count && <em>{n.count}</em>}
-                </Link>
-              </div>
-            ))}
-            <Link to="/profile" className={`dz-link dz-last${here("/profile") ? " active" : ""}`} title={t("nav.profile")}>
-              <Icon name="gear" size={21} />
-              <span>{t("nav.profile")}</span>
-            </Link>
-          </nav>
-        </aside>
-        <div className="dz-col">
-      {profile?.isDemo && (
-        <div className="banner-bar">
-          <div className="banner-bar-in">
-            <b>{t("demo.bar")}</b>
-            <button
-              className="link"
-              onClick={async () => {
-                await logout();
-              }}
-            >
-              {t("demo.leave")}
-            </button>
-          </div>
-        </div>
-      )}
-      <main className="main" key={loc.pathname}>
+      <main className="main sr-main" key={loc.pathname}>
         <Outlet />
       </main>
-        </div>
-      </div>
+      <nav className="sr-dock" aria-label="Main">
+        {nav.map((n) => (
+          <Link key={n.to} to={n.to} aria-current={here(n.to) ? "page" : undefined} className={here(n.to) ? "on" : ""}>
+            <Icon name={n.icon} size={20} />
+            <span>{t(n.key)}</span>
+            {!!n.count && <em>{n.count}</em>}
+          </Link>
+        ))}
+      </nav>
       {cmd && <CommandPalette onClose={() => setCmd(false)} />}
     </div>
   );

@@ -70,6 +70,7 @@ function toGroq(p: { model: string; max_tokens: number; system: string; messages
   return {
     model: p.model,
     max_tokens: p.max_tokens,
+    ...(p.model.includes("gpt-oss") ? { reasoning_effort: "low" } : {}),
     messages,
     ...(p.tools?.length ? { tools: p.tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema } })), tool_choice: "auto" } : {}),
   };
@@ -91,9 +92,27 @@ function fromGroq(j: { choices?: { message?: { content?: string | null; tool_cal
   return { content, stop_reason: msg.tool_calls?.length ? "tool_use" : "end_turn" };
 }
 
+/* Groq retires models from time to time. When the configured one is gone, pick a replacement from the live list. */
+const PREFERRED = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+let replacement = "";
+const isGone = (status: number, detail: string) => (status === 404 || status === 400) && /decommission|does not exist|not found|no longer|deprecat/i.test(detail);
+async function findReplacement(current: string): Promise<string> {
+  try {
+    const res = await fetch(`${config.ai.baseUrl}/models`, { headers: { authorization: `Bearer ${config.ai.apiKey}` }, signal: AbortSignal.timeout(10_000) });
+    const ids = ((await res.json()) as { data?: { id: string }[] }).data?.map((m) => m.id) ?? [];
+    const pick = PREFERRED.find((m) => m !== current && ids.includes(m)) ?? ids.find((m) => m !== current && /gpt-oss|llama|qwen/i.test(m) && !/guard|whisper|tts|safeguard/i.test(m));
+    if (pick) return pick;
+  } catch {
+    /* fall through to the default */
+  }
+  return PREFERRED.find((m) => m !== current)!;
+}
+
 async function post(body: unknown, attempt = 0): Promise<ApiResponse> {
   if (!aiConfigured()) throw new AiNotConfigured();
   const groq = config.ai.provider === "groq";
+  const model = (groq && replacement) || config.ai.model;
+  if (groq) body = { ...(body as object), model };
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), config.ai.timeoutMs);
   try {
@@ -106,12 +125,6 @@ async function post(body: unknown, attempt = 0): Promise<ApiResponse> {
       signal: ctrl.signal,
     });
     if (!res.ok) {
-      // Groq's Llama models now and then emit a malformed tool call, which comes back as a 400 that a retry usually clears.
-      const retryable = res.status === 429 || res.status >= 500 || (groq && res.status === 400);
-      if (retryable && attempt < 1) {
-        await new Promise((r) => setTimeout(r, 900));
-        return post(body, attempt + 1);
-      }
       let detail = "";
       try {
         const j = (await res.json()) as { error?: { message?: string } };
@@ -119,13 +132,24 @@ async function post(body: unknown, attempt = 0): Promise<ApiResponse> {
       } catch {
         /* non-JSON error body */
       }
+      if (groq && !replacement && isGone(res.status, detail)) {
+        replacement = await findReplacement(model);
+        console.warn(`[ai] model "${model}" is unavailable, switching to "${replacement}". Update GROQ_MODEL.`);
+        return post(body, attempt);
+      }
+      // Groq's Llama models now and then emit a malformed tool call, which comes back as a 400 that a retry usually clears.
+      const retryable = res.status === 429 || res.status >= 500 || (groq && res.status === 400);
+      if (retryable && attempt < 1) {
+        await new Promise((r) => setTimeout(r, 900));
+        return post(body, attempt + 1);
+      }
       const friendly =
         res.status === 401
           ? `The AI provider rejected the API key. Check ${KEY_NAME()}.`
-          : res.status === 429
-            ? "The AI provider is rate-limiting requests. Try again in a moment."
+          : res.status === 429 || res.status === 413
+            ? "The free AI limit is used up for this minute. Try again in a minute."
             : res.status === 404
-              ? `The AI model "${config.ai.model}" was not found. Check ${MODEL_NAME()}.`
+              ? `The AI model "${model}" was not found. Check ${MODEL_NAME()}.`
               : `The AI provider returned an error (${res.status}).${detail ? " " + detail : ""}`;
       throw new AiError(friendly, res.status);
     }

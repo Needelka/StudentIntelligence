@@ -76,9 +76,14 @@ export function startGroqStub(port: number) {
         res.writeHead(status, { "content-type": "application/json" });
         res.end(JSON.stringify(body));
       };
+      if (req.url === "/models") return send(200, { data: [{ id: "openai/gpt-oss-120b" }] });
       if (req.url !== "/chat/completions") return send(404, { error: { message: "wrong path " + req.url } });
       if (req.headers.authorization !== "Bearer gsk-test") return send(401, { error: { message: "bad key" } });
       const body = JSON.parse(raw);
+      if (body.model === "llama-3.3-70b-versatile") {
+        calls.push("retired");
+        return send(404, { error: { message: "The model `llama-3.3-70b-versatile` has been decommissioned." } });
+      }
       const msgs = body.messages as { role: string; content?: string; tool_calls?: any[]; tool_call_id?: string }[];
       if (msgs[0]?.role !== "system") problems.push("first message is not system");
       const answer = (message: object, finish = "stop") => send(200, { choices: [{ message: { role: "assistant", ...message }, finish_reason: finish }] });

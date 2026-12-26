@@ -90,12 +90,12 @@ export function VerdictGlyph({ v, size = 16 }: { v: "meets_published" | "cannot_
   );
 }
 
-export function Stamp({ status, date }: { status: "verified" | "partial" | "unverified"; date?: string }) {
+export function Stamp({ status, date }: { status: "verified" | "partial" | "unverified" | "listed" | "auto"; date?: string }) {
   const { t, date: fmt } = useI18n();
   return (
     <span className={cx("stamp", status)} title={t(`ver.${status}.hint`)}>
       {t(`ver.${status}`)}
-      {date && status !== "unverified" ? ` ${fmt(date, { day: "2-digit", month: "short", year: "numeric" })}` : ""}
+      {date && (status === "verified" || status === "partial") ? ` ${fmt(date, { day: "2-digit", month: "short", year: "numeric" })}` : ""}
     </span>
   );
 }

@@ -461,7 +461,7 @@ export function Welcome() {
         <section className="z-wrap fin" id="check">
           <h2>{t("z.fin.h")}</h2>
           <p className="fin-sub">{t("z.fin.sub")}</p>
-          <Lock records={all.data?.items ?? []} />
+          <Lock records={(all.data?.items ?? []).filter((i) => i.opportunity.verification.status === "verified" || i.opportunity.verification.status === "partial")} />
           <p className="fin-after">{t("z.fin.after")}</p>
           <Link to="/signup" className="btn z-go btn-lg">
             {t("z.cta")}

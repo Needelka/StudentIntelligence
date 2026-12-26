@@ -11,6 +11,10 @@ export const INTEREST_LABELS: Record<Interest, { en: string; ru: string; uz: str
   writing: { en: "Writing & humanities", ru: "Тексты и гуманитарные науки", uz: "Yozuv va gumanitar fanlar" },
   arts: { en: "Arts & media", ru: "Искусство и медиа", uz: "San’at va media" },
   study_abroad: { en: "Studying abroad", ru: "Учёба за рубежом", uz: "Chet elda o‘qish" },
+  chess: { en: "Chess", ru: "Шахматы", uz: "Shaxmat" },
+  music: { en: "Music", ru: "Музыка", uz: "Musiqa" },
+  environment: { en: "Ecology & nature", ru: "Экология и природа", uz: "Ekologiya va tabiat" },
+  debate: { en: "Debate & speaking", ru: "Дебаты и выступления", uz: "Debat va notiqlik" },
 };
 
 export const interestLabel = (i: Interest, lang: Lang) => INTEREST_LABELS[i]?.[lang] ?? i;

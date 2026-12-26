@@ -28,7 +28,7 @@ plan, growth, editor, versions) works.
 | Variable | Needed for |
 |---|---|
 | `GROQ_API_KEY` | Advisor, essay feedback, Next Move wording through Groq. Server-side only; never sent to the browser. |
-| `GROQ_MODEL` | optional, default `llama-3.3-70b-versatile` |
+| `GROQ_MODEL` | optional, default `openai/gpt-oss-120b` |
 | `ANTHROPIC_API_KEY` / `ANTHROPIC_MODEL` | alternative provider (default model `claude-sonnet-5-5`). Used only when no Groq key is set, unless `AI_PROVIDER` says otherwise. |
 
 No other external service is used.
@@ -129,3 +129,11 @@ Build command `npm install && npm run build`, start command `npm start` (with `N
 Side menu (bottom bar on phones), a seven-step path on the home screen that fills in from the student's own records, and a stats column. The landing page no longer has a demo button; the labelled demo session is still available through `POST /api/session/demo`.
 
 Essay Lab was removed from the interface (its API endpoints remain). Home shows three steps: profile, opportunities, plan.
+
+## Events (r30)
+
+- `data/opportunities.json`: 11 hand-checked records.
+- `data/catalog.json`: ~160 recurring contests and programmes. Name, organiser, official link only. Dates and rules are not stored; links have not all been opened by hand. The server drops links that answer 404/410.
+- Live feeds (`src/server/sync.ts`): Devpost, Codeforces, CTFtime, Lichess. Refreshed on start and every 6 hours. `SYNC=0` turns it off.
+- `/api/session/demo` exists only when `ENABLE_DEMO=1` (tests).
+- If the configured Groq model has been retired, the server switches to an available one and logs a warning.

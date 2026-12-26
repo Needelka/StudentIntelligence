@@ -2,7 +2,8 @@ import express from "express";
 import path from "node:path";
 import { existsSync } from "node:fs";
 import { aiConfigured, config, googleConfigured, mailConfigured } from "./config";
-import { loadOpportunities } from "./opportunities";
+import { allOpportunities, loadOpportunities } from "./opportunities";
+import { startSync } from "./sync";
 import { buildRouter } from "./routes";
 
 // Fail fast on bad data before accepting any traffic.
@@ -43,8 +44,9 @@ async function mountFrontend() {
 await mountFrontend();
 
 app.listen(config.port, () => {
+  startSync();
   console.log(`\nStudentRise running on http://localhost:${config.port}`);
-  console.log(`  opportunities loaded: ${data.items.length} (verified ${data.verifiedOn})`);
+  console.log(`  opportunities: ${allOpportunities().length} (${data.items.length} hand-checked, ${data.verifiedOn})`);
   console.log(`  AI advisor: ${aiConfigured() ? `enabled (${config.ai.provider}: ${config.ai.model})` : "NOT configured — set GROQ_API_KEY (or ANTHROPIC_API_KEY)"}`);
   console.log(`  email (Resend): ${mailConfigured() ? "enabled" : "NOT configured — set RESEND_API_KEY"}`);
   console.log(`  Google sign-in: ${googleConfigured() ? "enabled" : "NOT configured — set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET"}`);

@@ -5,7 +5,7 @@ import { matchContext, scoreOpportunity } from "../nextmove";
 import { addToPlan } from "../plan";
 import * as db from "../db";
 import { createMessage, AiError, type ApiMessage, type ContentBlock, type ToolDef } from "./anthropic";
-import { INTERESTS, ACHIEVEMENT_KINDS, type Lang, type Opportunity, type Profile } from "../../shared/schema";
+import { INTERESTS, ACHIEVEMENT_KINDS, FIELDS, type Lang, type Opportunity, type Profile } from "../../shared/schema";
 
 const L = (lang: Lang, x: { en: string; ru: string; uz?: string }) => (lang === "ru" ? x.ru : lang === "uz" ? (x.uz ?? x.en) : x.en);
 
@@ -29,7 +29,8 @@ export const TOOLS: ToolDef[] = [
         categories: { type: "array", items: { type: "string" } },
         interests: { type: "array", items: { type: "string", enum: [...INTERESTS] } },
         include_closed: { type: "boolean", description: "Include cycles that are already closed. Default false." },
-        limit: { type: "integer", minimum: 1, maximum: 10 },
+        limit: { type: "integer", minimum: 1, maximum: 8 },
+        field: { type: "string", enum: [...FIELDS], description: "Area, e.g. chess, art, math, space." },
       },
       additionalProperties: false,
     },
@@ -109,6 +110,7 @@ const searchArgs = z.object({
   interests: z.array(z.enum(INTERESTS)).optional(),
   include_closed: z.boolean().optional(),
   limit: z.number().int().min(1).max(10).optional(),
+  field: z.enum(FIELDS).optional(),
 });
 
 function brief(opp: Opportunity, ctx: ToolCtx, profile: Profile | null) {
@@ -124,7 +126,8 @@ function brief(opp: Opportunity, ctx: ToolCtx, profile: Profile | null) {
     verification: opp.verification.status,
     last_verified: opp.verification.lastVerified,
     eligibility_verdict: el.verdict,
-    criteria: el.criteria.map((c) => ({ id: c.id, status: c.status, detail: c.detail })),
+    field: opp.field,
+    criteria: el.criteria.filter((c) => c.status !== "met").map((c) => ({ id: c.id, status: c.status, detail: c.detail })),
     official_url: opp.officialUrl,
   };
 }
@@ -169,6 +172,7 @@ function runTool(name: string, input: unknown, ctx: ToolCtx): unknown {
         .filter(({ opp, el }) => {
           if (!a.include_closed && el.availability === "closed") return false;
           if (a.categories?.length && !a.categories.includes(opp.category)) return false;
+          if (a.field && opp.field !== a.field) return false;
           if (a.interests?.length && !opp.tags.some((t) => a.interests!.includes(t))) return false;
           if (words.length) {
             const hay = `${opp.name} ${opp.organization} ${opp.summary.en} ${opp.tags.join(" ")} ${opp.category}`.toLowerCase();
@@ -177,7 +181,7 @@ function runTool(name: string, input: unknown, ctx: ToolCtx): unknown {
           return true;
         })
         .sort((x, y) => y.score - x.score)
-        .slice(0, a.limit ?? 6);
+        .slice(0, Math.min(a.limit ?? 5, 8));
       return {
         count: rows.length,
         note: rows.length ? undefined : "No matching records in the verified database. Do not invent alternatives.",
@@ -284,7 +288,7 @@ export function systemPrompt(lang: Lang, now: Date): string {
     "1. Every opportunity, deadline, eligibility rule, cost or link you mention MUST come from a tool result in this conversation. Never recall them from memory. If the database has no match, say so plainly and do not invent alternatives.",
     "2. Eligibility is computed by the platform. Report the verdict the tools return: 'meets_published' means the student meets the criteria the source published (not a guarantee), 'cannot_verify' means something is unknown, 'not_eligible' means a published rule is not met. Name the exact criterion behind it. Never say someone 'is eligible' on your own.",
     "3. Respect availability: do not present a closed cycle as open. For closed ones say the cycle is closed and what the record says about the next cycle.",
-    "4. If a record has verification gaps, conflicts, or status 'partial'/'unverified', say so briefly when recommending it.",
+    "4. If a record has verification gaps, conflicts, or status 'partial'/'unverified', say so briefly when recommending it. Status 'listed' means only the official link is known and 'auto' means it was imported from the organiser's platform: tell the student to check rules and dates there.",
     "5. Do not predict chances of winning or admission. Do not promise outcomes.",
     "6. Save profile facts with tools ONLY when the student explicitly states them. Never guess dates, organizations or results.",
     "",
@@ -306,7 +310,7 @@ export interface AdvisorResult {
 }
 
 export async function runAdvisor(userId: string, userText: string, lang: Lang, now: Date): Promise<AdvisorResult> {
-  const history = db.listMessages(userId, 20);
+  const history = db.listMessages(userId, 8);
   const messages: ApiMessage[] = history.map((m) => ({ role: m.role, content: m.content }));
   messages.push({ role: "user", content: userText });
   // The API requires alternating roles starting with a user turn.
@@ -322,7 +326,7 @@ export async function runAdvisor(userId: string, userText: string, lang: Lang, n
   const system = systemPrompt(lang, now);
 
   for (let step = 0; step < 7; step++) {
-    const res = await createMessage({ system, messages: merged, tools: TOOLS, maxTokens: 1600 });
+    const res = await createMessage({ system, messages: merged, tools: TOOLS, maxTokens: 2400 });
     const toolUses = res.content.filter((b): b is Extract<ContentBlock, { type: "tool_use" }> => b.type === "tool_use");
 
     if (res.stop_reason === "tool_use" && toolUses.length) {
