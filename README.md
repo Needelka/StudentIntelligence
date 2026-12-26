@@ -72,11 +72,7 @@ Centred hero over a faint grid with light pulses running along it (top of the pa
 segment to jump), a wall of real organisers from the database (grey to ink on hover), a three-step story with real app screenshots,
 a bento of capabilities, an animated community window, a "notes and spreadsheets" card, an FAQ, a closing card
 and a footer with a large StudentRise wordmark. Nav: How it works, Features, Community, FAQ,
-<<<<<<< HEAD
 Log in, See how it works, Start now (sheet menu on mobile). Boot animation min 1.8 s, once per session.
-=======
-Log in, Try the demo, Start now (sheet menu on mobile). Boot animation min 1.8 s, once per session.
->>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
 Names, deadlines, criteria, sources and check dates come from real records (`/api/opportunities`). The example
 student, tasks, essay feedback and bars are labelled examples. The community window is a concept preview only:
 no Discord server exists. There are no testimonials, user counts or partner logos; the wall shows organisers
@@ -127,10 +123,7 @@ A loading screen is shown on every load and every page change.
 In Google Cloud Console add `https://YOUR-APP.onrender.com/api/auth/google/callback` as an **Authorised redirect URI** and set the OAuth consent screen (while it is in "Testing", only listed test users can sign in). Without a persistent disk the SQLite file is wiped on every deploy.
 
 Build command `npm install && npm run build`, start command `npm start` (with `NODE_ENV=production`).
-<<<<<<< HEAD
 
 ## App interface (after sign-in)
 
 Side menu (bottom bar on phones), a seven-step path on the home screen that fills in from the student's own records, and a stats column. The landing page no longer has a demo button; the labelled demo session is still available through `POST /api/session/demo`.
-=======
->>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13

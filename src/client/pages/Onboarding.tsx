@@ -2,11 +2,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ACHIEVEMENT_KINDS, INTERESTS, type AchievementKind, type Interest, type Profile } from "../../shared/schema";
 import { ISO_COUNTRIES, countryName, interestLabel } from "../../shared/labels";
-<<<<<<< HEAD
 import { Field, Icon, Spinner, TagInput, BrandMark, ErrorNote } from "../components/ui";
-=======
-import { Field, Icon, Spinner, TagInput, ErrorNote } from "../components/ui";
->>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
 import { useI18n } from "../i18n";
 import { post, put, cx } from "../lib";
 import { useSession } from "../session";
@@ -78,10 +74,6 @@ export function Onboarding() {
   const [aKind, setAKind] = useState<AchievementKind>("competition");
 
   const birthErr = validateBirth(birth, t);
-<<<<<<< HEAD
-=======
-  const steps = [t("onb.s1"), t("onb.s2"), t("onb.s3")];
->>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
 
   const save = async (final: boolean) => {
     setBusy(true);
@@ -127,7 +119,6 @@ export function Onboarding() {
   };
 
   return (
-<<<<<<< HEAD
     <div className="shell dz dz-solo">
     <div className="page" style={{ maxWidth: 760 }}>
       <div className="dz-meter">
@@ -140,19 +131,6 @@ export function Onboarding() {
       <div className="page-head">
                 <h1 className="h1">{t(`onb.h${step + 1}`)}</h1>
         <p className="lede">{t(`onb.l${step + 1}`)}</p>
-=======
-    <div className="page" style={{ maxWidth: 860 }}>
-      <div className="page-head">
-                <h1 className="h1">{t(`onb.h${step + 1}`)}</h1>
-        <p className="lede">{t(`onb.l${step + 1}`)}</p>
-        <ol className="row" style={{ gap: 8 }} aria-label="steps">
-          {steps.map((s, i) => (
-            <li key={s} className={i === step ? "chip on" : "chip"} aria-current={i === step ? "step" : undefined} style={{ cursor: "default" }}>
-              {s}
-            </li>
-          ))}
-        </ol>
->>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
       </div>
 
       <div className="stack-lg" >
@@ -249,9 +227,6 @@ export function Onboarding() {
         <p className="hint">{t("onb.privacy")}</p>
       </div>
     </div>
-<<<<<<< HEAD
     </div>
-=======
->>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
   );
 }

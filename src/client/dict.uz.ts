@@ -114,10 +114,6 @@ export const uz: Record<string, string> = {
   "z.lk.wait": "Qoidalar tekshirilmoqda…",
   "z.lk.err": "Tekshiruv yuklanmadi. Qayta urinib ko‘ring",
   "z.cta": "Boshlash",
-<<<<<<< HEAD
-=======
-  "z.cta2": "Demoni sinash",
->>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
   "z.d.t1": "Profil",
   "z.d.t2": "Imkoniyatlar",
   "z.d.t3": "Moslikni tekshirish",
@@ -613,7 +609,6 @@ export const uz: Record<string, string> = {
   "au.58": "Yangi havola yuborish",
   "au.59": "Sizga mos dasturlarni toping",
   "au.60": "va vaqtida ariza bering.",
-<<<<<<< HEAD
   "z.cta2": "Qanday ishlaydi",
   "dz.home": "Mening yo‘lim",
   "dz.next": "Keyingi qadaming",
@@ -635,6 +630,4 @@ export const uz: Record<string, string> = {
   "dz.s.ach": "yutuq",
   "dz.why": "Nega mos va nima kerak",
   "dz.deadlines": "Yaqin muddatlar",
-=======
->>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
 };
