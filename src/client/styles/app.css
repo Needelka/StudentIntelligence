@@ -4517,6 +4517,7 @@ img.dc-av { object-fit: cover; background: #1c1d22; }
 .au .au-seal.spin::after { border-color: rgba(255, 255, 255, .18); border-top-color: #6f97ff; }
 .au .au-legal { color: #5c6178; }
 .au .au-show { border: 1px solid var(--ln); background: radial-gradient(80% 60% at 30% 55%, rgba(55, 92, 205, .26), transparent 70%), #000; }
+<<<<<<< HEAD
 
 /* ── r25: the app after sign-in: side menu, step path, chunky controls, black and blue ── */
 .shell.dz {
@@ -4721,3 +4722,5 @@ html:has(.shell.dz), body:has(.shell.dz) { background: #05060a; }
 .dz-row { flex-wrap: wrap; }
 .dz-row > span { min-width: 0; }
 .dz-row .verdict { white-space: normal; }
+=======
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13

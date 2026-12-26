@@ -1,6 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Profile, SystemStatus } from "../shared/schema";
 import { del, get, post } from "./lib";
+<<<<<<< HEAD
+=======
+import { useI18n } from "./i18n";
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
 
 interface SessionCtx {
   profile: Profile | null;
@@ -8,6 +12,10 @@ interface SessionCtx {
   loading: boolean;
   setProfile: (p: Profile) => void;
   startGuest: () => Promise<void>;
+<<<<<<< HEAD
+=======
+  startDemo: () => Promise<void>;
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
   logout: () => Promise<void>;
   deleteAccount: () => Promise<void>;
 }
@@ -17,6 +25,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [status, setStatus] = useState<SystemStatus | null>(null);
   const [loading, setLoading] = useState(true);
+<<<<<<< HEAD
+=======
+  const { lang } = useI18n();
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
 
   useEffect(() => {
     let alive = true;
@@ -34,6 +46,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const startGuest = useCallback(async () => setProfile((await post<{ profile: Profile }>("/session/guest")).profile), []);
+<<<<<<< HEAD
+=======
+  // The demo seeder writes starter tasks in the current UI language.
+  const startDemo = useCallback(async () => setProfile((await post<{ profile: Profile }>("/session/demo")).profile), [lang]);
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
   const logout = useCallback(async () => {
     await post("/session/logout");
     setProfile(null);
@@ -44,8 +61,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
+<<<<<<< HEAD
     () => ({ profile, status, loading, setProfile, startGuest, logout, deleteAccount }),
     [profile, status, loading, startGuest, logout, deleteAccount],
+=======
+    () => ({ profile, status, loading, setProfile, startGuest, startDemo, logout, deleteAccount }),
+    [profile, status, loading, startGuest, startDemo, logout, deleteAccount],
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

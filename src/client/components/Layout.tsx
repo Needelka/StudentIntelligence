@@ -7,12 +7,21 @@ import { BrandMark, Icon } from "./ui";
 import { CommandPalette } from "./CommandPalette";
 
 const NAV = [
+<<<<<<< HEAD
   { to: "/", key: "dz.home", icon: "home", end: true },
   { to: "/advisor", key: "nav.advisor", icon: "chat" },
   { to: "/opportunities", key: "nav.opportunities", icon: "compass" },
   { to: "/essays", key: "nav.essays", icon: "pen" },
   { to: "/growth", key: "nav.growth", icon: "chart" },
   { to: "/plan", key: "nav.plan", icon: "flag" },
+=======
+  { to: "/", key: "nav.overview", end: true },
+  { to: "/advisor", key: "nav.advisor" },
+  { to: "/opportunities", key: "nav.opportunities" },
+  { to: "/essays", key: "nav.essays" },
+  { to: "/growth", key: "nav.growth" },
+  { to: "/plan", key: "nav.plan" },
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
 ];
 
 export function Layout() {
@@ -39,6 +48,7 @@ export function Layout() {
   const mac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
   return (
+<<<<<<< HEAD
     <div className="shell dz">
       <aside className="dz-side">
         <Link to="/" className="dz-brand" aria-label="StudentRise">
@@ -69,6 +79,9 @@ export function Layout() {
         </div>
       </aside>
       <div className="dz-col">
+=======
+    <div className="shell">
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
       {profile?.isDemo && (
         <div className="banner-bar">
           <div className="banner-bar-in">
@@ -85,6 +98,37 @@ export function Layout() {
           </div>
         </div>
       )}
+<<<<<<< HEAD
+=======
+      <header className="topbar">
+        <div className="topbar-in">
+          <Link to="/" className="brand" aria-label="StudentRise">
+            <BrandMark />
+            <span className="brand-word">
+              Student<i>Rise</i>
+            </span>
+          </Link>
+          <nav className="navlinks" aria-label="Main">
+            {NAV.map((n) => (
+              <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `navlink${isActive ? " active" : ""}`}>
+                {t(n.key)}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="top-actions">
+            <LangSwitch />
+            <button className="kbdbtn" onClick={() => setCmd(true)} aria-label={t("cmd.open")}>
+              <Icon name="search" size={15} />
+              <span className="lbl">{t("cmd.short")}</span>
+              <span className="kbd">{mac ? "⌘" : "Ctrl"} K</span>
+            </button>
+            <Link to="/profile" className="avatar" aria-label={t("nav.profile")} title={profile?.displayName}>
+              {initials}
+            </Link>
+          </div>
+        </div>
+      </header>
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
       <main className="main" key={loc.pathname}>
         <Outlet />
       </main>
@@ -97,7 +141,10 @@ export function Layout() {
         </Link>
         <span>CosmoHack 2026</span>
       </footer>
+<<<<<<< HEAD
       </div>
+=======
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
       {cmd && <CommandPalette onClose={() => setCmd(false)} />}
     </div>
   );

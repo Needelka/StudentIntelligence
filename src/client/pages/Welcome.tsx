@@ -385,7 +385,11 @@ function Faq() {
           <b>{t("z.f.h2")}</b>
         </h2>
         <ul>
+<<<<<<< HEAD
           {[1, 2, 3, 7].map((q, i) => (
+=======
+          {[1, 2, 3, 5, 7].map((q, i) => (
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
             <li key={q} className={open === i ? "open" : ""}>
               <button aria-expanded={open === i} aria-controls={`fa-${q}`} onClick={() => setOpen(open === i ? -1 : i)}>
                 <span>{t(`z.f.q${q}`)}</span>
@@ -404,8 +408,35 @@ function Faq() {
 
 export function Welcome() {
   const { t } = useI18n();
+<<<<<<< HEAD
   const all = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?status=all"), []);
   const started = useContext(Booted);
+=======
+  const { status, startDemo } = useSession();
+  const nav = useNavigate();
+  const all = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?status=all"), []);
+  const started = useContext(Booted);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+
+  const runDemo = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      await startDemo();
+      nav("/");
+    } catch (e) {
+      setError(e as Error);
+      setBusy(false);
+    }
+  };
+
+  const demoBtn = (cls: string) => (
+    <button className={"btn " + cls} disabled={busy} onClick={runDemo}>
+      {busy ? <Spinner /> : t("z.cta2")}
+    </button>
+  );
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
 
   return (
     <div className={"sl zl" + (started ? " go" : "")}>
@@ -422,12 +453,20 @@ export function Welcome() {
               <Link to="/signup" className="btn z-go btn-lg">
                 {t("z.cta")}
               </Link>
+<<<<<<< HEAD
               <button type="button" className="btn btn-quiet btn-lg" onClick={() => document.getElementById("tour")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" })}>
                 {t("z.cta2")}
               </button>
             </div>
           </div>
           <div className="hx-win" id="tour">
+=======
+              {demoBtn("btn-quiet btn-lg")}
+            </div>
+            {error && <ErrorNote error={error} />}
+          </div>
+          <div className="hx-win">
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
             <div className="hx-card z-demo">
               <Demo />
             </div>

@@ -143,7 +143,11 @@ export function Auth({ mode }: { mode: AuthMode }) {
   const nav = useNavigate();
   const { t } = useI18n();
   const [sp] = useSearchParams();
+<<<<<<< HEAD
   const { setProfile } = useSession();
+=======
+  const { setProfile, startDemo } = useSession();
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
   const cfg = useAuthConfig();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | Error | null>(null);
@@ -353,6 +357,14 @@ export function Auth({ mode }: { mode: AuthMode }) {
                 {mode === "up" && (<>{t("au.55")} <Link to="/signin">{t("au.49")}</Link></>)}
                 {(mode === "forgot" || mode === "reset") && <Link to="/signin">{t("au.56")}</Link>}
               </p>
+<<<<<<< HEAD
+=======
+              {(mode === "in" || mode === "up") && (
+                <button type="button" className="au-demo" disabled={busy} onClick={async () => { setBusy(true); try { await startDemo(); nav("/"); } catch (e) { setError(e as Error); setBusy(false); } }}>
+                  {t("au.57")}
+                </button>
+              )}
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
             </form>
           )}
         </div>

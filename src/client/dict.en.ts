@@ -156,6 +156,10 @@ export const en: Record<string, string> = {
   "z.lk.wait": "Checking the rules…",
   "z.lk.err": "The check didn’t load. Try again",
   "z.cta": "Start now",
+<<<<<<< HEAD
+=======
+  "z.cta2": "Try the demo",
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
   "z.for": "For students aged 13–18 planning their next step",
   "z.d.t1": "Profile",
   "z.d.t2": "Opportunities",
@@ -1034,6 +1038,7 @@ export const en: Record<string, string> = {
   "au.58": "Send a new link",
   "au.59": "Find programmes that fit you",
   "au.60": "and apply in time.",
+<<<<<<< HEAD
   "z.cta2": "See how it works",
   "dz.home": "My path",
   "dz.next": "Your next step",
@@ -1055,4 +1060,6 @@ export const en: Record<string, string> = {
   "dz.s.ach": "achievements",
   "dz.why": "Why it fits and what it asks",
   "dz.deadlines": "Next deadlines",
+=======
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
 };

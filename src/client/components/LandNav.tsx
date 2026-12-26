@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
+<<<<<<< HEAD
 import { Link } from "react-router-dom";
+=======
+import { Link, useNavigate } from "react-router-dom";
+import { useSession } from "../session";
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
 import { BrandMark } from "./ui";
 import { useI18n } from "../i18n";
 import { LangSwitch } from "./LangSwitch";
@@ -20,6 +25,20 @@ export function goTo(id: string) {
 /** Top bar: brand, three section links, language, Sign in, Get started. Below 900px the links move into a sheet. */
 export function LandNav({ links = true }: { links?: boolean }) {
   const { t } = useI18n();
+<<<<<<< HEAD
+=======
+  const { startDemo } = useSession();
+  const nav = useNavigate();
+  const demo = async () => {
+    setOpen(false);
+    try {
+      await startDemo();
+      nav("/");
+    } catch {
+      nav("/signin");
+    }
+  };
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
   const [active, setActive] = useState("");
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
@@ -113,9 +132,15 @@ export function LandNav({ links = true }: { links?: boolean }) {
               {t("z.nav.login")}
             </Link>
           </nav>
+<<<<<<< HEAD
           <a className="btn btn-quiet" href="#tour" onClick={jump("tour")}>
             {t("z.cta2")}
           </a>
+=======
+          <button className="btn btn-quiet" onClick={demo}>
+            {t("z.nav.demo")}
+          </button>
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
           <Link to="/signup" className="btn btn-accent" onClick={() => setOpen(false)}>
             {t("z.nav.start")}
           </Link>

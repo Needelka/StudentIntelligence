@@ -6,6 +6,7 @@ import { ApiError, cx } from "../lib";
 /* ───────────── icons (hand-drawn set, 1.6 stroke) ───────────── */
 
 const PATHS: Record<string, string> = {
+<<<<<<< HEAD
   home: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
   chat: "M4 5h16v11H11l-5 4v-4H4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01",
   compass: "M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z",
@@ -15,6 +16,8 @@ const PATHS: Record<string, string> = {
   user: "M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-4.5 4-6 8-6s7 1.500 8 6",
   trophy: "M8 4h8v6a4 4 0 01-8 0zM8 6H4c0 3 1.5 4 4 4M16 6h4c0 3-1.5 4-4 4M12 14v4M8 20h8",
   target: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z",
+=======
+>>>>>>> 321ce1c77ad05757258fb48ebdc2b66e2f583a13
   check: "M5 12.5l4.5 4.5L19 7.5",
   x: "M6 6l12 12M18 6L6 18",
   arrow: "M4 12h15M13 6l6 6-6 6",
