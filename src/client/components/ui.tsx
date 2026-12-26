@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Availability, Verdict } from "../../shared/schema";
 import { useI18n } from "../i18n";
 import { ApiError, cx } from "../lib";
@@ -187,35 +187,6 @@ export function Field({ label, hint, error, children, className }: { label: stri
       {children}
       {error ? <span className="err">{error}</span> : hint ? <span className="hint">{hint}</span> : null}
     </label>
-  );
-}
-
-export function TagInput({ value, onChange, placeholder, max = 20 }: { value: string[]; onChange: (v: string[]) => void; placeholder?: string; max?: number }) {
-  const [draft, setDraft] = useState("");
-  const add = (raw: string) => {
-    const v = raw.trim().replace(/,$/, "").trim();
-    if (!v || value.some((x) => x.toLowerCase() === v.toLowerCase()) || value.length >= max) return setDraft("");
-    onChange([...value, v.slice(0, 40)]);
-    setDraft("");
-  };
-  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" || e.key === ",") {
-      e.preventDefault();
-      add(draft);
-    } else if (e.key === "Backspace" && !draft && value.length) onChange(value.slice(0, -1));
-  };
-  return (
-    <div className="taginput">
-      {value.map((v) => (
-        <span className="tag" key={v}>
-          {v}
-          <button type="button" aria-label={`remove ${v}`} onClick={() => onChange(value.filter((x) => x !== v))}>
-            <Icon name="x" size={12} />
-          </button>
-        </span>
-      ))}
-      <input value={draft} placeholder={value.length ? "" : placeholder} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} onBlur={() => draft && add(draft)} />
-    </div>
   );
 }
 

@@ -1,3 +1,4 @@
+import { knownOnly, LANGUAGE_OPTIONS, SKILL_OPTIONS } from "../shared/options";
 import { accessSync, constants, mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -194,9 +195,9 @@ function toProfile(r: Row): Profile {
     country: r.country ?? null,
     citizenship: r.citizenship ?? null,
     grade: r.grade ?? null,
-    languages: json(r.languages, []),
+    languages: knownOnly(LANGUAGE_OPTIONS, json(r.languages, [])),
     interests: json<Interest[]>(r.interests, []),
-    skills: json(r.skills, []),
+    skills: knownOnly(SKILL_OPTIONS, json(r.skills, [])),
     goals: r.goals,
     currentProjects: r.current_projects,
     onboarded: !!r.onboarded,
@@ -358,7 +359,7 @@ const toAchievement = (r: Row): Achievement => ({
   date: r.date ?? null,
   description: r.description,
   evidenceUrl: r.evidence_url ?? null,
-  skills: json(r.skills, []),
+  skills: knownOnly(SKILL_OPTIONS, json(r.skills, [])),
   tags: json(r.tags, []),
   createdAt: r.created_at,
 });

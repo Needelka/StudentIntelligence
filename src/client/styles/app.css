@@ -4978,3 +4978,16 @@ html:has(.shell.dz), body:has(.shell.dz) { background: #000; }
 .shell.dz .sr-main .empty, .shell.dz .sr-main .setup { padding: 24px 22px; box-sizing: border-box; }
 .shell.dz .sr-chat .composer-box textarea { padding: 14px 6px; }
 @media (max-width: 760px) { .shell.dz .sr-chat .composer-box .btn { font-size: 0; gap: 0; padding: 12px; min-width: 44px; } .shell.dz .sr-views button { padding: 8px 12px; font-size: 13px; } }
+
+/* ── pick from a list ── */
+.pick { position: relative; margin-top: 8px; }
+.pick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.shell.dz .pick-chips button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(111, 151, 255, .45); background: rgba(111, 151, 255, .14); color: var(--ink); cursor: pointer; }
+.pick-chips svg, .pick-box svg { fill: none; stroke: currentColor; stroke-width: 1.8; flex: none; }
+.pick-box { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: #0b0c13; color: #6f97ff; }
+.pick-box:focus-within { border-color: #6f97ff; }
+.shell.dz .pick-box input { flex: 1; min-width: 0; height: 44px; margin: 0; padding: 0; border: 0; outline: 0; box-shadow: none; background: none; color: var(--ink); font: inherit; }
+.pick-list { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px); max-height: 240px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; border: 1px solid rgba(111, 151, 255, .45); border-radius: 14px; background: #0d0f18; box-shadow: 0 24px 50px -20px #000; }
+.shell.dz .pick-list button { display: block; width: 100%; text-align: left; padding: 10px 12px; border: 0; border-radius: 9px; background: none; color: var(--ink); cursor: pointer; }
+.shell.dz .pick-list button.on, .shell.dz .pick-list button:hover { background: rgba(111, 151, 255, .2); }
+.pick-none { padding: 10px 12px; color: var(--ink-3); }

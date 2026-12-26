@@ -1104,4 +1104,6 @@ export const ru: Record<string, string> = {
   "field.social": "Волонтёрство",
   "field.languages": "Языки",
   "field.study": "Учёба за рубежом",
+  "pick.search": "Поиск и выбор…",
+  "pick.none": "Такого нет в списке",
 };
