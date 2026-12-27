@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { ACHIEVEMENT_KINDS, INTERESTS, type Achievement, type AchievementKind, type Goal, type GrowthInsights, type Interest } from "../../shared/schema";
 import { interestLabel } from "../../shared/labels";
-import { ConfirmModal, Empty, ErrorNote, Field, Icon, LoadingBlock, Section, Spinner, useToast } from "../components/ui";
-import { PickInput } from "../components/PickInput";
-import { SKILL_OPTIONS } from "../../shared/options";
+import { ConfirmModal, Empty, ErrorNote, Field, Icon, LoadingBlock, Section, Spinner, TagInput, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
 import { ApiError, cx, del, get, patch, post, put, todayIso, useAsync } from "../lib";
 
@@ -181,10 +179,9 @@ export function Growth() {
                 <Field label={t("g.desc")} className="span2">
                   <textarea className="textarea" rows={3} maxLength={1000} value={editing.d.description} onChange={(e) => setEditing({ ...editing, d: { ...editing.d, description: e.target.value } })} />
                 </Field>
-                <div className="span2">
-                  <span className="label">{t("f.skills")}</span>
-                  <PickInput options={SKILL_OPTIONS} value={editing.d.skills} onChange={(skills) => setEditing({ ...editing, d: { ...editing.d, skills } })} label={t("f.skills")} max={12} />
-                </div>
+                <Field label={t("f.skills")} className="span2">
+                  <TagInput value={editing.d.skills} onChange={(skills) => setEditing({ ...editing, d: { ...editing.d, skills } })} placeholder={t("f.skills.ph")} max={12} />
+                </Field>
                 <div className="span2">
                   <span className="label">{t("f.interests")}</span>
                   <div className="chips" style={{ marginTop: 8 }}>

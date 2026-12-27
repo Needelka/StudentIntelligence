@@ -2,9 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { INTERESTS, type Interest, type Profile as ProfileT } from "../../shared/schema";
 import { interestLabel } from "../../shared/labels";
-import { ConfirmModal, Field, Section, Spinner, useToast } from "../components/ui";
-import { PickInput } from "../components/PickInput";
-import { LANGUAGE_OPTIONS, SKILL_OPTIONS } from "../../shared/options";
+import { ConfirmModal, Field, Section, Spinner, TagInput, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
 import { ApiError, cx, get, put } from "../lib";
 import { useProfile, useSession } from "../session";
@@ -132,10 +130,9 @@ export function Profile() {
           <Field label={t("f.citizenship")} hint={t("f.citizenship.hint")}>
             <CountrySelect value={citizenship} onChange={setCitizenship} allowEmpty emptyLabel="—" />
           </Field>
-          <div>
-            <span className="label">{t("f.languages")}</span>
-            <PickInput options={LANGUAGE_OPTIONS} value={languages} onChange={setLanguages} label={t("f.languages")} max={10} />
-          </div>
+          <Field label={t("f.languages")}>
+            <TagInput value={languages} onChange={setLanguages} placeholder={t("f.languages.ph")} max={10} />
+          </Field>
           <div className="span2">
             <span className="label">{t("f.interests")}</span>
             <div className="chips" style={{ marginTop: 8 }}>
@@ -149,10 +146,9 @@ export function Profile() {
               })}
             </div>
           </div>
-          <div className="span2">
-            <span className="label">{t("f.skills")}</span>
-            <PickInput options={SKILL_OPTIONS} value={skills} onChange={setSkills} label={t("f.skills")} max={30} />
-          </div>
+          <Field label={t("f.skills")} className="span2">
+            <TagInput value={skills} onChange={setSkills} placeholder={t("f.skills.ph")} max={30} />
+          </Field>
           <Field label={t("f.projects")} className="span2">
             <textarea className="textarea" rows={3} maxLength={800} value={projects} onChange={(e) => setProjects(e.target.value)} />
           </Field>

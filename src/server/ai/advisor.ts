@@ -4,7 +4,6 @@ import { availabilityOf, evaluate } from "../eligibility";
 import { matchContext, scoreOpportunity } from "../nextmove";
 import { addToPlan } from "../plan";
 import * as db from "../db";
-import { knownOnly, SKILL_OPTIONS } from "../../shared/options";
 import { createMessage, AiError, type ApiMessage, type ContentBlock, type ToolDef } from "./anthropic";
 import { INTERESTS, ACHIEVEMENT_KINDS, FIELDS, type Lang, type Opportunity, type Profile } from "../../shared/schema";
 
@@ -55,7 +54,7 @@ export const TOOLS: ToolDef[] = [
       type: "object",
       properties: {
         interests_add: { type: "array", items: { type: "string", enum: [...INTERESTS] } },
-        skills_add: { type: "array", items: { type: "string", enum: SKILL_OPTIONS.map((o) => o[0]) } },
+        skills_add: { type: "array", items: { type: "string" } },
         goals: { type: "string" },
         current_projects: { type: "string" },
         grade: { type: "integer", minimum: 1, maximum: 12 },
@@ -75,7 +74,7 @@ export const TOOLS: ToolDef[] = [
         organization: { type: "string" },
         date: { type: "string", description: "YYYY-MM-DD, only if the student gave it" },
         description: { type: "string" },
-        skills: { type: "array", items: { type: "string", enum: SKILL_OPTIONS.map((o) => o[0]) } },
+        skills: { type: "array", items: { type: "string" } },
         tags: { type: "array", items: { type: "string", enum: [...INTERESTS] } },
       },
       required: ["kind", "title"],
@@ -209,7 +208,6 @@ function runTool(name: string, input: unknown, ctx: ToolCtx): unknown {
       };
     }
     case "update_profile": {
-      if (input && typeof input === "object" && "skills_add" in input && Array.isArray(input.skills_add)) input = { ...input, skills_add: knownOnly(SKILL_OPTIONS, input.skills_add.map(String)) };
       const a = z
         .object({
           interests_add: z.array(z.enum(INTERESTS)).optional(),
@@ -257,7 +255,7 @@ function runTool(name: string, input: unknown, ctx: ToolCtx): unknown {
         date: a.date ?? null,
         description: a.description ?? "",
         evidenceUrl: null,
-        skills: knownOnly(SKILL_OPTIONS, a.skills ?? []),
+        skills: a.skills ?? [],
         tags: a.tags ?? [],
       });
       ctx.updates.push(`${a.kind}: ${a.title}`);

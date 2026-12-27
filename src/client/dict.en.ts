@@ -1119,6 +1119,4 @@ export const en: Record<string, string> = {
   "field.social": "Volunteering",
   "field.languages": "Languages",
   "field.study": "Study abroad",
-  "pick.search": "Search and choose…",
-  "pick.none": "Nothing like that on the list",
 };

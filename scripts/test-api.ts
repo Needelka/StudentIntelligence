@@ -351,10 +351,6 @@ async function phaseCatalog() {
     ok(skip.status === 400 && skip.json.error === "profile_incomplete", "questionnaire cannot be skipped", skip);
     const all = await c.req("GET", "/opportunities?status=all");
     const items = all.json.items as any[];
-    const junk = await c.req("PUT", "/profile", { skills: ["gsdf"] });
-    ok(junk.status === 400, "made-up skills are rejected", junk);
-    const real = await c.req("PUT", "/profile", { skills: ["Шахматы", "python"], languages: ["Ingliz tili"] });
-    ok(real.status === 200 && real.json.profile.languages[0] === "English", "names in any language map to the list", real.json);
     ok(items.length >= 150, "at least 150 events", items.length);
     ok(new Set(items.map((i) => i.opportunity.field)).size >= 15, "many different fields");
     ok(items.every((i) => i.opportunity.sources.length && i.opportunity.field), "every event has a source and a field");

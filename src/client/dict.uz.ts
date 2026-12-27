@@ -694,6 +694,4 @@ export const uz: Record<string, string> = {
   "field.social": "Ko‘ngillilik",
   "field.languages": "Tillar",
   "field.study": "Chet elda o‘qish",
-  "pick.search": "Qidiring va tanlang…",
-  "pick.none": "Ro‘yxatda bunday narsa yo‘q",
 };

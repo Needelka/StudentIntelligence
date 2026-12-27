@@ -1,4 +1,3 @@
-import { findOption, LANGUAGE_OPTIONS, SKILL_OPTIONS, type Option } from "./options";
 import { z } from "zod";
 
 /* ───────────────────────── shared vocabulary ───────────────────────── */
@@ -171,24 +170,15 @@ export interface EligibilityResult {
 
 /* ───────────────────────── profile & records ───────────────────────── */
 
-/** A value from a fixed list, in any of the three languages; stored as its English id. */
-const fromList = (list: readonly Option[]) =>
-  z.string().trim().max(60).transform((v, ctx) => {
-    const id = findOption(list, v);
-    if (id) return id;
-    ctx.addIssue({ code: "custom", message: `"${v}" is not on the list` });
-    return z.NEVER;
-  });
-
 export const profileInputSchema = z.object({
   displayName: z.string().trim().min(1).max(60),
   birthDate: isoDate.nullable().optional(),
   country: z.string().length(2).nullable().optional(),
   citizenship: z.string().length(2).nullable().optional(),
   grade: z.number().int().min(1).max(12).nullable().optional(),
-  languages: z.array(fromList(LANGUAGE_OPTIONS)).max(10).optional(),
+  languages: z.array(z.string().trim().min(1).max(30)).max(10).optional(),
   interests: z.array(z.enum(INTERESTS)).max(14).optional(),
-  skills: z.array(fromList(SKILL_OPTIONS)).max(30).optional(),
+  skills: z.array(z.string().trim().min(1).max(40)).max(30).optional(),
   goals: z.string().trim().max(800).optional(),
   currentProjects: z.string().trim().max(800).optional(),
   onboarded: z.boolean().optional(),
@@ -221,7 +211,7 @@ export const achievementInputSchema = z.object({
   date: isoDate.nullable().optional(),
   description: z.string().trim().max(1000).optional().default(""),
   evidenceUrl: z.string().url().max(300).nullable().optional(),
-  skills: z.array(fromList(SKILL_OPTIONS)).max(12).optional().default([]),
+  skills: z.array(z.string().trim().min(1).max(40)).max(12).optional().default([]),
   tags: z.array(z.enum(INTERESTS)).max(6).optional().default([]),
 });
 export type AchievementInput = z.infer<typeof achievementInputSchema>;
