@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { ToastProvider } from "./components/ui";
@@ -9,14 +9,15 @@ import { Growth } from "./pages/Growth";
 import { Onboarding } from "./pages/Onboarding";
 import { OpportunityDetail } from "./pages/OpportunityDetail";
 import { Explore } from "./pages/Explore";
-import { Dashboard } from "./pages/Dashboard";
 import { Ustoz } from "./pages/Ustoz";
 import { Plan } from "./pages/Plan";
 import { Profile } from "./pages/Profile";
 import { Roadmap } from "./pages/Roadmap";
 import { Welcome } from "./pages/Welcome";
+import { Landing } from "./pages/Landing";
 import { Auth } from "./pages/Auth";
 import { Booted, PageBoot } from "./components/Boot";
+import { ASKED, LangGate } from "./x/LangGate";
 
 function Gate() {
   const { pathname } = useLocation();
@@ -37,6 +38,24 @@ function Pages() {
   const { profile, loading } = useSession();
   const { lang } = useI18n();
   const loc = useLocation();
+  const [asked, setAsked] = useState(() => {
+    try {
+      return sessionStorage.getItem(ASKED) === "1";
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    // signed out: ask again after the next sign-in
+    if (!loading && !profile) {
+      try {
+        sessionStorage.removeItem(ASKED);
+      } catch {
+        /* storage blocked */
+      }
+      setAsked(false);
+    }
+  }, [loading, profile]);
   if (loading) return null;
   if (!profile)
     return (
@@ -46,9 +65,12 @@ function Pages() {
         <Route path="/forgot" element={<Auth mode="forgot" />} />
         <Route path="/reset" element={<Auth mode="reset" />} />
         <Route path="/verify" element={<Auth mode="verify" />} />
+        {/* the 3D version is kept, so it can be brought back */}
+        <Route path="/3d" element={<Landing />} />
         <Route path="*" element={<Welcome />} />
       </Routes>
     );
+  if (!asked && !["/verify", "/reset"].includes(loc.pathname)) return <LangGate onDone={() => setAsked(true)} />;
   // nobody gets past the questionnaire with required answers missing
   const incomplete = !profile.onboarded || !profile.birthDate || !profile.country || !profile.interests.length || !profile.languages.length;
   if (incomplete && !profile.isDemo && !["/onboarding", "/verify", "/reset"].includes(loc.pathname)) return <Navigate to="/onboarding" replace />;
@@ -60,9 +82,9 @@ function Pages() {
       <Route path="/verify" element={<Auth mode="verify" />} />
       <Route path="/reset" element={<Auth mode="reset" />} />
       <Route element={<Layout />}>
-        <Route index element={<Dashboard />} />
+        <Route index element={<Explore key="mine" mine />} />
         <Route path="advisor" element={<Advisor />} />
-        <Route path="opportunities" element={<Explore />} />
+        <Route path="opportunities" element={<Explore key="all" />} />
         <Route path="opportunities/:id" element={<OpportunityDetail />} />
         <Route path="growth" element={<Growth />} />
         <Route path="plan" element={<Plan />} />

@@ -3,15 +3,14 @@ import { Link, useNavigate } from "react-router-dom";
 import type { OpportunityListItem } from "../../shared/schema";
 import { ErrorNote, Spinner } from "../components/ui";
 import { Booted } from "../components/Boot";
-import { HeroLines } from "../components/HeroLines";
 import { LandNav, goTo } from "../components/LandNav";
 import { useI18n } from "../i18n";
 import { get, useAsync } from "../lib";
 import { useSession } from "../session";
+import { Art, Logo } from "../x/art";
 import { useLine, useSeen } from "../landing/hooks";
 import { Lock } from "../landing/Lock";
 import { Demo } from "../landing/Demo";
-import { Discord } from "../landing/Discord";
 
 const NODES: [number, number][] = [
   [20, 90],
@@ -323,7 +322,10 @@ function Features() {
             <div className="z-mini">
               {[1, 2, 3].map((n) => (
                 <div key={n}>
-                  <b>{t(`z.g.kind${n}`)}</b>
+                  <b>
+                    <Art id={["1f393", "1f3c6", "1f3eb"][n - 1]!} size={30} />
+                    {t(`z.g.kind${n}`)}
+                  </b>
                   <em className="z-by">{t(`z.g.by${n}`)}</em>
                 </div>
               ))}
@@ -408,53 +410,62 @@ export function Welcome() {
       <LandNav />
       <main>
         <section className="hx" id="top">
-          <div className="hx-top">
-            <HeroLines />
+          <div className="hr">
+            <svg className="hr-lines" viewBox="0 0 1920 780" preserveAspectRatio="none" aria-hidden>
+              {["", "translate(1920 0) scale(-1 1)"].map((mirror) => (
+                <g key={mirror} transform={mirror}>
+                  <path d="M0 50C190 230 386 420 386 790" />
+                  <path d="M0 165C170 300 378 455 377 790" />
+                  <path d="M0 255C140 355 372 515 370 790" />
+                  <path d="M0 380C120 460 368 575 369 790" />
+                </g>
+              ))}
+            </svg>
+            <p className="hr-pill">
+              <span aria-hidden>
+                {["lichess", "devpost", "codeforces", "python", "nasa"].map((l) => (
+                  <i key={l}>
+                    <Logo id={l} size={18} />
+                  </i>
+                ))}
+              </span>
+              {t("hr.pill")}
+            </p>
             <h1>
-              <span>{t("z.h1a")}</span> <span className="b">{t("z.h1b")}</span>
+              <span>{t("hr.1")}</span> <span className="b">{t("hr.2")}</span> <span className="b">{t("hr.3")}</span>
             </h1>
-            <p className="hx-sub">{t("z.sub")}</p>
-            <div className="hx-cta">
-              <Link to="/signup" className="btn z-go btn-lg">
-                {t("z.cta")}
+            <p className="hr-sub">{t("hr.sub")}</p>
+            <div className="hr-cta">
+              <Link to="/signup" className="hr-main">
+                {t("z.cta")} <i aria-hidden>→</i>
               </Link>
-              <button type="button" className="btn btn-quiet btn-lg" onClick={() => document.getElementById("tour")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" })}>
+              <button type="button" onClick={() => document.getElementById("tour")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" })}>
                 {t("z.cta2")}
               </button>
             </div>
+            <p className="hr-note">{t("hr.note")}</p>
           </div>
           <div className="hx-win" id="tour">
             <div className="hx-card z-demo">
               <Demo />
             </div>
           </div>
+          <ul className="hr-logos" aria-label={t("hr.pill")}>
+            {[["devpost", "Devpost"], ["codeforces", "Codeforces"], ["lichess", "Lichess"], ["chessdotcom", "Chess.com"], ["nasa", "NASA"], ["html5", "HTML"], ["css", "CSS"], ["python", "Python"], ["javascript", "JavaScript"]].map(([id, name]) => (
+              <li key={id}>
+                <i>
+                  <Logo id={id!} size={30} />
+                </i>
+                {name}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <Partners />
       <Steps />
         <Tagline />
         <Features />
-
-        <section className="z-sec z-comm" id="community">
-          <div className="z-comm-in">
-            <div className="z-comm-t">
-              <h2>
-                {t("z.c.h1")}
-                <br />
-                <b>{t("z.c.h2")}</b>
-              </h2>
-              <p>{t("z.c.sub")}</p>
-              <div className="z-cta left">
-                <Link to="/signup" className="btn z-go btn-lg">
-                  {t("z.cta")}
-                </Link>
-              </div>
-            </div>
-            <div className="z-comm-dc">
-              <Discord />
-            </div>
-          </div>
-        </section>
 
         <Faq />
 

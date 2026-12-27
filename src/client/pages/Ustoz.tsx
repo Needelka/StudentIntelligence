@@ -1,3 +1,4 @@
+import { Art } from "../x/art";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { interestLabel } from "../../shared/labels";
@@ -5,7 +6,7 @@ import type { Profile } from "../../shared/schema";
 import { BrandMark, ErrorNote, Spinner } from "../components/ui";
 import { useI18n } from "../i18n";
 import { put } from "../lib";
-import { START_KEY } from "./Dashboard";
+import { START_KEY } from "./Explore";
 import { useProfile, useSession } from "../session";
 
 type Q = { id: string; text: string; quick: string[] };
@@ -91,8 +92,14 @@ export function Ustoz() {
   };
 
   return (
-    <div className="shell dz dz-solo">
-      <div className="dz-bg" aria-hidden />
+    <div className="shell dz x x-talk">
+      <aside>
+        <Art id="1f916" size={300} />
+        <h1>{t("iv.who")}</h1>
+        <p>
+          {Math.min(n + 1, questions.length)} / {questions.length}
+        </p>
+      </aside>
       <div className="iv">
         <header className="iv-top">
           <BrandMark />
