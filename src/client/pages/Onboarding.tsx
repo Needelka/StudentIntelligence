@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { INTERESTS, type Interest, type Profile } from "../../shared/schema";
 import { ISO_COUNTRIES, countryName, interestLabel } from "../../shared/labels";
 import { Field, Icon, Spinner, BrandMark, ErrorNote } from "../components/ui";
-import { HeroLines } from "../components/HeroLines";
+import { PickInput } from "../components/PickInput";
+import { LANGUAGE_OPTIONS, SKILL_OPTIONS, optionLabel, type Option } from "../../shared/options";
 import { useI18n } from "../i18n";
 import { put, cx } from "../lib";
 import { useSession } from "../session";
@@ -52,6 +53,29 @@ export function validateBirth(iso: string, t: (k: string) => string): string | n
   return null;
 }
 
+/** Common answers as capsules, everything else through search. */
+function Chooser({ label, options, value, onChange, max, error }: { label: string; options: readonly Option[]; value: string[]; onChange: (v: string[]) => void; max: number; error?: string | null }) {
+  const { lang } = useI18n();
+  const top = options.slice(0, 8);
+  return (
+    <fieldset className="ob-choose">
+      <legend>{label}</legend>
+      <div className="ob-caps">
+        {top.map((o) => {
+          const on = value.includes(o[0]);
+          return (
+            <button key={o[0]} type="button" className={cx(on && "on")} aria-pressed={on} disabled={!on && value.length >= max} onClick={() => onChange(on ? value.filter((x) => x !== o[0]) : [...value, o[0]])}>
+              {optionLabel(o, lang)}
+            </button>
+          );
+        })}
+      </div>
+      <PickInput options={options} value={value} onChange={onChange} label={label} max={max} />
+      {error && <p className="sr-err" role="alert">{error}</p>}
+    </fieldset>
+  );
+}
+
 export function Onboarding() {
   const { t, lang } = useI18n();
   const { profile, setProfile } = useSession();
@@ -69,6 +93,9 @@ export function Onboarding() {
   const [grade, setGrade] = useState(p.grade ? String(p.grade) : "");
   const [interests, setInterests] = useState<Interest[]>(p.interests);
 
+  const [languages, setLanguages] = useState<string[]>(p.languages);
+  const [skills, setSkills] = useState<string[]>(p.skills);
+
   const birthErr = validateBirth(birth, t);
   const need = t("sr.required");
   const aboutOk = !!name.trim() && !!birth && !birthErr && !!country && !!citizenship && !!grade;
@@ -81,7 +108,12 @@ export function Onboarding() {
       setTried(false);
       return setStep(1);
     }
-    if (!interests.length) return;
+    if (step === 1) {
+      if (!interests.length) return;
+      setTried(false);
+      return setStep(2);
+    }
+    if (!languages.length) return;
     setBusy(true);
     try {
       const r = await put<{ profile: Profile }>("/profile", {
@@ -91,10 +123,12 @@ export function Onboarding() {
         citizenship,
         grade: grade === "none" ? null : Number(grade),
         interests,
+        languages,
+        skills,
         onboarded: true,
       });
       setProfile(r.profile);
-      nav("/");
+      nav("/ustoz");
     } catch (e) {
       setError(e as Error);
     } finally {
@@ -104,9 +138,7 @@ export function Onboarding() {
 
   return (
     <div className="shell dz dz-solo">
-      <div className="dz-bg" aria-hidden>
-        <HeroLines />
-      </div>
+      <div className="dz-bg" aria-hidden />
       <form
         className="sr-onb"
         noValidate
@@ -117,12 +149,12 @@ export function Onboarding() {
       >
         <div className="dz-meter">
           <BrandMark />
-          <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={2} aria-valuenow={step + 1}>
-            <i style={{ width: `${((step + 1) / 2) * 100}%` }} />
+          <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={3} aria-valuenow={step + 1}>
+            <i style={{ width: `${((step + 1) / 3) * 100}%` }} />
           </div>
-          <b>{step + 1}/2</b>
+          <b>{step + 1}/3</b>
         </div>
-        <h1>{t(step === 0 ? "sr.onb1" : "sr.onb2")}</h1>
+        <h1>{t(step === 0 ? "sr.onb1" : step === 1 ? "sr.onb2" : "sr.onb3")}</h1>
 
         {step === 0 ? (
           <div className="form-grid">
@@ -150,7 +182,7 @@ export function Onboarding() {
               <CountrySelect value={citizenship} onChange={setCitizenship} allowEmpty emptyLabel={t("sr.choose")} />
             </Field>
           </div>
-        ) : (
+        ) : step === 1 ? (
           <>
             <div className="sr-picks" role="group" aria-label={t("f.interests")}>
               {INTERESTS.map((i) => {
@@ -165,18 +197,24 @@ export function Onboarding() {
             </div>
             {tried && !interests.length && <p className="sr-err" role="alert">{t("sr.pickOne")}</p>}
           </>
+        ) : (
+          <>
+            <Chooser label={t("f.languages")} options={LANGUAGE_OPTIONS} value={languages} onChange={setLanguages} max={10} error={tried && !languages.length ? t("sr.pickOne") : null} />
+            <Chooser label={t("f.skills")} options={SKILL_OPTIONS} value={skills} onChange={setSkills} max={20} />
+            <p className="ob-hint">{t("sr.skillsLater")}</p>
+          </>
         )}
 
         {error && <ErrorNote error={error} />}
 
         <div className="sr-onb-foot">
-          {step === 1 && (
-            <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => setStep(0)}>
+          {step > 0 && (
+            <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => setStep(step - 1)}>
               <Icon name="back" /> {t("common.back")}
             </button>
           )}
           <button className="btn btn-accent" disabled={busy}>
-            {busy ? <Spinner /> : step === 0 ? t("common.next") : t("sr.start")}
+            {busy ? <Spinner /> : t("common.next")}
           </button>
         </div>
       </form>

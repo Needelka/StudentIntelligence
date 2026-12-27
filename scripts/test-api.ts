@@ -94,7 +94,7 @@ async function phaseA() {
 
     const bad = await c.req("PUT", "/profile", { grade: 99 });
     ok(bad.status === 400, "invalid grade rejected", bad.status);
-    const upd = await c.req("PUT", "/profile", { displayName: "Test", birthDate: "2010-03-14", country: "UZ", citizenship: "UZ", grade: 10, interests: ["space", "tech"], onboarded: true });
+    const upd = await c.req("PUT", "/profile", { displayName: "Test", birthDate: "2010-03-14", country: "UZ", citizenship: "UZ", grade: 10, interests: ["space", "tech"], languages: ["Uzbek", "English"], onboarded: true });
     ok(upd.status === 200 && upd.json.profile.grade === 10, "profile update");
 
     const all = await c.req("GET", "/opportunities?status=all");
@@ -211,7 +211,7 @@ async function phaseA() {
     ok(startRes.status === 302 && loc.searchParams.get("client_id") === "gid" && loc.searchParams.get("redirect_uri") === "http://localhost:3201/api/auth/google/callback" && loc.searchParams.get("scope") === "openid email profile", "google start redirects with the right parameters");
     const gstate = loc.searchParams.get("state")!;
     const gcookie = startRes.headers.get("set-cookie")!.split(";")[0];
-    const claims = (over: object = {}) => (gClaims = { iss: "https://accounts.google.com", aud: "gid", sub: "g-123", email: "gkid@example.com", email_verified: true, name: "G Kid", exp: Math.floor(Date.now() / 1000) + 600, ...over });
+    const claims = (over: object = {}) => (gClaims = { iss: "https://accounts.google.com", aud: "gid", sub: "g-123", email: "gkid@example.com", email_verified: true, name: "G Kid", picture: "https://lh3.googleusercontent.com/a/test", exp: Math.floor(Date.now() / 1000) + 600, ...over });
     const cb = (state: string, cookie: string, code = "abc") => fetch(`${base}/callback?code=${code}&state=${state}`, { redirect: "manual", headers: { cookie } });
     claims();
     const okRes = await cb(gstate, gcookie);
@@ -221,6 +221,7 @@ async function phaseA() {
     gp.cookie = gSession;
     const me = await gp.req("GET", "/session");
     ok(me.json.profile?.email === "gkid@example.com" && me.json.profile.displayName === "G Kid", "google account created, email verified");
+    ok(me.json.profile?.picture === "https://lh3.googleusercontent.com/a/test", "google account photo is kept for the avatar", me.json.profile);
     ok((await cb("wrong", gcookie)).headers.get("location")?.includes("google_state") === true, "google callback rejects a wrong state");
     ok((await cb(gstate, "")).headers.get("location")?.includes("google_state") === true, "google callback rejects a missing state cookie");
     claims({ aud: "someone-else" });
@@ -351,6 +352,16 @@ async function phaseCatalog() {
     ok(skip.status === 400 && skip.json.error === "profile_incomplete", "questionnaire cannot be skipped", skip);
     const all = await c.req("GET", "/opportunities?status=all");
     const items = all.json.items as any[];
+    const junk = await c.req("PUT", "/profile", { skills: ["gsdf"] });
+    ok(junk.status === 400, "made-up skills are rejected", junk);
+    const real = await c.req("PUT", "/profile", { skills: ["Шахматы", "python"], languages: ["Ingliz tili"] });
+    ok(real.status === 200 && real.json.profile.languages[0] === "English", "names in any language map to the list", real.json);
+    await c.req("PUT", "/profile", { displayName: "T", birthDate: "2014-03-10", country: "UZ", interests: ["chess"], languages: ["Uzbek"], onboarded: true });
+    const fit = (await c.req("GET", "/opportunities?status=all")).json.items.filter((i: any) => i.fits);
+    ok(fit.length > 0 && fit.every((i: any) => i.opportunity.tags.includes("chess")), "For you holds only the chosen interest", fit.map((i: any) => i.opportunity.name));
+    await c.req("PUT", "/profile", { interests: ["tech", "social_impact"] });
+    const kid = (await c.req("GET", "/opportunities?status=all")).json.items.filter((i: any) => i.fits).map((i: any) => i.opportunity.name);
+    ok(!kid.includes("Google Summer of Code") && !kid.includes("Congressional App Challenge"), "adult-only and other-country events are not suggested to a 12-year-old in Uzbekistan", kid);
     ok(items.length >= 150, "at least 150 events", items.length);
     ok(new Set(items.map((i) => i.opportunity.field)).size >= 15, "many different fields");
     ok(items.every((i) => i.opportunity.sources.length && i.opportunity.field), "every event has a source and a field");

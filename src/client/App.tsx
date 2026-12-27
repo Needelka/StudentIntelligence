@@ -9,6 +9,8 @@ import { Growth } from "./pages/Growth";
 import { Onboarding } from "./pages/Onboarding";
 import { OpportunityDetail } from "./pages/OpportunityDetail";
 import { Explore } from "./pages/Explore";
+import { Dashboard } from "./pages/Dashboard";
+import { Ustoz } from "./pages/Ustoz";
 import { Plan } from "./pages/Plan";
 import { Profile } from "./pages/Profile";
 import { Roadmap } from "./pages/Roadmap";
@@ -48,16 +50,17 @@ function Pages() {
       </Routes>
     );
   // nobody gets past the questionnaire with required answers missing
-  const incomplete = !profile.onboarded || !profile.birthDate || !profile.country || !profile.interests.length;
+  const incomplete = !profile.onboarded || !profile.birthDate || !profile.country || !profile.interests.length || !profile.languages.length;
   if (incomplete && !profile.isDemo && !["/onboarding", "/verify", "/reset"].includes(loc.pathname)) return <Navigate to="/onboarding" replace />;
   return (
     // remount on language change so server-localised strings (eligibility, next move) are re-fetched
     <Routes key={lang}>
       <Route path="/onboarding" element={<Onboarding />} />
+      <Route path="/ustoz" element={<Ustoz />} />
       <Route path="/verify" element={<Auth mode="verify" />} />
       <Route path="/reset" element={<Auth mode="reset" />} />
       <Route element={<Layout />}>
-        <Route index element={<Explore />} />
+        <Route index element={<Dashboard />} />
         <Route path="advisor" element={<Advisor />} />
         <Route path="opportunities" element={<Explore />} />
         <Route path="opportunities/:id" element={<OpportunityDetail />} />

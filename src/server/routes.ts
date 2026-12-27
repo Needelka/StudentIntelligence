@@ -5,7 +5,7 @@ import { MailError, resetMail, sendMail, verificationMail } from "./mail";
 import { randomBytes } from "node:crypto";
 import * as db from "./db";
 import { allOpportunities, getOpportunity, loadOpportunities } from "./opportunities";
-import { availabilityOf, daysUntil, evaluate } from "./eligibility";
+import { availabilityOf, daysUntil, evaluate, fitsProfile } from "./eligibility";
 import { getNextMove, matchContext, scoreOpportunity } from "./nextmove";
 import { addToPlan } from "./plan";
 import { seedDemoUser } from "./seed";
@@ -300,7 +300,7 @@ export function buildRouter(): Router {
       if (!claims || !okIss || claims.aud !== config.google.clientId || claims.exp * 1000 < Date.now()) return gFail(res, "google_token");
       if (!claims.email || claims.email_verified !== true) return gFail(res, "google_unverified");
       const guest = req.user && !req.user.isDemo && !req.user.email ? req.user.id : undefined;
-      const token = db.googleSignIn({ sub: String(claims.sub), email: String(claims.email).toLowerCase(), name: String(claims.name ?? "").slice(0, 80) }, guest);
+      const token = db.googleSignIn({ sub: String(claims.sub), email: String(claims.email).toLowerCase(), name: String(claims.name ?? "").slice(0, 80), picture: String(claims.picture ?? "").slice(0, 500) }, guest);
       setSession(res, token);
       res.redirect("/");
     } catch (e) {
@@ -328,7 +328,7 @@ export function buildRouter(): Router {
     const patch = parse(profileInputSchema.partial(), req.body);
     if (patch.onboarded) {
       const m = { ...u, ...Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined)) } as Profile;
-      const missing = [!m.displayName && "name", !m.birthDate && "birthDate", !m.country && "country", !m.interests?.length && "interests"].filter(Boolean);
+      const missing = [!m.displayName && "name", !m.birthDate && "birthDate", !m.country && "country", !m.interests?.length && "interests", !m.languages?.length && "languages"].filter(Boolean);
       if (missing.length) throw new HttpError(400, `Fill in: ${missing.join(", ")}`, "profile_incomplete");
     }
     res.json({ profile: db.updateProfile(u.id, patch) });
@@ -342,6 +342,7 @@ export function buildRouter(): Router {
     return {
       opportunity: opp,
       eligibility: el,
+      fits: fitsProfile(opp, ctx.profile, now(), el),
       matchScore: scoreOpportunity(opp, ctx, el, now()),
       saved: ctx.saved.has(opp.id),
       applicationId: app?.id ?? null,

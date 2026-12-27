@@ -50,6 +50,7 @@ interface Raw {
   deadlineText: string | null;
   status: "open" | "upcoming";
   platform: string;
+  audience?: Opportunity["audience"];
   en: string;
   ru: string;
   uz: string;
@@ -64,6 +65,7 @@ function record(r: Raw): Opportunity | null {
     field: r.field,
     tags: r.tags,
     format: r.format,
+    audience: r.audience,
     summary: { en: r.en, ru: r.ru, uz: r.uz },
     officialUrl: r.url,
     cost: { kind: "unknown", note: { en: "See the event page.", ru: "Смотрите на странице события.", uz: "Tadbir sahifasiga qarang." } },
@@ -112,6 +114,7 @@ async function devpost(): Promise<Opportunity[]> {
         deadlineText: h.submission_period_dates ?? null,
         status: h.open_state === "upcoming" ? "upcoming" : "open",
         platform: "Devpost",
+        audience: { min: 13, ...(online ? {} : { place: where }) },
         en: `Hackathon on Devpost. ${where}${themes ? `. Themes: ${themes}` : ""}.`,
         ru: `Хакатон на Devpost. ${where}${themes ? `. Темы: ${themes}` : ""}.`,
         uz: `Devpostdagi xakaton. ${where}${themes ? `. Mavzular: ${themes}` : ""}.`,
@@ -163,6 +166,7 @@ async function ctftime(): Promise<Opportunity[]> {
         tags: ["tech"],
         category: "competition",
         format: e.onsite ? "in_person" : "online",
+        audience: e.onsite ? { place: String(e.location ?? "") } : undefined,
         deadline: new Date(e.start),
         deadlineText: `Starts ${String(e.start).slice(0, 10)}`,
         status: "upcoming",

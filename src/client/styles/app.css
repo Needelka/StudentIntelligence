@@ -4978,3 +4978,77 @@ html:has(.shell.dz), body:has(.shell.dz) { background: #000; }
 .shell.dz .sr-main .empty, .shell.dz .sr-main .setup { padding: 24px 22px; box-sizing: border-box; }
 .shell.dz .sr-chat .composer-box textarea { padding: 14px 6px; }
 @media (max-width: 760px) { .shell.dz .sr-chat .composer-box .btn { font-size: 0; gap: 0; padding: 12px; min-width: 44px; } .shell.dz .sr-views button { padding: 8px 12px; font-size: 13px; } }
+
+/* ── pick from a list ── */
+.pick { position: relative; margin-top: 8px; }
+.pick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.shell.dz .pick-chips button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(111, 151, 255, .45); background: rgba(111, 151, 255, .14); color: var(--ink); cursor: pointer; }
+.pick-chips svg, .pick-box svg { fill: none; stroke: currentColor; stroke-width: 1.8; flex: none; }
+.pick-box { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: #0b0c13; color: #6f97ff; }
+.pick-box:focus-within { border-color: #6f97ff; }
+.shell.dz .pick-box input { flex: 1; min-width: 0; height: 44px; margin: 0; padding: 0; border: 0; outline: 0; box-shadow: none; background: none; color: var(--ink); font: inherit; }
+.pick-list { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px); max-height: 240px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; border: 1px solid rgba(111, 151, 255, .45); border-radius: 14px; background: #0d0f18; box-shadow: 0 24px 50px -20px #000; }
+.shell.dz .pick-list button { display: block; width: 100%; text-align: left; padding: 10px 12px; border: 0; border-radius: 9px; background: none; color: var(--ink); cursor: pointer; }
+.shell.dz .pick-list button.on, .shell.dz .pick-list button:hover { background: rgba(111, 151, 255, .2); }
+.pick-none { padding: 10px 12px; color: var(--ink-3); }
+
+/* ── Ustoz interview and the category train ── */
+.iv { width: 100%; max-width: 640px; margin: 0 auto; height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: 0 16px; box-sizing: border-box; }
+.iv-top { display: flex; align-items: center; gap: 12px; padding: 18px 0 14px; border-bottom: 1px dashed rgba(111, 151, 255, .35); }
+.iv-top b { flex: 1; font-weight: 700 !important; }
+.shell.dz .iv-top button { background: none; border: 0; color: var(--ink-3); cursor: pointer; }
+.iv-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 18px 0; }
+.iv-log p { margin: 0; max-width: 85%; padding: 12px 16px; border-radius: 18px; line-height: 1.5; overflow-wrap: anywhere; animation: iv-in .25s both; }
+.iv-log p.bot { align-self: flex-start; background: #0d0f18; border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.iv-log p.me { align-self: flex-end; background: linear-gradient(180deg, #5b85f5, #3150b8); color: #fff; border-bottom-right-radius: 6px; }
+@keyframes iv-in { from { opacity: 0; transform: translateY(8px); } }
+.iv-foot { padding: 0 0 calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+.iv-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.shell.dz .iv-quick button { padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(111, 151, 255, .5); background: #0b0c13; color: var(--ink); cursor: pointer; }
+.shell.dz .iv-quick button.main { background: linear-gradient(180deg, #5b85f5, #3150b8); color: #fff; }
+.iv-form { display: flex; gap: 8px; }
+.shell.dz .iv-form input { flex: 1; min-width: 0; height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: #0b0c13; color: var(--ink); font: inherit; outline: 0; }
+.shell.dz .iv-form input:focus { border-color: #6f97ff; }
+.sr-train { overflow: hidden; padding: 6px 0 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.sr-train > div { display: flex; width: max-content; animation: sr-train linear infinite; }
+.sr-train > div > span { display: flex; gap: 10px; padding-right: 10px; }
+.sr-train.paused > div { animation-play-state: paused; }
+@keyframes sr-train { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .iv-log p { animation: none; } }
+
+/* ── the start screen: capsules in the middle ── */
+.sr-start { min-height: calc(100vh - 200px); min-height: calc(100dvh - 200px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.sr-start h1 { margin: 0; font-size: clamp(34px, 6vw, 64px); line-height: 1.1; letter-spacing: -.02em; }
+.sr-start p { margin: 14px 0 34px; color: var(--ink-3); }
+.sr-start > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 860px; }
+.shell.dz .sr-start > div button { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 999px; border: 1px solid var(--line-strong); background: #0b0c13; color: var(--ink); font: inherit; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+.sr-start > div button svg { color: #6f97ff; }
+.shell.dz .sr-start > div button:hover { border-color: #6f97ff; transform: translateY(-2px); }
+.shell.dz .sr-start > div button.on { background: linear-gradient(180deg, #5b85f5, #3150b8); border-color: #6f97ff; color: #fff; box-shadow: 0 8px 26px rgba(77, 118, 240, .35); }
+.sr-start > div button.on svg { color: #fff; }
+.shell.dz .sr-start .sr-go { margin-top: 38px; min-width: 240px; height: 52px; }
+.shell.dz .sr-start .sr-go:disabled { opacity: .4; box-shadow: none; }
+.shell.dz .sr-change { margin-left: auto; margin-right: 14px; background: none; border: 0; color: #6f97ff; cursor: pointer; font: inherit; }
+
+/* ── full width: the same side gutter for the bar and every page ── */
+.shell.dz { --gut: 14px; }
+@media (min-width: 761px) { .shell.dz { --gut: 40px; } }
+@media (min-width: 1200px) { .shell.dz { --gut: clamp(150px, 10.4vw, 200px); } }
+.shell.dz:not(.dz-solo) .dz-top { padding-left: var(--gut); padding-right: var(--gut); }
+.shell.dz .sr-main { max-width: none; margin: 0; padding-left: var(--gut); padding-right: var(--gut); }
+.shell.dz .sr-main > .page, .shell.dz .sr-main .sr-chat { max-width: none; margin: 0; }
+.ava { overflow: hidden; }
+.ava img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.shell.dz .dz-me .ava { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+.sr-train-wrap { text-align: right; }
+.sr-train { text-align: left; }
+.shell.dz .sr-pause { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: var(--ink-3); font: inherit; font-size: 12.5px; cursor: pointer; }
+.shell.dz .sr-pause:hover { color: #fff; }
+
+
+/* The train is the point of the screen, so it runs even where the system has animations switched off
+   (a global reduced-motion rule would otherwise freeze it). The pause button is the way to stop it. */
+.sr-train > div { animation-name: sr-train !important; animation-duration: var(--loop) !important; animation-timing-function: linear !important; animation-iteration-count: infinite !important; animation-play-state: running !important; }
+.sr-train.paused > div { animation-play-state: paused !important; }
+.sr-few { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 6px 0 22px; }
+.shell.dz .sr-main > .page > .empty, .shell.dz .sr-main .empty { max-width: none; width: 100%; }

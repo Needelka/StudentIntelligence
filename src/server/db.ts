@@ -1,3 +1,4 @@
+import { knownOnly, LANGUAGE_OPTIONS, SKILL_OPTIONS } from "../shared/options";
 import { accessSync, constants, mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -159,6 +160,7 @@ const lastId = (r: { lastInsertRowid: number | bigint }) => Number(r.lastInsertR
     db.exec("UPDATE users SET email_verified = 1 WHERE email IS NOT NULL");
   }
   if (!cols.includes("google_sub")) db.exec("ALTER TABLE users ADD COLUMN google_sub TEXT");
+  if (!cols.includes("picture")) db.exec("ALTER TABLE users ADD COLUMN picture TEXT");
   db.exec("CREATE UNIQUE INDEX IF NOT EXISTS users_google ON users(google_sub) WHERE google_sub IS NOT NULL");
   db.exec(`CREATE TABLE IF NOT EXISTS auth_tokens (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -194,14 +196,15 @@ function toProfile(r: Row): Profile {
     country: r.country ?? null,
     citizenship: r.citizenship ?? null,
     grade: r.grade ?? null,
-    languages: json(r.languages, []),
+    languages: knownOnly(LANGUAGE_OPTIONS, json(r.languages, [])),
     interests: json<Interest[]>(r.interests, []),
-    skills: json(r.skills, []),
+    skills: knownOnly(SKILL_OPTIONS, json(r.skills, [])),
     goals: r.goals,
     currentProjects: r.current_projects,
     onboarded: !!r.onboarded,
     isDemo: !!r.is_demo,
     email: r.email ?? null,
+    picture: r.picture ?? null,
     createdAt: r.created_at,
   };
 }
@@ -322,7 +325,13 @@ export const markVerified = (userId: string) => void run("UPDATE users SET email
 export const setPassword = (userId: string, pw: string) => void run("UPDATE users SET password_hash = ?, email_verified = 1 WHERE id = ?", hashPassword(pw), userId);
 
 /** Finds or creates the account for a Google identity. Returns the session token. */
-export function googleSignIn(g: { sub: string; email: string; name: string }, keepGuestId?: string): string {
+export function googleSignIn(g: { sub: string; email: string; name: string; picture?: string }, keepGuestId?: string): string {
+  const token = googleAccount(g, keepGuestId);
+  // only Google's own image host; refreshed on every sign-in
+  if (g.picture && /^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//i.test(g.picture)) run("UPDATE users SET picture = ? WHERE google_sub = ?", g.picture, g.sub);
+  return token;
+}
+function googleAccount(g: { sub: string; email: string; name: string }, keepGuestId?: string): string {
   return tx(() => {
     const bySub = get("SELECT id, token FROM users WHERE google_sub = ?", g.sub);
     if (bySub) return bySub.token as string;
@@ -358,7 +367,7 @@ const toAchievement = (r: Row): Achievement => ({
   date: r.date ?? null,
   description: r.description,
   evidenceUrl: r.evidence_url ?? null,
-  skills: json(r.skills, []),
+  skills: knownOnly(SKILL_OPTIONS, json(r.skills, [])),
   tags: json(r.tags, []),
   createdAt: r.created_at,
 });

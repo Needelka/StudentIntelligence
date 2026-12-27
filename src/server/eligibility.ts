@@ -1,3 +1,4 @@
+import { TAGS } from "./catalog";
 import type {
   Availability,
   Criterion,
@@ -273,4 +274,27 @@ export function evaluate(opp: Opportunity, profile: Profile | null, now: Date, l
   }
 
   return { verdict, availability, criteria, confirm, caveats };
+}
+
+/** Should this appear under "For you"? Interests, age and country, using only what is known. */
+export function fitsProfile(opp: Opportunity, profile: Profile | null, now: Date, el: EligibilityResult): boolean {
+  if (!profile || el.availability === "closed" || el.verdict === "not_eligible") return false;
+  if (!opp.tags.some((tag) => profile.interests.includes(tag))) return false;
+  // the category shown on the card must itself be one the student chose
+  if (opp.field && !TAGS[opp.field].some((i) => profile.interests.includes(i))) return false;
+  // gender is never asked, so girls-only programmes are not suggested; they stay under "All events"
+  if (/\bgirls\b/i.test(opp.name)) return false;
+  const a = opp.audience;
+  if (!a) return true;
+  if (profile.birthDate) {
+    const age = ageOn(profile.birthDate, now);
+    if ((a.min != null && age < a.min) || (a.max != null && age > a.max)) return false;
+  }
+  if (a.countries && profile.country && !a.countries.includes(profile.country)) return false;
+  // an on-site event is only suggested when it is in the student's own country
+  if (a.place !== undefined) {
+    const home = profile.country ? new Intl.DisplayNames(["en"], { type: "region" }).of(profile.country) : null;
+    if (!home || !a.place.toLowerCase().includes(home.toLowerCase())) return false;
+  }
+  return true;
 }

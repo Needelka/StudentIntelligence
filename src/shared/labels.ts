@@ -14,6 +14,7 @@ export const INTEREST_LABELS: Record<Interest, { en: string; ru: string; uz: str
   chess: { en: "Chess", ru: "Шахматы", uz: "Shaxmat" },
   music: { en: "Music", ru: "Музыка", uz: "Musiqa" },
   environment: { en: "Ecology & nature", ru: "Экология и природа", uz: "Ekologiya va tabiat" },
+  languages: { en: "English & languages", ru: "Английский и языки", uz: "Ingliz tili va tillar" },
   debate: { en: "Debate & speaking", ru: "Дебаты и выступления", uz: "Debat va notiqlik" },
 };
 

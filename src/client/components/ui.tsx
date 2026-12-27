@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Availability, Verdict } from "../../shared/schema";
 import { useI18n } from "../i18n";
 import { ApiError, cx } from "../lib";
@@ -6,6 +6,8 @@ import { ApiError, cx } from "../lib";
 /* ───────────── icons (hand-drawn set, 1.6 stroke) ───────────── */
 
 const PATHS: Record<string, string> = {
+  pause: "M8 5v14M16 5v14",
+  play: "M7 5l12 7-12 7z",
   home: "M4 4h7v7H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 13h7v7H4z",
   bell: "M6 17v-6a6 6 0 0112 0v6l2 1H4zM10 21h4",
   gear: "M12 9a3 3 0 100 6 3 3 0 000-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2",
@@ -187,35 +189,6 @@ export function Field({ label, hint, error, children, className }: { label: stri
       {children}
       {error ? <span className="err">{error}</span> : hint ? <span className="hint">{hint}</span> : null}
     </label>
-  );
-}
-
-export function TagInput({ value, onChange, placeholder, max = 20 }: { value: string[]; onChange: (v: string[]) => void; placeholder?: string; max?: number }) {
-  const [draft, setDraft] = useState("");
-  const add = (raw: string) => {
-    const v = raw.trim().replace(/,$/, "").trim();
-    if (!v || value.some((x) => x.toLowerCase() === v.toLowerCase()) || value.length >= max) return setDraft("");
-    onChange([...value, v.slice(0, 40)]);
-    setDraft("");
-  };
-  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" || e.key === ",") {
-      e.preventDefault();
-      add(draft);
-    } else if (e.key === "Backspace" && !draft && value.length) onChange(value.slice(0, -1));
-  };
-  return (
-    <div className="taginput">
-      {value.map((v) => (
-        <span className="tag" key={v}>
-          {v}
-          <button type="button" aria-label={`remove ${v}`} onClick={() => onChange(value.filter((x) => x !== v))}>
-            <Icon name="x" size={12} />
-          </button>
-        </span>
-      ))}
-      <input value={draft} placeholder={value.length ? "" : placeholder} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} onBlur={() => draft && add(draft)} />
-    </div>
   );
 }
 

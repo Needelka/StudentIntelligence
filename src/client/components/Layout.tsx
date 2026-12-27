@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useI18n } from "../i18n";
 import { LangSwitch } from "./LangSwitch";
 import { useSession } from "../session";
 import { BrandMark, Icon } from "./ui";
 import { CommandPalette } from "./CommandPalette";
-import { HeroLines } from "./HeroLines";
+import { Avatar } from "./Avatar";
 import type { ApplicationRecord } from "../../shared/schema";
 import { get, useAsync } from "../lib";
 
@@ -15,17 +15,19 @@ export function Layout() {
   const { t } = useI18n();
   const { profile } = useSession();
   const [cmd, setCmd] = useState(false);
+  const [ask, setAsk] = useState("");
   const loc = useLocation();
+  const go = useNavigate();
   const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), [loc.pathname], "apps");
   const list = apps.data?.applications ?? [];
   const nav: Item[] = [
-    { to: "/", key: "sr.explore", icon: "compass" },
+    { to: "/", key: "sr.home", icon: "home" },
+    { to: "/opportunities", key: "sr.allTab", icon: "compass" },
     { to: "/plan", key: "sr.mine", icon: "flag", count: list.length },
     { to: "/advisor", key: "sr.ai", icon: "chat" },
     { to: "/profile", key: "sr.me", icon: "gear" },
   ];
-  const here = (to: string) => (to === "/" ? loc.pathname === "/" || loc.pathname.startsWith("/opportunities") : to === "/profile" ? loc.pathname.startsWith("/profile") || loc.pathname.startsWith("/growth") : loc.pathname.startsWith(to));
-
+  const here = (to: string) => (to === "/" ? loc.pathname === "/" : to === "/profile" ? loc.pathname.startsWith("/profile") : loc.pathname.startsWith(to));
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -41,51 +43,66 @@ export function Layout() {
     return () => window.removeEventListener("keydown", h);
   }, []);
 
-  const initials = (profile?.displayName || "·").trim().slice(0, 1).toUpperCase();
-  const mac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
-
   return (
-    <div className="shell dz">
-      <div className="dz-bg" aria-hidden>
-        <HeroLines />
-      </div>
-      <header className="dz-top">
-        <svg className="dz-lines" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden>
-          <path d="M-20 58C220 10 420 80 660 34S1040 8 1220 46" />
-          <path d="M-20 30C260 74 480 0 720 46s360 24 500-22" />
-        </svg>
-        <Link to="/" className="dz-brand" aria-label="StudentRise">
+    <div className="shell dz db">
+      <aside className="db-side">
+        <Link to="/" className="db-brand" aria-label="StudentRise">
           <BrandMark />
           <span>
             Student<i>Rise</i>
           </span>
         </Link>
-        <button className="dz-search" onClick={() => setCmd(true)} aria-label={t("cmd.open")}>
-          <Icon name="search" size={18} />
-          <span>{t("cmd.short")}</span>
-          <kbd>{mac ? "⌘" : "Ctrl"}</kbd>
-          <kbd>K</kbd>
-        </button>
-        <div className="dz-acts">
+        <nav className="db-nav" aria-label="Main">
+          {nav.map((n) => (
+            <Link key={n.to} to={n.to} aria-current={here(n.to) ? "page" : undefined} className={here(n.to) ? "on" : ""}>
+              <Icon name={n.icon} size={20} />
+              <span>{t(n.key)}</span>
+              {!!n.count && <em>{n.count}</em>}
+            </Link>
+          ))}
+        </nav>
+        <Link to="/growth" className={here("/growth") ? "db-grow on" : "db-grow"}>
+          <Icon name="trophy" size={20} />
+          <span>{t("db.grow")}</span>
+        </Link>
+      </aside>
+
+      <div className="db-body">
+        <header className="db-top">
+          <div className="db-hello">
+            {loc.pathname === "/" && (
+              <>
+                <h1>
+                  {t("db.hello")} <i>{profile?.displayName}</i>
+                </h1>
+                <p>{t("db.helloSub")}</p>
+              </>
+            )}
+          </div>
+          <form
+            className="db-ask"
+            onSubmit={(e) => {
+              e.preventDefault();
+              go(ask.trim() ? `/advisor?ask=${encodeURIComponent(ask.trim())}` : "/advisor");
+              setAsk("");
+            }}
+          >
+            <Icon name="chat" size={18} />
+            <input value={ask} onChange={(e) => setAsk(e.target.value)} placeholder={t("db.ask")} aria-label={t("db.ask")} maxLength={300} />
+          </form>
           <LangSwitch />
-          <Link to="/profile" className="dz-me">
-            <span>{initials}</span>
-            <b>{profile?.displayName}</b>
+          <Link to="/profile" className="db-me">
+            <Avatar />
+            <span>
+              <b>{profile?.displayName}</b>
+              {profile?.email && <small>{profile.email}</small>}
+            </span>
           </Link>
-        </div>
-      </header>
-      <main className="main sr-main" key={loc.pathname}>
-        <Outlet />
-      </main>
-      <nav className="sr-dock" aria-label="Main">
-        {nav.map((n) => (
-          <Link key={n.to} to={n.to} aria-current={here(n.to) ? "page" : undefined} className={here(n.to) ? "on" : ""}>
-            <Icon name={n.icon} size={20} />
-            <span>{t(n.key)}</span>
-            {!!n.count && <em>{n.count}</em>}
-          </Link>
-        ))}
-      </nav>
+        </header>
+        <main className="main db-main" key={loc.pathname}>
+          <Outlet />
+        </main>
+      </div>
       {cmd && <CommandPalette onClose={() => setCmd(false)} />}
     </div>
   );

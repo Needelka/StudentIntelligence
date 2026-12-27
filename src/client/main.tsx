@@ -6,6 +6,7 @@ import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/onest";
 import "@fontsource-variable/geist-mono";
 import "./styles/app.css";
+import "./styles/dash.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";

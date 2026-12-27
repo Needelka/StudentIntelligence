@@ -1,3 +1,4 @@
+import { findOption, LANGUAGE_OPTIONS, SKILL_OPTIONS, type Option } from "./options";
 import { z } from "zod";
 
 /* ───────────────────────── shared vocabulary ───────────────────────── */
@@ -17,6 +18,7 @@ export const INTERESTS = [
   "music",
   "environment",
   "debate",
+  "languages",
 ] as const;
 export type Interest = (typeof INTERESTS)[number];
 
@@ -96,6 +98,8 @@ export const opportunitySchema = z.object({
   organization: z.string(),
   category: z.enum(CATEGORIES),
   field: z.enum(FIELDS).optional(),
+  /** Widely known limits, used only to keep unsuitable events out of "For you". Not an eligibility check. */
+  audience: z.object({ min: z.number().int().optional(), max: z.number().int().optional(), countries: z.array(z.string()).optional(), place: z.string().optional() }).optional(),
   tags: z.array(z.enum(INTERESTS)),
   format: z.enum(["online", "in_person", "hybrid", "unknown"]),
   summary: localized,
@@ -170,15 +174,24 @@ export interface EligibilityResult {
 
 /* ───────────────────────── profile & records ───────────────────────── */
 
+/** A value from a fixed list, in any of the three languages; stored as its English id. */
+const fromList = (list: readonly Option[]) =>
+  z.string().trim().max(60).transform((v, ctx) => {
+    const id = findOption(list, v);
+    if (id) return id;
+    ctx.addIssue({ code: "custom", message: `"${v}" is not on the list` });
+    return z.NEVER;
+  });
+
 export const profileInputSchema = z.object({
   displayName: z.string().trim().min(1).max(60),
   birthDate: isoDate.nullable().optional(),
   country: z.string().length(2).nullable().optional(),
   citizenship: z.string().length(2).nullable().optional(),
   grade: z.number().int().min(1).max(12).nullable().optional(),
-  languages: z.array(z.string().trim().min(1).max(30)).max(10).optional(),
+  languages: z.array(fromList(LANGUAGE_OPTIONS)).max(10).optional(),
   interests: z.array(z.enum(INTERESTS)).max(14).optional(),
-  skills: z.array(z.string().trim().min(1).max(40)).max(30).optional(),
+  skills: z.array(fromList(SKILL_OPTIONS)).max(30).optional(),
   goals: z.string().trim().max(800).optional(),
   currentProjects: z.string().trim().max(800).optional(),
   onboarded: z.boolean().optional(),
@@ -186,6 +199,8 @@ export const profileInputSchema = z.object({
 export type ProfileInput = z.infer<typeof profileInputSchema>;
 
 export interface Profile {
+  /** Google account photo, when the student signed in with Google */
+  picture?: string | null;
   id: string;
   displayName: string;
   birthDate: string | null;
@@ -211,7 +226,7 @@ export const achievementInputSchema = z.object({
   date: isoDate.nullable().optional(),
   description: z.string().trim().max(1000).optional().default(""),
   evidenceUrl: z.string().url().max(300).nullable().optional(),
-  skills: z.array(z.string().trim().min(1).max(40)).max(12).optional().default([]),
+  skills: z.array(fromList(SKILL_OPTIONS)).max(12).optional().default([]),
   tags: z.array(z.enum(INTERESTS)).max(6).optional().default([]),
 });
 export type AchievementInput = z.infer<typeof achievementInputSchema>;
@@ -349,6 +364,8 @@ export interface SystemStatus {
 /* ───────────────────────── list/detail views ───────────────────────── */
 
 export interface OpportunityListItem {
+  /** matches the profile's interests, age and country as far as is known */
+  fits: boolean;
   opportunity: Opportunity;
   eligibility: EligibilityResult;
   matchScore: number;
