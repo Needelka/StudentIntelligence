@@ -116,7 +116,7 @@ export function OpportunityDetail() {
           <div className="stack" style={{ gap: 6 }}>
             <b>{t(`ver.${o.verification.status}.hint`)}</b>
             {o.verification.conflicts.map((c, i) => (
-              <span key={i}>⚠ {L(c)}</span>
+              <span key={i}>{L(c)}</span>
             ))}
           </div>
         </div>

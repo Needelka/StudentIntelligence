@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { INTERESTS, type Interest, type Profile as ProfileT } from "../../shared/schema";
 import { countryName, interestLabel } from "../../shared/labels";
 import { Avatar } from "../components/Avatar";
-import { Art, INTEREST_ART } from "../x/art";
 import { ConfirmModal, Field, Spinner, useToast } from "../components/ui";
 import { PickInput } from "../components/PickInput";
 import { LANGUAGE_OPTIONS, SKILL_OPTIONS } from "../../shared/options";
@@ -115,13 +114,6 @@ export function Profile() {
           <h1>{p.displayName}</h1>
           <p>{[p.grade ? `${t("f.grade")} ${p.grade}` : null, where].filter(Boolean).join(" · ")}</p>
         </div>
-        <ul>
-          {p.interests.slice(0, 5).map((i) => (
-            <li key={i} title={interestLabel(i, lang)}>
-              <Art id={INTEREST_ART[i]} size={56} />
-            </li>
-          ))}
-        </ul>
         <nav>
           <Link className="x-btn" to="/ustoz">
             {t("iv.again")}
@@ -187,7 +179,6 @@ export function Profile() {
                   const on = interests.includes(i);
                   return (
                     <button type="button" key={i} className={cx("x-opt", on && "on")} aria-pressed={on} onClick={() => setInterests(on ? interests.filter((x) => x !== i) : interests.length < 10 ? [...interests, i] : interests)}>
-                      <Art id={INTEREST_ART[i]} size={28} />
                       {interestLabel(i, lang)}
                     </button>
                   );

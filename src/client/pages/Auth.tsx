@@ -1,4 +1,3 @@
-import { Art, Logo } from "../x/art";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import type { OpportunityListItem, Profile } from "../../shared/schema";
@@ -36,16 +35,39 @@ function useAuthConfig() {
 
 /* ───────────── right-hand panel: real records from the database, nothing invented ───────────── */
 function Showcase() {
-  const { t } = useI18n();
+  const list = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?sort=deadline"), []);
+  const status = useSession().status;
+  const { t, date } = useI18n();
+  const items = useMemo(() => (list.data?.items ?? []).filter((i) => i.eligibility.availability === "open" && i.opportunity.officialUrl).slice(0, 4), [list.data]);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (items.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setN((v) => v + 1), 5200);
+    return () => clearInterval(id);
+  }, [items.length]);
+  const it = items.length ? items[n % items.length]! : null;
   return (
-    <aside className="au-show x-showcase">
+    <aside className="au-show">
+      <Wave />
       <h2>
         {t("au.59")} <span>{t("au.60")}</span>
       </h2>
-      <div aria-hidden>
-        {["1f680", "lichess", "1f9ee", "devpost", "1f916", "codeforces", "1f3a8", "html5", "1f52c", "python", "1f3b5", "nasa"].map((id) => (
-          <i key={id}>{/^1f|^26/.test(id) ? <Art id={id} size={92} /> : <Logo id={id} size={58} />}</i>
-        ))}
+      <div className="au-bottom">
+        {it && (
+          <article className="au-rec" key={it.opportunity.id}>
+            <p>{it.opportunity.name}</p>
+            <div>
+              <span>
+                <b>{it.opportunity.organization}</b>
+                <small>{it.opportunity.cycle.deadline ? date(it.opportunity.cycle.deadline.slice(0, 10)) : t(`avail.${it.eligibility.availability}`)}</small>
+              </span>
+              <a href={it.opportunity.officialUrl!} target="_blank" rel="noreferrer">
+                {t("common.official")} ↗
+              </a>
+            </div>
+          </article>
+        )}
+        {status && <p className="au-checked">{t("au.8", { n: status.opportunityCount, d: date(status.dataVerifiedOn) })}</p>}
       </div>
     </aside>
   );

@@ -5,14 +5,14 @@ import { LangSwitch } from "./LangSwitch";
 import { BrandMark, Icon } from "./ui";
 import { CommandPalette } from "./CommandPalette";
 import { Avatar } from "./Avatar";
-import { Art } from "../x/art";
+import { Lines } from "../x/Lines";
 
-const DOCK = [
-  ["/", "iv2.forYou", "1f3af"],
-  ["/opportunities", "sr.allTab", "1f5fa-fe0f"],
-  ["/plan", "sr.mine", "1f4dd"],
-  ["/advisor", "sr.ai", "1f916"],
-  ["/growth", "db.grow", "1f3c6"],
+const NAV = [
+  ["/", "iv2.forYou"],
+  ["/opportunities", "sr.allTab"],
+  ["/plan", "sr.mine"],
+  ["/advisor", "sr.ai"],
+  ["/growth", "db.grow"],
 ] as const;
 
 export function Layout() {
@@ -37,6 +37,7 @@ export function Layout() {
 
   return (
     <div className="shell dz x">
+      <Lines />
       <header className="x-top">
         <Link to="/" className="x-brand" aria-label="StudentRise">
           <BrandMark />
@@ -44,27 +45,27 @@ export function Layout() {
             Student<i>Rise</i>
           </span>
         </Link>
-        <div>
+        <nav className="x-nav" aria-label="Main">
+          {NAV.map(([to, k]) => (
+            <Link key={to} to={to} className={here(to) ? "on" : ""} aria-current={here(to) ? "page" : undefined}>
+              {t(k)}
+            </Link>
+          ))}
+        </nav>
+        <div className="x-tools">
           <button type="button" className="x-find" onClick={() => setCmd(true)} aria-label={t("cmd.open")}>
-            <Icon name="search" size={20} />
+            <Icon name="search" size={18} />
           </button>
           <LangSwitch />
-          <Link to="/profile" className="x-me" aria-label={t("sr.me")}>
+          <Link to="/profile" className={here("/profile") ? "x-me on" : "x-me"}>
             <Avatar />
+            <span>{t("sr.me")}</span>
           </Link>
         </div>
       </header>
       <main className="main x-main" key={loc.pathname} data-page={loc.pathname.split("/")[1] || "home"}>
         <Outlet />
       </main>
-      <nav className="x-dock" aria-label="Main">
-        {DOCK.map(([to, k, art]) => (
-          <Link key={to} to={to} className={here(to) ? "on" : ""} aria-current={here(to) ? "page" : undefined}>
-            <Art id={art} size={34} />
-            <span>{t(k)}</span>
-          </Link>
-        ))}
-      </nav>
       {cmd && <CommandPalette onClose={() => setCmd(false)} />}
     </div>
   );

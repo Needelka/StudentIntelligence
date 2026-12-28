@@ -1,4 +1,4 @@
-import { Art } from "../x/art";
+import { Lines } from "../x/Lines";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { interestLabel } from "../../shared/labels";
@@ -93,13 +93,11 @@ export function Ustoz() {
 
   return (
     <div className="shell dz x x-talk">
-      <aside>
-        <Art id="1f916" size={300} />
-        <h1>{t("iv.who")}</h1>
-        <p>
-          {Math.min(n + 1, questions.length)} / {questions.length}
-        </p>
-      </aside>
+      <Lines />
+      <h1 className="x-title">{t("iv.who")}</h1>
+      <p className="x-count">
+        {Math.min(n + 1, questions.length)} / {questions.length}
+      </p>
       <div className="iv">
         <header className="iv-top">
           <BrandMark />

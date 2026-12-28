@@ -5,7 +5,8 @@ import { ISO_COUNTRIES, countryName, interestLabel } from "../../shared/labels";
 import { Spinner, BrandMark, ErrorNote } from "../components/ui";
 import { PickInput } from "../components/PickInput";
 import { LangSwitch } from "../components/LangSwitch";
-import { Art, Logo, FLAGS, INTEREST_ART, SKILL_LOGOS } from "../x/art";
+import { Logo, SKILL_LOGOS } from "../x/brand";
+import { Lines } from "../x/Lines";
 import { LANGUAGE_OPTIONS, SKILL_OPTIONS, optionLabel, type Option } from "../../shared/options";
 import { useI18n } from "../i18n";
 import { put, cx } from "../lib";
@@ -55,15 +56,7 @@ export function validateBirth(iso: string, t: (k: string) => string): string | n
   return null;
 }
 
-const STEPS = [
-  ["x.q1", "1f44b"],
-  ["x.q2", "1f382"],
-  ["x.q3", "1f3eb"],
-  ["x.q4", "1f30d"],
-  ["x.q5", "1f3af"],
-  ["x.q6", "1f5e3-fe0f"],
-  ["x.q7", "1f6e0-fe0f"],
-] as const;
+const STEPS = ["x.q1", "x.q2", "x.q3", "x.q4", "x.q5", "x.q6", "x.q7"] as const;
 
 export function Onboarding() {
   const { t, lang } = useI18n();
@@ -124,7 +117,6 @@ export function Onboarding() {
       <div>
         {central.map((c) => (
           <button key={c} type="button" className={cx("x-opt", value === c && "on")} aria-pressed={value === c} onClick={() => set(c)}>
-            <Art id={FLAGS[c]!} size={34} />
             {countryName(c, lang)}
           </button>
         ))}
@@ -152,6 +144,7 @@ export function Onboarding() {
 
   return (
     <div className="shell dz x x-onb">
+      <Lines />
       <header className="x-top">
         <span className="x-brand">
           <BrandMark />
@@ -159,11 +152,10 @@ export function Onboarding() {
             Student<i>Rise</i>
           </span>
         </span>
-        <LangSwitch />
+        <div className="x-tools">
+          <LangSwitch />
+        </div>
       </header>
-      <div className="x-progress" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1}>
-        <i style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
-      </div>
       <form
         noValidate
         onSubmit={(e) => {
@@ -171,14 +163,16 @@ export function Onboarding() {
           void next();
         }}
       >
-        <aside key={step}>
-          <Art id={STEPS[step]![1]} size={320} />
-        </aside>
-        <section>
-          <p className="x-count">
-            {step + 1} / {STEPS.length}
-          </p>
-          <h1>{t(STEPS[step]![0], { name: name.trim() })}</h1>
+        <p className="x-count">
+          {step + 1} / {STEPS.length}
+        </p>
+        <h1 className="x-title">{t(STEPS[step]!, { name: name.trim() })}</h1>
+        <section className="x-frame">
+          <div className="x-progress" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1}>
+            {STEPS.map((k, i) => (
+              <i key={k} className={cx(i <= step && "on")} />
+            ))}
+          </div>
 
           {step === 0 && <input className="x-huge" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} autoFocus aria-label={t("f.name")} />}
           {step === 1 && <input className="x-huge" type="date" value={birth} onChange={(e) => setBirth(e.target.value)} max={new Date().toISOString().slice(0, 10)} aria-label={t("f.birth")} />}
@@ -201,13 +195,12 @@ export function Onboarding() {
             </>
           )}
           {step === 4 && (
-            <div className="x-likes" role="group" aria-label={t("f.interests")}>
+            <div className="x-options" role="group" aria-label={t("f.interests")}>
               {INTERESTS.map((i) => {
                 const on = interests.includes(i);
                 return (
-                  <button key={i} type="button" className={cx("x-tile", on && "on")} aria-pressed={on} onClick={() => flip(interests, setInterests, i)}>
-                    <Art id={INTEREST_ART[i]} size={64} />
-                    <b>{interestLabel(i, lang)}</b>
+                  <button key={i} type="button" className={cx("x-opt", on && "on")} aria-pressed={on} onClick={() => flip(interests, setInterests, i)}>
+                    {interestLabel(i, lang)}
                   </button>
                 );
               })}
@@ -235,7 +228,7 @@ export function Onboarding() {
               </button>
             )}
             <button className="x-btn x-go" disabled={busy}>
-              {busy ? <Spinner /> : t("common.next")}
+              {busy ? <Spinner /> : `${t("common.next")} →`}
             </button>
           </div>
         </section>

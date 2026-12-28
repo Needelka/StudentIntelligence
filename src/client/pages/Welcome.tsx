@@ -7,7 +7,7 @@ import { LandNav, goTo } from "../components/LandNav";
 import { useI18n } from "../i18n";
 import { get, useAsync } from "../lib";
 import { useSession } from "../session";
-import { Art, Logo } from "../x/art";
+import { Logo } from "../x/brand";
 import { useLine, useSeen } from "../landing/hooks";
 import { Lock } from "../landing/Lock";
 import { Demo } from "../landing/Demo";
@@ -322,10 +322,7 @@ function Features() {
             <div className="z-mini">
               {[1, 2, 3].map((n) => (
                 <div key={n}>
-                  <b>
-                    <Art id={["1f393", "1f3c6", "1f3eb"][n - 1]!} size={30} />
-                    {t(`z.g.kind${n}`)}
-                  </b>
+                  <b>{t(`z.g.kind${n}`)}</b>
                   <em className="z-by">{t(`z.g.by${n}`)}</em>
                 </div>
               ))}

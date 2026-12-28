@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { FIELDS, type ApplicationRecord, type Field, type OpportunityListItem } from "../../shared/schema";
 import { ErrorNote, Icon, LoadingBlock, useToast } from "../components/ui";
-import { Art, Logo, FIELD_ART, brandOf } from "../x/art";
+import { Mark } from "../x/brand";
 import { useI18n } from "../i18n";
 import { ApiError, cx, post } from "../lib";
 import { deadlineTime, matches, usable, useEvents } from "../useEvents";
@@ -80,25 +80,26 @@ export function Explore({ mine = false }: { mine?: boolean }) {
     setPicking(true);
   };
 
-  // first one big question; the wall of events comes after "Start"
+  // first one question; the list comes after "Start"
   if (mine && available.length && (picking || !chosen.length))
     return (
       <div className="x-pick">
-        <h1>{t("sr.begin")}</h1>
-        <div role="group" aria-label={t("sr.fields")}>
-          {available.map((f) => {
-            const on = draft.includes(f);
-            return (
-              <button key={f} type="button" className={cx("x-tile", on && "on")} data-f={f} aria-pressed={on} onClick={() => setDraft(on ? draft.filter((x) => x !== f) : [...draft, f])}>
-                <Art id={FIELD_ART[f]} size={96} />
-                <b>{t(`field.${f}`)}</b>
-              </button>
-            );
-          })}
+        <h1 className="x-title">{t("sr.begin")}</h1>
+        <div className="x-frame">
+          <div className="x-options" role="group" aria-label={t("sr.fields")}>
+            {available.map((f) => {
+              const on = draft.includes(f);
+              return (
+                <button key={f} type="button" className={cx("x-opt", on && "on")} aria-pressed={on} onClick={() => setDraft(on ? draft.filter((x) => x !== f) : [...draft, f])}>
+                  {t(`field.${f}`)}
+                </button>
+              );
+            })}
+          </div>
+          <button type="button" className="x-btn" disabled={!draft.some((f) => available.includes(f))} onClick={start}>
+            {t("sr.go")} →
+          </button>
         </div>
-        <button type="button" className="x-btn x-go" disabled={!draft.some((f) => available.includes(f))} onClick={start}>
-          {t("sr.go")}
-        </button>
       </div>
     );
 
@@ -130,27 +131,17 @@ export function Explore({ mine = false }: { mine?: boolean }) {
 
   return (
     <div className="x-wall">
-      <div className="x-head">
-        <h1>{t(mine ? "iv2.forYou" : "sr.allTitle")}</h1>
+      <header className="x-head">
+        <h1 className="x-title">{t(mine ? "iv2.forYou" : "sr.allTitle")}</h1>
         {mine && (
           <button type="button" className="x-ghost" onClick={repick}>
             {t("sr.change")}
           </button>
         )}
-      </div>
+      </header>
 
-      <div className="x-rail">
-        {rail.map((f) => (
-          <button key={f} type="button" className={cx(field === f && "on")} data-f={f} aria-pressed={field === f} onClick={() => setField(field === f ? "" : f)}>
-            <Art id={FIELD_ART[f]} size={52} />
-            <span>{t(`field.${f}`)}</span>
-            <em>{base.filter((i) => fieldOf(i) === f).length}</em>
-          </button>
-        ))}
-      </div>
-
-      <div className="x-bar">
-        <div role="tablist">
+      <div className="x-frame">
+        <div className="x-tabs2" role="tablist">
           {(["main", "soon", "saved"] as const).map((v) => (
             <button key={v} type="button" role="tab" aria-selected={tab === v} className={cx(tab === v && "on")} onClick={() => first(setTab)(v)}>
               {t(v === "main" ? (mine ? "sr.view.fit" : "sr.view.all") : `sr.view.${v}`)}
@@ -158,80 +149,78 @@ export function Explore({ mine = false }: { mine?: boolean }) {
             </button>
           ))}
         </div>
-        <select value={format} onChange={(e) => setFormat(e.target.value)} aria-label={t("iv2.format")}>
-          <option value="">{t("iv2.format")}</option>
-          {["online", "in_person", "hybrid"].map((f) => (
-            <option key={f} value={f}>
-              {t(`iv2.f.${f}`)}
-            </option>
-          ))}
-        </select>
-        <select value={when} onChange={(e) => setWhen(e.target.value)} aria-label={t("iv2.when")}>
-          <option value="">{t("iv2.when")}</option>
-          {[7, 30, 90].map((n) => (
-            <option key={n} value={n}>
-              {t("iv2.within", { n })}
-            </option>
-          ))}
-        </select>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("common.search")} aria-label={t("common.search")} />
-      </div>
 
-      <ul className="x-grid">
-        {shown.map((i) => {
-          const o = i.opportunity;
-          const brand = brandOf(i);
-          return (
-            <li key={o.id} className="x-card" data-f={fieldOf(i)}>
-              <Link to={`/opportunities/${o.id}`} className="x-cover">
-                <Art id={FIELD_ART[fieldOf(i)]} size={130} />
-                {brand && (
-                  <span className="x-brandmark">
-                    <Logo id={brand} size={40} />
-                  </span>
-                )}
-                <em>{t(`field.${fieldOf(i)}`)}</em>
-              </Link>
-              <button type="button" className={cx("x-star", i.saved && "on")} aria-pressed={i.saved} aria-label={t(i.saved ? "opp.unsave" : "opp.save")} onClick={() => void toggle(i)}>
-                <Icon name="star" size={20} fill={i.saved} />
-              </button>
-              <div className="x-body">
-                <h2>
-                  <Link to={`/opportunities/${o.id}`}>{o.name}</Link>
-                </h2>
-                <p>{o.summary[lang] ?? o.summary.en}</p>
+        <div className="x-bar">
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("common.search")} aria-label={t("common.search")} />
+          <select value={field} onChange={(e) => setField(e.target.value)} aria-label={t("sr.fields")}>
+            <option value="">{t("sr.fields")}</option>
+            {rail.map((f) => (
+              <option key={f} value={f}>
+                {t(`field.${f}`)} ({base.filter((i) => fieldOf(i) === f).length})
+              </option>
+            ))}
+          </select>
+          <select value={format} onChange={(e) => setFormat(e.target.value)} aria-label={t("iv2.format")}>
+            <option value="">{t("iv2.format")}</option>
+            {["online", "in_person", "hybrid"].map((f) => (
+              <option key={f} value={f}>
+                {t(`iv2.f.${f}`)}
+              </option>
+            ))}
+          </select>
+          <select value={when} onChange={(e) => setWhen(e.target.value)} aria-label={t("iv2.when")}>
+            <option value="">{t("iv2.when")}</option>
+            {[7, 30, 90].map((n) => (
+              <option key={n} value={n}>
+                {t("iv2.within", { n })}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <ul className="x-list">
+          {shown.map((i) => {
+            const o = i.opportunity;
+            return (
+              <li key={o.id}>
+                <Mark item={i} />
+                <div className="x-info">
+                  <h2>
+                    <Link to={`/opportunities/${o.id}`}>{o.name}</Link>
+                  </h2>
+                  <small>
+                    {o.organization} · {t(`field.${fieldOf(i)}`)}
+                  </small>
+                  <p>{o.summary[lang] ?? o.summary.en}</p>
+                </div>
                 <dl>
                   <dt>{t("iv2.deadline")}</dt>
                   <dd>{o.cycle.deadline ? date(o.cycle.deadline.slice(0, 10), { day: "numeric", month: "short" }) : t("sr.datesOnSite")}</dd>
-                  <dt>{t("iv2.format")}</dt>
-                  <dd>{t(`iv2.f.${o.format}`)}</dd>
                 </dl>
-                <div>
-                  <button type="button" className={cx("x-btn", inPlan(i) && "done")} onClick={() => void addToPlan(i)}>
+                <div className="x-acts">
+                  <button type="button" className={cx("x-btn", "sm", inPlan(i) && "done")} onClick={() => void addToPlan(i)}>
                     {t(inPlan(i) ? "sr.mine" : "iv2.add")}
                   </button>
                   {o.officialUrl && (
-                    <a className="x-ghost" href={o.officialUrl} target="_blank" rel="noreferrer noopener">
+                    <a className="x-ghost sm" href={o.officialUrl} target="_blank" rel="noreferrer noopener">
                       {t("iv2.site")} ↗
                     </a>
                   )}
+                  <button type="button" className={cx("x-star", i.saved && "on")} aria-pressed={i.saved} aria-label={t(i.saved ? "opp.unsave" : "opp.save")} onClick={() => void toggle(i)}>
+                    <Icon name="star" size={18} fill={i.saved} />
+                  </button>
                 </div>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      {!shown.length && (
-        <div className="x-none">
-          <Art id="1f5fa-fe0f" size={110} />
-          <p>{t("opp.empty.t")}</p>
-        </div>
-      )}
-      {shown.length < rows.length && (
-        <button type="button" className="x-ghost x-more" onClick={() => setPage(page + 1)}>
-          {t("x.more")} ({rows.length - shown.length})
-        </button>
-      )}
+              </li>
+            );
+          })}
+        </ul>
+        {!shown.length && <p className="x-none">{t("opp.empty.t")}</p>}
+        {shown.length < rows.length && (
+          <button type="button" className="x-ghost x-more" onClick={() => setPage(page + 1)}>
+            {t("x.more")} ({rows.length - shown.length})
+          </button>
+        )}
+      </div>
     </div>
   );
 }
