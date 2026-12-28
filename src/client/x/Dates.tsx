@@ -19,6 +19,7 @@ export function BirthPick({ value, onChange }: { value: string; onChange: (v: st
   const [m, setM] = useState<number | null>(m0 ? Number(m0[2]) - 1 : null);
   const [d, setD] = useState<number | null>(m0 ? Number(m0[3]) : null);
   const [older, setOlder] = useState(!!m0 && now - Number(m0[1]) > 21);
+  const [step, setStep] = useState<0 | 1 | 2>(y == null ? 0 : m == null ? 1 : 2);
   const years = Array.from({ length: older ? 56 : 16 }, (_, i) => now - 6 - i);
   const days = daysIn(y ?? 2000, m ?? 0);
 
@@ -38,24 +39,45 @@ export function BirthPick({ value, onChange }: { value: string; onChange: (v: st
       {text}
     </button>
   );
+  const month = (i: number) => date(isoOf(2021, i, 1), { month: "long" });
+  const parts = [
+    [t("u.year"), y],
+    [t("u.month"), m == null ? null : month(m)],
+    [t("u.day"), d],
+  ] as const;
 
   return (
     <div className="x-birth">
-      <section>
-        <h3>{t("u.year")}</h3>
-        <div className="x-years">
-          {years.map((v) => chip(y === v, v, () => set(v, m, d)))}
+      <div className="x-caps" role="tablist">
+        {parts.map(([label, v], i) => (
+          <button key={label} type="button" role="tab" aria-selected={step === i} className={cx("x-cap", step === i && "on")} onClick={() => setStep(i as 0 | 1 | 2)}>
+            <small>{label}</small>
+            <b>{v ?? "—"}</b>
+          </button>
+        ))}
+      </div>
+      {step === 0 && (
+        <div className="x-pills x-years">
+          {years.map((v) =>
+            chip(y === v, v, () => {
+              set(v, m, d);
+              setStep(1);
+            }),
+          )}
           {!older && chip(false, t("u.older"), () => setOlder(true))}
         </div>
-      </section>
-      <section>
-        <h3>{t("u.month")}</h3>
-        <div className="x-months">{Array.from({ length: 12 }, (_, i) => chip(m === i, date(isoOf(2021, i, 1), { month: "short" }), () => set(y, i, d)))}</div>
-      </section>
-      <section>
-        <h3>{t("u.day")}</h3>
-        <div className="x-days">{Array.from({ length: days }, (_, i) => chip(d === i + 1, i + 1, () => set(y, m, i + 1)))}</div>
-      </section>
+      )}
+      {step === 1 && (
+        <div className="x-pills x-months">
+          {Array.from({ length: 12 }, (_, i) =>
+            chip(m === i, month(i), () => {
+              set(y, i, d);
+              setStep(2);
+            }),
+          )}
+        </div>
+      )}
+      {step === 2 && <div className="x-pills x-days">{Array.from({ length: days }, (_, i) => chip(d === i + 1, i + 1, () => set(y, m, i + 1)))}</div>}
       <p className="x-picked" aria-live="polite">
         {y != null && m != null && d != null ? `${date(value, { day: "numeric", month: "long", year: "numeric" })} · ${t("u.age", { n: age() })}` : " "}
       </p>

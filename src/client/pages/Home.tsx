@@ -86,7 +86,7 @@ export function Home() {
             <h2>{top.opportunity.name}</h2>
             <p className="x-do">{todo(top.opportunity, t, lang)}</p>
             <p className="x-meta">
-              {prizeOf(top) && <b>{t("u.prize", { v: prizeOf(top)! })}</b>}
+              {prizeOf(top, lang) && <b>{t("u.prize", { v: prizeOf(top, lang)! })}</b>}
               <span>
                 {t("iv2.deadline")}: {day(top)}
               </span>
@@ -122,7 +122,7 @@ export function Home() {
                 <b>{i.opportunity.name}</b>
                 <small>{todo(i.opportunity, t, lang)}</small>
               </Link>
-              <span className="x-prize">{prizeOf(i) ?? ""}</span>
+              <span className="x-prize">{prizeOf(i, lang) ?? ""}</span>
               <time>{day(i)}</time>
             </li>
           ))}

@@ -1,3 +1,6 @@
+import { FileError, filesSchema, readFiles } from "./files";
+import { interview, turnsSchema } from "./interview";
+import { logoFor } from "./logos";
 import { Router, type NextFunction, type Request, type Response } from "express";
 import { z } from "zod";
 import { aiConfigured, config, googleConfigured, mailConfigured, now } from "./config";
@@ -663,20 +666,45 @@ export function buildRouter(): Router {
   });
   r.post("/advisor/chat", async (req, res) => {
     const u = requireUser(req);
-    const { message } = parse(z.object({ message: z.string().trim().min(1).max(2000) }), req.body);
+    const { message, files } = parse(z.object({ message: z.string().trim().max(2000), files: filesSchema }).refine((b) => b.message || b.files.length, "Write a message or attach a file."), req.body);
     if (!aiConfigured()) throw new HttpError(503, "AI is not configured on this server.", "ai_not_configured");
     limit(`chat:${u.id}`, 20, 10 * 60_000);
-    const result = await runAdvisor(u.id, message, req.lang, now());
+    const content = (message + (await readFiles(files))).trim();
+    const result = await runAdvisor(u.id, content, req.lang, now());
     // Persist only after the AI actually succeeded, so history never contains a question with a fake/missing answer.
-    const user = db.addMessage(u.id, "user", message);
+    const user = db.addMessage(u.id, "user", content);
     const assistant = db.addMessage(u.id, "assistant", result.text, result.opportunityIds, result.profileUpdates);
     res.json({ user, assistant });
+  });
+
+  r.post("/interview", async (req, res) => {
+    const u = requireUser(req);
+    const { turns, files } = parse(z.object({ turns: turnsSchema, files: filesSchema }), req.body);
+    if (!aiConfigured()) throw new HttpError(503, "AI is not configured on this server.", "ai_not_configured");
+    limit(`interview:${u.id}`, 40, 10 * 60_000);
+    const attached = await readFiles(files);
+    const next = turns.map((t) => ({ ...t }));
+    if (attached) {
+      const last = next[next.length - 1];
+      if (last?.from === "me") last.text += attached;
+      else next.push({ from: "me", text: attached.trim() });
+    }
+    res.json({ ...(await interview(u.id, next, req.lang)), attached });
+  });
+
+  /** The organiser's own site icon, fetched by event id (never by a URL from the client). */
+  r.get("/logo/:oppId", async (req, res) => {
+    const icon = await logoFor(String(req.params.oppId));
+    if (!icon) throw new HttpError(404, "No logo", "not_found");
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.type(icon.type).send(icon.body);
   });
 
   /* ───────────── errors ───────────── */
 
   r.use((_req, _res, next) => next(new HttpError(404, "Not found", "not_found")));
   r.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    if (err instanceof FileError) return res.status(415).json({ error: "bad_file", message: err.message });
     if (err instanceof HttpError) return res.status(err.status).json({ error: err.code, message: err.message });
     if (err instanceof AiNotConfigured) return res.status(503).json({ error: "ai_not_configured", message: "AI is not configured on this server." });
     if (err instanceof AiError) return res.status(502).json({ error: "ai_error", message: err.message });

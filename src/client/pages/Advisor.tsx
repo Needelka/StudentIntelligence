@@ -4,6 +4,7 @@ import type { ChatMessage, OpportunityListItem } from "../../shared/schema";
 import { Rich } from "../components/Rich";
 import { ConfirmModal, ErrorNote, Icon, LoadingBlock, Spinner, Verdict, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
+import { AttachButton, FileChips, splitFiles, useAttach } from "../x/Attach";
 import { ApiError, del, get, post, useAsync } from "../lib";
 import { useSession } from "../session";
 
@@ -20,6 +21,7 @@ export function Advisor() {
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
+  const attach = useAttach();
   const endRef = useRef<HTMLDivElement>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
 
@@ -48,12 +50,14 @@ export function Advisor() {
 
   const send = async (text: string) => {
     const msg = text.trim();
-    if (!msg || pending) return;
+    const files = attach.files;
+    if ((!msg && !files.length) || pending) return;
     setError(null);
-    setPending(msg);
+    setPending(msg + files.map((f) => `\n[[file:${f.name}]]`).join(""));
     setDraft("");
     try {
-      const r = await post<{ user: ChatMessage; assistant: ChatMessage }>("/advisor/chat", { message: msg });
+      const r = await post<{ user: ChatMessage; assistant: ChatMessage }>("/advisor/chat", { message: msg, files });
+      attach.setFiles([]);
       setMessages((m) => [...m, r.user, r.assistant]);
     } catch (e) {
       setError(e as ApiError);
@@ -127,7 +131,7 @@ export function Advisor() {
               <div key={m.id} className={`msg ${m.role}`}>
                 <div className="msg-who">{m.role === "user" ? t("adv.you") : t("adv.advisor")}</div>
                 <div className="msg-body">
-                  {m.role === "assistant" ? <Rich text={m.content} names={names} /> : m.content}
+                  {m.role === "assistant" ? <Rich text={m.content} names={names} /> : <Mine content={m.content} />}
                   {m.opportunityIds.length > 0 && (
                     <div className="refcards">
                       {m.opportunityIds.map((id) => {
@@ -161,7 +165,9 @@ export function Advisor() {
               <>
                 <div className="msg user">
                   <div className="msg-who">{t("adv.you")}</div>
-                  <div className="msg-body">{pending}</div>
+                  <div className="msg-body">
+                    <Mine content={pending} />
+                  </div>
                 </div>
                 <div className="msg assistant">
                   <div className="msg-who">{t("adv.advisor")}</div>
@@ -188,13 +194,21 @@ export function Advisor() {
 
           <div ref={endRef} />
           <form
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              void attach.add(e.dataTransfer.files);
+            }}
             className="composer"
             onSubmit={(e) => {
               e.preventDefault();
               send(draft);
             }}
           >
+            <FileChips names={attach.files.map((f) => f.name)} remove={(i) => attach.setFiles(attach.files.filter((_, n) => n !== i))} />
+            {attach.problem && <p className="hint">{attach.problem}</p>}
             <div className="composer-box">
+              <AttachButton add={(f) => void attach.add(f)} disabled={!!pending} />
               <textarea
                 ref={taRef}
                 rows={2}
@@ -211,7 +225,7 @@ export function Advisor() {
                   }
                 }}
               />
-              <button className="btn btn-accent" disabled={!draft.trim() || !!pending} aria-label={t("adv.send")}>
+              <button className="btn btn-accent" disabled={(!draft.trim() && !attach.files.length) || !!pending} aria-label={t("adv.send")}>
                 {pending ? <Spinner /> : <Icon name="send" />}
                 {t("adv.send")}
               </button>
@@ -231,5 +245,15 @@ export function Advisor() {
 
       {confirmClear && <ConfirmModal title={t("adv.clear.t")} body={t("adv.clear.b")} confirmLabel={t("adv.clear")} danger onConfirm={clear} onCancel={() => setConfirmClear(false)} />}
     </div>
+  );
+}
+
+function Mine({ content }: { content: string }) {
+  const s = splitFiles(content);
+  return (
+    <>
+      {s.text}
+      <FileChips names={s.files} />
+    </>
   );
 }

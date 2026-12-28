@@ -1,0 +1,438 @@
+{
+ "cosmo-hacks-2026": {
+  "source": "https://www.cosmohacks.com/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "Build 19 Dec 2026 – 18 Jan 2027, 4:00 pm CST (19 Jan 03:00 Tashkent). Winners 23 Jan",
+   "ru": "Разработка 19 декабря 2026 – 18 января 2027, 16:00 CST (19 января 03:00 по Ташкенту). Победители 23 января",
+   "uz": "Ishlash 2026-yil 19-dekabr – 2027-yil 18-yanvar, 16:00 CST (Toshkent bo‘yicha 19-yanvar 03:00). G‘oliblar 23-yanvar"
+  },
+  "where": {
+   "en": "Online · Devpost and Discord",
+   "ru": "Онлайн · Devpost и Discord",
+   "uz": "Onlayn · Devpost va Discord"
+  },
+  "prize": {
+   "en": "$1,700 cash pool: $400 / $200 / $100 in each division. GradBuddy track $300, €245 in Steam cards from Defold",
+   "ru": "Денежный фонд $1700: по $400 / $200 / $100 в каждой лиге. Трек GradBuddy $300, карты Steam на €245 от Defold",
+   "uz": "$1700 pul jamg‘armasi: har bir ligada $400 / $200 / $100. GradBuddy yo‘nalishi $300, Defolddan €245 Steam kartalari"
+  }
+ },
+ "yygs-2027": {
+  "source": "https://globalscholars.yale.edu/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "Apply by 6 Jan 2027, 11:59 pm ET; decisions by 10 Mar",
+   "ru": "Подача до 6 января 2027, 23:59 ET; ответы до 10 марта",
+   "uz": "Ariza 2027-yil 6-yanvargacha; javoblar 10-martgacha"
+  },
+  "where": {
+   "en": "In person · Yale University, New Haven, USA",
+   "ru": "Очно · Йельский университет, Нью-Хейвен, США",
+   "uz": "Yuzma-yuz · Yel universiteti, Nyu-Xeyven, AQSH"
+  },
+  "prize": {
+   "en": "Paid programme with need-based financial aid",
+   "ru": "Программа платная, есть финансовая помощь по нуждаемости",
+   "uz": "Pullik dastur, ehtiyojga qarab moliyaviy yordam bor"
+  }
+ },
+ "diamond-challenge-2027": {
+  "source": "https://diamondchallenge.org/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "Submit by 14 Jan 2027, 5:00 pm EST; finalists 9 Mar; summit from 29 Apr",
+   "ru": "Подача до 14 января 2027, 17:00 EST; финалисты 9 марта; саммит с 29 апреля",
+   "uz": "Topshirish 2027-yil 14-yanvargacha; finalchilar 9-mart; sammit 29-apreldan"
+  },
+  "where": {
+   "en": "Online rounds; finals in person in Wilmington, Delaware, USA",
+   "ru": "Отбор онлайн; финал очно в Уилмингтоне, Делавэр, США",
+   "uz": "Saralash onlayn; final Uilmingtonda (AQSH)"
+  }
+ },
+ "conrad-challenge-2027": {
+  "source": "https://www.conradchallenge.org/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "Team registration closed 29 Oct 2026; summit in Houston from 21 Apr 2027",
+   "ru": "Регистрация команд закрыта 29 октября 2026; саммит в Хьюстоне с 21 апреля 2027",
+   "uz": "Ro‘yxatdan o‘tish 2026-yil 29-oktyabrda yopilgan; sammit 2027-yil 21-apreldan"
+  },
+  "where": {
+   "en": "Online; Innovation Summit in Houston, USA",
+   "ru": "Онлайн; Innovation Summit в Хьюстоне, США",
+   "uz": "Onlayn; sammit Xyustonda (AQSH)"
+  }
+ },
+ "technovation-girls-2027": {
+  "source": "https://technovationchallenge.org/program-timeline",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "Register by 11 Mar 2027, submit by 5 May 2027, 5:00 pm PDT",
+   "ru": "Регистрация до 11 марта 2027, проект до 5 мая 2027, 17:00 PDT",
+   "uz": "Ro‘yxatdan o‘tish 2027-yil 11-martgacha, loyiha 5-maygacha"
+  },
+  "where": {
+   "en": "Online",
+   "ru": "Онлайн",
+   "uz": "Onlayn"
+  }
+ },
+ "flex-uzbekistan": {
+  "source": "https://www.discoverflex.org/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "Dates of the next selection are not published",
+   "ru": "Даты следующего отбора не опубликованы",
+   "uz": "Keyingi saralash sanalari e’lon qilinmagan"
+  },
+  "where": {
+   "en": "One year in the USA with a host family",
+   "ru": "Год в США в принимающей семье",
+   "uz": "AQSHda mezbon oilada bir yil"
+  },
+  "prize": {
+   "en": "Fully funded exchange year",
+   "ru": "Год обучения полностью оплачен",
+   "uz": "O‘qish yili to‘liq moliyalashtiriladi"
+  }
+ },
+ "uwc-uzbekistan": {
+  "source": "https://uz.uwc.org/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "2026 window closed 30 Sep; next dates not announced",
+   "ru": "Приём 2026 закрыт 30 сентября; новые даты не объявлены",
+   "uz": "2026 qabuli 30-sentabrda yopilgan; yangi sanalar yo‘q"
+  },
+  "where": {
+   "en": "In person · UWC schools abroad, 2 years",
+   "ru": "Очно · школы UWC за рубежом, 2 года",
+   "uz": "Yuzma-yuz · xorijdagi UWC maktablari, 2 yil"
+  },
+  "prize": {
+   "en": "Need-based scholarships",
+   "ru": "Стипендии по нуждаемости",
+   "uz": "Ehtiyojga qarab stipendiyalar"
+  }
+ },
+ "nasa-space-apps": {
+  "source": "https://www.spaceappschallenge.org/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "2026 edition was 14–15 Nov; 2027 dates not announced",
+   "ru": "Прошёл 14–15 ноября 2026; даты 2027 не объявлены",
+   "uz": "2026-yilgisi 14–15 noyabrda o‘tdi; 2027 sanalari yo‘q"
+  },
+  "where": {
+   "en": "Local events worldwide and online",
+   "ru": "Местные площадки по всему миру и онлайн",
+   "uz": "Dunyo bo‘ylab joylarda va onlayn"
+  }
+ },
+ "breakthrough-junior-challenge": {
+  "source": "https://breakthroughjuniorchallenge.org/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "2026 submissions closed 15 Sep; next dates not announced",
+   "ru": "Приём 2026 закрыт 15 сентября; новые даты не объявлены",
+   "uz": "2026 qabuli 15-sentabrda yopilgan"
+  },
+  "where": {
+   "en": "Online · video up to 2 minutes",
+   "ru": "Онлайн · видео до 2 минут",
+   "uz": "Onlayn · 2 daqiqagacha video"
+  }
+ },
+ "rise-global-winners": {
+  "source": "https://www.risefortheworld.org/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "No new application cycles are planned",
+   "ru": "Новые наборы не планируются",
+   "uz": "Yangi qabul rejalashtirilmagan"
+  },
+  "where": {
+   "en": "Online",
+   "ru": "Онлайн",
+   "uz": "Onlayn"
+  }
+ },
+ "uzspace-hackathon-2026": {
+  "checked": "2026-12-28",
+  "when": {
+   "en": "Held 5–6 Dec 2026",
+   "ru": "Прошёл 5–6 декабря 2026",
+   "uz": "2026-yil 5–6-dekabrda o‘tgan"
+  },
+  "where": {
+   "en": "In person · Turin Polytechnic University in Tashkent",
+   "ru": "Очно · Туринский политехнический университет в Ташкенте",
+   "uz": "Yuzma-yuz · Toshkentdagi Turin politexnika universiteti"
+  }
+ },
+ "International Mathematical Olympiad (IMO)": {
+  "source": "https://www.imo-official.org/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "16–26 July 2027",
+   "ru": "16–26 июля 2027",
+   "uz": "2027-yil 16–26-iyul"
+  },
+  "where": {
+   "en": "In person · Budapest, Hungary. Entry through the national team",
+   "ru": "Очно · Будапешт, Венгрия. Участие через сборную страны",
+   "uz": "Yuzma-yuz · Budapesht, Vengriya. Milliy jamoa orqali"
+  },
+  "prize": {
+   "en": "Gold, silver and bronze medals",
+   "ru": "Золотые, серебряные и бронзовые медали",
+   "uz": "Oltin, kumush va bronza medallar"
+  },
+  "eventStart": "2027-07-16",
+  "eventEnd": "2027-07-26",
+  "format": "in_person"
+ },
+ "European Girls' Mathematical Olympiad": {
+  "source": "https://www.egmo.org/egmos",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "11–17 April 2027",
+   "ru": "11–17 апреля 2027",
+   "uz": "2027-yil 11–17-aprel"
+  },
+  "where": {
+   "en": "In person · Šibenik, Croatia. Entry through the national team",
+   "ru": "Очно · Шибеник, Хорватия. Участие через сборную страны",
+   "uz": "Yuzma-yuz · Shibenik, Xorvatiya. Milliy jamoa orqali"
+  },
+  "prize": {
+   "en": "Gold, silver and bronze medals",
+   "ru": "Золотые, серебряные и бронзовые медали",
+   "uz": "Oltin, kumush va bronza medallar"
+  },
+  "eventStart": "2027-04-11",
+  "eventEnd": "2027-04-17",
+  "format": "in_person"
+ },
+ "Math Kangaroo": {
+  "source": "https://mathkangaroo.org/mks/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "Thursday, 18 March 2027 (date published by the US organiser)",
+   "ru": "Четверг, 18 марта 2027 (дата от организатора в США)",
+   "uz": "2027-yil 18-mart, payshanba (AQSH tashkilotchisi sanasi)"
+  },
+  "where": {
+   "en": "In person at a registered test centre or school",
+   "ru": "Очно в зарегистрированном центре или школе",
+   "uz": "Ro‘yxatdan o‘tgan markaz yoki maktabda"
+  },
+  "eventStart": "2027-03-18",
+  "format": "in_person"
+ },
+ "American Mathematics Competitions (AMC)": {
+  "source": "https://www.maa.org/AMC",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "AMC 8: 21–27 January 2027. AMC 10/12 were in November 2026",
+   "ru": "AMC 8: 21–27 января 2027. AMC 10/12 прошли в ноябре 2026",
+   "uz": "AMC 8: 2027-yil 21–27-yanvar. AMC 10/12 noyabrda o‘tgan"
+  },
+  "where": {
+   "en": "Through a registered school or centre",
+   "ru": "Через зарегистрированную школу или центр",
+   "uz": "Ro‘yxatdan o‘tgan maktab yoki markaz orqali"
+  },
+  "eventStart": "2027-01-21",
+  "eventEnd": "2027-01-27"
+ },
+ "International Olympiad in Informatics": {
+  "source": "https://ioinformatics.org/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "2027, exact dates not checked",
+   "ru": "2027, точные даты не проверены",
+   "uz": "2027, aniq sanalar tekshirilmagan"
+  },
+  "where": {
+   "en": "In person · Germany. Entry through the national team",
+   "ru": "Очно · Германия. Участие через сборную страны",
+   "uz": "Yuzma-yuz · Germaniya. Milliy jamoa orqali"
+  },
+  "prize": {
+   "en": "Gold, silver and bronze medals",
+   "ru": "Золотые, серебряные и бронзовые медали",
+   "uz": "Oltin, kumush va bronza medallar"
+  },
+  "format": "in_person"
+ },
+ "International Physics Olympiad": {
+  "source": "https://fastcompanyme.com/?p=97832",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "July 2027, exact dates not announced",
+   "ru": "Июль 2027, точные даты не объявлены",
+   "uz": "2027-yil iyul, aniq sanalar e’lon qilinmagan"
+  },
+  "where": {
+   "en": "In person · Saudi Arabia. Entry through the national team",
+   "ru": "Очно · Саудовская Аравия. Участие через сборную страны",
+   "uz": "Yuzma-yuz · Saudiya Arabistoni. Milliy jamoa orqali"
+  },
+  "prize": {
+   "en": "Gold, silver and bronze medals",
+   "ru": "Золотые, серебряные и бронзовые медали",
+   "uz": "Oltin, kumush va bronza medallar"
+  },
+  "format": "in_person"
+ },
+ "International Chemistry Olympiad": {
+  "source": "https://orieladmissions.com/international-chemistry-olympiad/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "19–28 July 2027 (third-party source)",
+   "ru": "19–28 июля 2027 (по стороннему источнику)",
+   "uz": "2027-yil 19–28-iyul (uchinchi tomon manbasi)"
+  },
+  "where": {
+   "en": "In person · Taipei, Taiwan. Entry through the national team",
+   "ru": "Очно · Тайбэй, Тайвань. Участие через сборную страны",
+   "uz": "Yuzma-yuz · Taybey, Tayvan. Milliy jamoa orqali"
+  },
+  "prize": {
+   "en": "Gold, silver and bronze medals",
+   "ru": "Золотые, серебряные и бронзовые медали",
+   "uz": "Oltin, kumush va bronza medallar"
+  },
+  "eventStart": "2027-07-19",
+  "eventEnd": "2027-07-28",
+  "format": "in_person"
+ },
+ "International Olympiad in Artificial Intelligence": {
+  "source": "https://ioai-official.org/singapore-2027/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "2027, exact dates not checked",
+   "ru": "2027, точные даты не проверены",
+   "uz": "2027, aniq sanalar tekshirilmagan"
+  },
+  "where": {
+   "en": "In person · Singapore (AI Singapore and NTU)",
+   "ru": "Очно · Сингапур (AI Singapore и NTU)",
+   "uz": "Yuzma-yuz · Singapur"
+  },
+  "format": "in_person"
+ },
+ "Regeneron ISEF": {
+  "source": "https://www.societyforscience.org/isef/",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "8–14 May 2027",
+   "ru": "8–14 мая 2027",
+   "uz": "2027-yil 8–14-may"
+  },
+  "where": {
+   "en": "In person · Los Angeles Convention Center, USA. Entry through an affiliated regional fair",
+   "ru": "Очно · Los Angeles Convention Center, США. Участие через отборочную ярмарку",
+   "uz": "Yuzma-yuz · Los-Anjeles, AQSH. Saralash yarmarkasi orqali"
+  },
+  "prize": {
+   "en": "Over $7 million in awards and scholarships",
+   "ru": "Более $7 млн наград и стипендий",
+   "uz": "7 million dollardan ortiq mukofot va stipendiyalar"
+  },
+  "eventStart": "2027-05-08",
+  "eventEnd": "2027-05-14",
+  "format": "in_person"
+ },
+ "FIRST LEGO League": {
+  "source": "https://www.firstinspires.org/programs/first-championship",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "World championship 28 April – 1 May 2027 (after qualifying)",
+   "ru": "Чемпионат мира 28 апреля – 1 мая 2027 (после отбора)",
+   "uz": "Jahon chempionati 2027-yil 28-aprel – 1-may (saralashdan keyin)"
+  },
+  "where": {
+   "en": "In person · George R. Brown Convention Center, 1001 Avenida de las Americas, Houston, USA",
+   "ru": "Очно · George R. Brown Convention Center, 1001 Avenida de las Americas, Хьюстон, США",
+   "uz": "Yuzma-yuz · George R. Brown Convention Center, Xyuston, AQSH"
+  },
+  "eventStart": "2027-04-28",
+  "eventEnd": "2027-05-01",
+  "format": "in_person"
+ },
+ "FIRST Tech Challenge": {
+  "source": "https://www.firstinspires.org/programs/first-championship",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "World championship 28 April – 1 May 2027 (after qualifying)",
+   "ru": "Чемпионат мира 28 апреля – 1 мая 2027 (после отбора)",
+   "uz": "Jahon chempionati 2027-yil 28-aprel – 1-may (saralashdan keyin)"
+  },
+  "where": {
+   "en": "In person · George R. Brown Convention Center, 1001 Avenida de las Americas, Houston, USA",
+   "ru": "Очно · George R. Brown Convention Center, 1001 Avenida de las Americas, Хьюстон, США",
+   "uz": "Yuzma-yuz · George R. Brown Convention Center, Xyuston, AQSH"
+  },
+  "eventStart": "2027-04-28",
+  "eventEnd": "2027-05-01",
+  "format": "in_person"
+ },
+ "FIRST Robotics Competition": {
+  "source": "https://www.firstinspires.org/programs/first-championship",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "World championship 28 April – 1 May 2027 (after qualifying)",
+   "ru": "Чемпионат мира 28 апреля – 1 мая 2027 (после отбора)",
+   "uz": "Jahon chempionati 2027-yil 28-aprel – 1-may (saralashdan keyin)"
+  },
+  "where": {
+   "en": "In person · George R. Brown Convention Center, 1001 Avenida de las Americas, Houston, USA",
+   "ru": "Очно · George R. Brown Convention Center, 1001 Avenida de las Americas, Хьюстон, США",
+   "uz": "Yuzma-yuz · George R. Brown Convention Center, Xyuston, AQSH"
+  },
+  "eventStart": "2027-04-28",
+  "eventEnd": "2027-05-01",
+  "format": "in_person"
+ },
+ "World Robot Olympiad": {
+  "source": "https://wro-association.org/newsroom",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "International final 2027, dates not announced",
+   "ru": "Международный финал 2027, даты не объявлены",
+   "uz": "2027 xalqaro finali, sanalar e’lon qilinmagan"
+  },
+  "where": {
+   "en": "In person · India. Entry through the national WRO",
+   "ru": "Очно · Индия. Участие через национальный этап WRO",
+   "uz": "Yuzma-yuz · Hindiston. Milliy bosqich orqali"
+  },
+  "format": "in_person"
+ },
+ "The Earth Prize": {
+  "source": "https://www.theearthprize.org/competition",
+  "checked": "2026-12-28",
+  "when": {
+   "en": "Register by 10 Jan 2027, submit by 31 Jan; ceremony 28 May",
+   "ru": "Регистрация до 10 января 2027, проект до 31 января; церемония 28 мая",
+   "uz": "Ro‘yxatdan o‘tish 2027-yil 10-yanvargacha, loyiha 31-yanvargacha"
+  },
+  "where": {
+   "en": "Online",
+   "ru": "Онлайн",
+   "uz": "Onlayn"
+  },
+  "prize": {
+   "en": "$10,000 for each of seven regional winning teams",
+   "ru": "$10 000 каждой из семи команд — победителей регионов",
+   "uz": "Yettita hududiy g‘olib jamoaning har biriga $10 000"
+  },
+  "deadline": "2027-01-10T23:59:00+01:00",
+  "deadlineText": "Registration closes 10 Jan 2027",
+  "format": "online"
+ }
+}

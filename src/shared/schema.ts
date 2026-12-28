@@ -106,6 +106,8 @@ export const opportunitySchema = z.object({
   officialUrl: z.string().url().nullable(),
   /** prize as published by the organiser or its platform; absent when not published */
   prize: z.string().max(80).optional(),
+  /** when, where and prize as read from the source named here; shown on the event card itself */
+  info: z.object({ when: localized.optional(), where: localized.optional(), prize: localized.optional(), source: z.string().url().optional(), checked: isoDate }).optional(),
   cost: z.object({
     kind: z.enum(["free", "paid", "paid_with_aid", "unknown"]),
     note: localized,

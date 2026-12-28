@@ -12,6 +12,7 @@ const data = loadOpportunities();
 const app = express();
 app.disable("x-powered-by");
 app.set("trust proxy", 1); // behind Render's proxy: correct client IP and https detection
+app.use(["/api/advisor/chat", "/api/interview"], express.json({ limit: "17mb" })); // attached files
 app.use(express.json({ limit: "1mb" }));
 app.use((_req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");

@@ -1,1462 +1,1458 @@
 {
-  "_meta": {
-    "about": "Hand-verified opportunity records. Every field comes from the listed sources. Anything not stated by an official page is left null/unknown on purpose. Add records here; the server validates them against src/shared/schema.ts at startup.",
-    "verifiedOn": "2026-12-04",
-    "method": "Official page read on the verification date. Third-party pages are never used to mark a field verified."
-  },
-  "opportunities": [
-    {
-      "id": "yygs-2027",
-      "name": "Yale Young Global Scholars (YYGS) 2027",
-      "organization": "Yale University",
-      "category": "summer_school",
-      "tags": [
-        "study_abroad",
-        "leadership",
-        "science",
-        "social_impact"
-      ],
-      "format": "in_person",
-      "summary": {
-        "en": "Two-week residential academic summer program at Yale for high school students from any country, with need-based financial aid.",
-        "ru": "Двухнедельная летняя академическая программа в Йеле для школьников из любой страны, с финансовой помощью по уровню дохода.",
-        "uz": "Yeldagi ikki haftalik yotoqli akademik yozgi dastur: istalgan davlatdan yuqori sinf o‘quvchilari uchun, ehtiyojga qarab moliyaviy yordam bilan."
-      },
-      "officialUrl": "https://globalscholars.yale.edu/eligibility",
-      "cost": {
-        "kind": "paid_with_aid",
-        "note": {
-          "en": "Paid program; need-based financial aid is available (the official deadlines page says aid packages can cover up to 100% of tuition). The tuition amount was not confirmed on an official page in this check.",
-          "ru": "Платная программа; есть финансовая помощь по потребностям (на официальной странице сказано, что она может покрывать до 100% оплаты). Размер оплаты на официальной странице в этой проверке не подтверждён.",
-          "uz": "Pullik dastur; ehtiyojga qarab moliyaviy yordam bor (rasmiy muddatlar sahifasiga ko‘ra, yordam o‘qish to‘lovining 100% igacha qoplashi mumkin). To‘lov miqdori bu tekshiruvda rasmiy sahifada tasdiqlanmadi."
-        }
-      },
-      "cycle": {
-        "label": "YYGS 2027 application cycle",
-        "status": "open",
-        "deadline": "2027-01-06T23:59:00-05:00",
-        "deadlineText": "Regular Decision: 6 Jan 2027, 11:59 pm Eastern Time",
-        "milestones": [
-          {
-            "label": {
-              "en": "Early Action deadline (passed)",
-              "ru": "Ранний срок подачи (прошёл)",
-              "uz": "Early Action muddati (o‘tgan)"
-            },
-            "date": "2026-10-15T23:59:00-05:00"
-          },
-          {
-            "label": {
-              "en": "Early Action decisions released by",
-              "ru": "Решения по раннему сроку — не позднее",
-              "uz": "Early Action natijalari e’lon qilinadi (shu sanagacha)"
-            },
-            "date": "2026-12-11T23:59:00-05:00"
-          },
-          {
-            "label": {
-              "en": "Regular Decision decisions released by",
-              "ru": "Решения по основному сроку — не позднее",
-              "uz": "Regular Decision natijalari e’lon qilinadi (shu sanagacha)"
-            },
-            "date": "2027-03-10T23:59:00-05:00"
-          }
-        ],
-        "note": {
-          "en": "The Early Action deadline has passed; the Regular Decision deadline is still ahead. Financial aid is requested inside the application.",
-          "ru": "Ранний срок прошёл; основной срок ещё впереди. Заявка на финансовую помощь подаётся внутри анкеты.",
-          "uz": "Early Action muddati o‘tgan; Regular Decision muddati hali oldinda. Moliyaviy yordam ariza ichida so‘raladi."
-        }
-      },
-      "eligibility": {
-        "age": {
-          "min": 16,
-          "max": 18,
-          "at": "2027-07-18",
-          "note": {
-            "en": "Must be 16–18 on 18 July 2027 (first day of Session III). The page says no exceptions.",
-            "ru": "Нужно быть в возрасте 16–18 лет на 18 июля 2027 (первый день сессии III). Исключений нет.",
-            "uz": "2027-yil 18-iyulda (III sessiyaning birinchi kuni) 16–18 yoshda bo‘lish shart. Sahifada istisno yo‘qligi aytilgan."
-          }
-        },
-        "grades": null,
-        "countries": {
-          "mode": "any",
-          "note": {
-            "en": "The official page says applications are accepted from all countries.",
-            "ru": "На официальной странице сказано, что заявки принимаются из всех стран.",
-            "uz": "Rasmiy sahifaga ko‘ra, arizalar barcha davlatlardan qabul qilinadi."
-          }
-        },
-        "citizenship": {
-          "mode": "none_stated"
-        },
-        "checks": [
-          {
-            "id": "grade",
-            "text": {
-              "en": "Current high school sophomore or junior (or international equivalent)",
-              "ru": "Сейчас учитесь в 10-м или 11-м классе (sophomore или junior) либо в эквивалентном классе",
-              "uz": "Hozir high school 10- yoki 11-sinf o‘quvchisi (yoki xalqaro tengdoshi)"
-            }
-          },
-          {
-            "id": "english",
-            "text": {
-              "en": "Able to take a rigorous academic curriculum taught in English",
-              "ru": "Можете учиться по сложной академической программе на английском",
-              "uz": "Ingliz tilida o‘tiladigan jiddiy akademik dasturda o‘qiy olish"
-            }
-          },
-          {
-            "id": "first_time",
-            "text": {
-              "en": "First-time YYGS participant (no session in 2026 or earlier)",
-              "ru": "Вы впервые участвуете в YYGS (не были на сессиях 2026 года и раньше)",
-              "uz": "YYGS da birinchi marta qatnashish (2026 yoki oldin sessiyada bo‘lmagan)"
-            }
-          },
-          {
-            "id": "graduation",
-            "text": {
-              "en": "Graduating in May/June 2028 or 2029 (Northern Hemisphere schedule)",
-              "ru": "Выпуск из школы в мае/июне 2028 или 2029 года",
-              "uz": "2028 yoki 2029-yil may/iyunda maktabni bitirish (Shimoliy yarimshar taqvimi)"
-            }
-          }
-        ]
-      },
-      "requirements": [
-        {
-          "en": "Online application including the optional financial aid section",
-          "ru": "Онлайн-заявка, включая необязательный раздел о финансовой помощи",
-          "uz": "Onlayn ariza, ixtiyoriy moliyaviy yordam bo‘limi bilan"
-        },
-        {
-          "en": "Application fee (a fee waiver can be requested in cases of hardship)",
-          "ru": "Сбор за подачу заявки (при финансовых трудностях можно запросить освобождение)",
-          "uz": "Ariza to‘lovi (qiyin ahvolda to‘lovdan ozod qilishni so‘rash mumkin)"
-        }
-      ],
-      "verification": {
-        "status": "verified",
-        "lastVerified": "2026-12-04",
-        "gaps": [
-          {
-            "en": "Tuition amount and session dates were not confirmed on an official page in this check.",
-            "ru": "Размер оплаты и даты сессий в этой проверке на официальной странице не подтверждены.",
-            "uz": "O‘qish to‘lovi va sessiya sanalari bu tekshiruvda rasmiy sahifada tasdiqlanmadi."
-          }
-        ],
-        "conflicts": []
-      },
-      "sources": [
-        {
-          "url": "https://globalscholars.yale.edu/node/1367",
-          "title": "YYGS — Eligibility (2027)",
-          "type": "official",
-          "used": "age rule and date, grade level, English, countries, graduation, first-time rule"
-        },
-        {
-          "url": "https://globalscholars.yale.edu/how-apply/application-deadlines",
-          "title": "YYGS — Application Dates & Deadlines",
-          "type": "official",
-          "used": "Early Action and Regular Decision deadlines, decision dates"
-        }
-      ],
-      "documents": [
-        {
-          "en": "Online application form",
-          "ru": "Онлайн-анкета",
-          "uz": "Onlayn ariza shakli"
-        },
-        {
-          "en": "Financial aid section of the application (if requesting aid)",
-          "ru": "Раздел о финансовой помощи в анкете (если запрашиваете помощь)",
-          "uz": "Arizaning moliyaviy yordam bo‘limi (yordam so‘ralsa)"
-        }
-      ]
-    },
-    {
-      "id": "diamond-challenge-2027",
-      "name": "Diamond Challenge 2027",
-      "organization": "Horn Entrepreneurship, University of Delaware",
-      "category": "competition",
-      "tags": [
-        "entrepreneurship",
-        "social_impact"
-      ],
-      "format": "hybrid",
-      "summary": {
-        "en": "Global entrepreneurship competition for teams of high school students: submit a business or social-venture concept; finalists pitch at a summit in Delaware.",
-        "ru": "Международный конкурс предпринимательства для команд школьников: нужно подать бизнес- или социальную идею; финалисты выступают на саммите в Делавэре.",
-        "uz": "Yuqori sinf o‘quvchilari jamoalari uchun xalqaro tadbirkorlik tanlovi: biznes yoki ijtimoiy loyiha g‘oyasini yuborasiz; finalchilar Delaverdagi sammitda taqdimot qiladi."
-      },
-      "officialUrl": "https://horn.udel.edu/dates-deadlines-2425",
-      "cost": {
-        "kind": "free",
-        "note": {
-          "en": "Described by the organizer as a free competition.",
-          "ru": "Организатор описывает конкурс как бесплатный.",
-          "uz": "Tashkilotchi bu tanlovni bepul deb ta’riflaydi."
-        }
-      },
-      "cycle": {
-        "label": "2026–27 season",
-        "status": "open",
-        "deadline": "2027-01-14T17:00:00-05:00",
-        "deadlineText": "Submission deadline: Thu 14 Jan 2027, 5:00 pm EST",
-        "milestones": [
-          {
-            "label": {
-              "en": "Finalists announced",
-              "ru": "Объявление финалистов",
-              "uz": "Finalchilar e’lon qilinadi"
-            },
-            "date": "2027-03-09T12:00:00-05:00"
-          },
-          {
-            "label": {
-              "en": "Limitless World Summit, Wilmington (in person) — starts",
-              "ru": "Limitless World Summit, Уилмингтон (очно) — начало",
-              "uz": "Limitless World Summit, Uilmington (bevosita qatnashiladi) — boshlanishi"
-            },
-            "date": "2027-04-29T09:00:00-04:00"
-          }
-        ],
-        "note": {
-          "en": "The dates page omits the year; 2027 is inferred from the season name (2026–27) and the weekday (14 January 2027 is a Thursday).",
-          "ru": "На странице с датами не указан год; 2027 выведен из названия сезона (2026–27) и дня недели (14 января 2027 — четверг).",
-          "uz": "Sanalar sahifasida yil ko‘rsatilmagan; 2027-yil mavsum nomi (2026–27) va hafta kunidan (2027-yil 14-yanvar payshanba) kelib chiqib olindi."
-        }
-      },
-      "eligibility": {
-        "age": {
-          "min": 14,
-          "max": 18,
-          "at": "deadline",
-          "note": {
-            "en": "Team members must be 14–18 at the submission deadline.",
-            "ru": "Участникам команды должно быть 14–18 лет на момент дедлайна.",
-            "uz": "Ariza muddati tugaydigan kuni jamoa a’zolari 14–18 yoshda bo‘lishi kerak."
-          }
-        },
-        "grades": null,
-        "countries": {
-          "mode": "any",
-          "note": {
-            "en": "The organizer's materials describe the competition as open to high school students worldwide; the rules PDF lists no eligible-country list.",
-            "ru": "Материалы организатора описывают конкурс как открытый для школьников всего мира; в PDF с правилами списка стран нет.",
-            "uz": "Tashkilotchi materiallarida tanlov butun dunyodagi yuqori sinf o‘quvchilari uchun ochiq deyilgan; qoidalar PDF faylida ruxsat etilgan davlatlar ro‘yxati yo‘q."
-          }
-        },
-        "citizenship": {
-          "mode": "none_stated"
-        },
-        "checks": [
-          {
-            "id": "team",
-            "text": {
-              "en": "A team of 2–4 high school students",
-              "ru": "Команда из 2–4 школьников",
-              "uz": "2–4 nafar yuqori sinf o‘quvchisidan iborat jamoa"
-            }
-          },
-          {
-            "id": "advisor",
-            "text": {
-              "en": "One adult advisor aged 21 or older",
-              "ru": "Один взрослый наставник от 21 года",
-              "uz": "21 yoshdan katta bitta kattalar maslahatchisi"
-            }
-          },
-          {
-            "id": "english",
-            "text": {
-              "en": "Written concept narrative in English",
-              "ru": "Письменное описание идеи на английском",
-              "uz": "Ingliz tilida yozilgan g‘oya bayoni"
-            }
-          }
-        ]
-      },
-      "requirements": [
-        {
-          "en": "Original business or social-venture concept submitted by the deadline",
-          "ru": "Оригинальная бизнес- или социальная идея, поданная до дедлайна",
-          "uz": "Muddatgacha yuborilgan o‘ziga xos biznes yoki ijtimoiy loyiha g‘oyasi"
-        },
-        {
-          "en": "Contact details for every team member and the advisor",
-          "ru": "Контакты каждого участника команды и наставника",
-          "uz": "Har bir jamoa a’zosi va maslahatchining aloqa ma’lumotlari"
-        }
-      ],
-      "verification": {
-        "status": "verified",
-        "lastVerified": "2026-12-04",
-        "gaps": [
-          {
-            "en": "The rules PDF does not state the submission deadline or an eligible-country list; those come from the organizer's dates page and communications page.",
-            "ru": "В PDF с правилами нет дедлайна и списка стран; эти данные взяты со страницы организатора с датами и страницы с материалами.",
-            "uz": "Qoidalar PDF faylida topshirish muddati ham, davlatlar ro‘yxati ham yo‘q; ular tashkilotchining sanalar va aloqa sahifalaridan olindi."
-          }
-        ],
-        "conflicts": []
-      },
-      "sources": [
-        {
-          "url": "https://horn.udel.edu/hubfs/2027%20Diamond%20Challenge/26-27%20Diamond%20Challenge%20Rules.pdf",
-          "title": "Diamond Challenge 2026–27 Rules, Terms and Conditions",
-          "type": "official",
-          "used": "age, team size, adult advisor, English narrative"
-        },
-        {
-          "url": "https://horn.udel.edu/dates-deadlines-2425",
-          "title": "Diamond Challenge — Dates & Deadlines (2026–27 season)",
-          "type": "official",
-          "used": "submission deadline, finalists, summit"
-        },
-        {
-          "url": "https://horn.udel.edu/comms2627",
-          "title": "Diamond Challenge — communications toolkit 2026–27",
-          "type": "official",
-          "used": "free to enter, open to high school students worldwide"
-        }
-      ],
-      "documents": [
-        {
-          "en": "Written concept narrative in English",
-          "ru": "Письменное описание идеи на английском",
-          "uz": "Ingliz tilida yozilgan g‘oya bayoni"
-        },
-        {
-          "en": "Contact details for each team member and the adult advisor",
-          "ru": "Контакты каждого участника команды и взрослого наставника",
-          "uz": "Har bir jamoa a’zosi va kattalar maslahatchisining aloqa ma’lumotlari"
-        }
-      ]
-    },
-    {
-      "id": "conrad-challenge-2027",
-      "name": "Conrad Challenge 2026–2027",
-      "organization": "Space Center Houston",
-      "category": "competition",
-      "tags": [
-        "science",
-        "entrepreneurship",
-        "space",
-        "tech"
-      ],
-      "format": "hybrid",
-      "summary": {
-        "en": "Innovation and business-plan competition for teams of students aged 13–18 working on real-world problems; finalists attend a summit in Houston.",
-        "ru": "Конкурс инноваций и бизнес-планов для команд школьников 13–18 лет, решающих реальные проблемы; финалисты едут на саммит в Хьюстоне.",
-        "uz": "Haqiqiy muammolar ustida ishlaydigan 13–18 yoshli o‘quvchilar jamoalari uchun innovatsiya va biznes-reja tanlovi; finalchilar Xyustondagi sammitda qatnashadi."
-      },
-      "officialUrl": "https://conrad.spacecenter.org/the-challenge/rules-and-regulations/",
-      "cost": {
-        "kind": "paid_with_aid",
-        "note": {
-          "en": "No entry fee for the Activation Stage; the Innovation Stage fee is $499 per team, with financial aid available.",
-          "ru": "Этап Activation бесплатный; взнос за этап Innovation — $499 на команду, есть финансовая помощь.",
-          "uz": "Activation bosqichida to‘lov yo‘q; Innovation bosqichi har jamoaga 499 dollar, moliyaviy yordam mavjud."
-        }
-      },
-      "cycle": {
-        "label": "2026–27 season",
-        "status": "closed",
-        "deadline": "2026-10-29T23:59:00-05:00",
-        "deadlineText": "Team registration (Activation Stage) closed 29 Oct 2026, 11:59 pm CT",
-        "milestones": [
-          {
-            "label": {
-              "en": "Innovation Stage submission (registered teams)",
-              "ru": "Подача на этапе Innovation (для зарегистрированных команд)",
-              "uz": "Innovation bosqichiga topshirish (ro‘yxatdan o‘tgan jamoalar)"
-            },
-            "date": "2027-01-07T23:59:00-06:00"
-          },
-          {
-            "label": {
-              "en": "Innovation Summit, Houston — starts",
-              "ru": "Innovation Summit, Хьюстон — начало",
-              "uz": "Innovation Summit, Xyuston — boshlanishi"
-            },
-            "date": "2027-04-21T09:00:00-05:00"
-          }
-        ],
-        "note": {
-          "en": "The official guide lists the registration window but does not say whether late team registration is possible. The guide points to info@conradchallenge.org for status questions.",
-          "ru": "В официальном руководстве указано окно регистрации, но не сказано, возможна ли поздняя регистрация. По вопросам статуса руководство отсылает на info@conradchallenge.org.",
-          "uz": "Rasmiy qo‘llanmada ro‘yxatdan o‘tish davri ko‘rsatilgan, lekin kechikkan jamoa yozilishi mumkinmi, aytilmagan. Holatni info@conradchallenge.org dan so‘rash taklif qilingan."
-        }
-      },
-      "eligibility": {
-        "age": {
-          "min": 13,
-          "max": 18,
-          "at": null,
-          "note": {
-            "en": "Students aged 13–18; the guide does not state the date on which age is measured.",
-            "ru": "Ученики 13–18 лет; дата, на которую считается возраст, в руководстве не указана.",
-            "uz": "13–18 yoshli o‘quvchilar; qo‘llanmada yosh qaysi sanaga hisoblanishi aytilmagan."
-          }
-        },
-        "grades": null,
-        "countries": {
-          "mode": "any",
-          "note": {
-            "en": "The official guide says teams may compete from anywhere in the world.",
-            "ru": "В официальном руководстве сказано, что команды могут участвовать из любой точки мира.",
-            "uz": "Rasmiy qo‘llanmaga ko‘ra, jamoalar dunyoning istalgan joyidan qatnashishi mumkin."
-          }
-        },
-        "citizenship": {
-          "mode": "none_stated"
-        },
-        "checks": [
-          {
-            "id": "team",
-            "text": {
-              "en": "A team of 2–5 students",
-              "ru": "Команда из 2–5 учеников",
-              "uz": "2–5 o‘quvchidan iborat jamoa"
-            }
-          },
-          {
-            "id": "coach",
-            "text": {
-              "en": "A coach over 18 (teacher, parent, expert or other mentor)",
-              "ru": "Наставник старше 18 лет (учитель, родитель, эксперт или другой ментор)",
-              "uz": "18 yoshdan katta murabbiy (o‘qituvchi, ota-ona, mutaxassis yoki boshqa ustoz)"
-            }
-          }
-        ]
-      },
-      "requirements": [
-        {
-          "en": "Team registration and a Lean Canvas in the Activation Stage",
-          "ru": "Регистрация команды и Lean Canvas на этапе Activation",
-          "uz": "Activation bosqichida jamoani ro‘yxatdan o‘tkazish va Lean Canvas"
-        },
-        {
-          "en": "Innovation Brief and business plan at the Innovation Stage",
-          "ru": "Innovation Brief и бизнес-план на этапе Innovation",
-          "uz": "Innovation bosqichida Innovation Brief va biznes-reja"
-        }
-      ],
-      "verification": {
-        "status": "partial",
-        "lastVerified": "2026-12-04",
-        "gaps": [
-          {
-            "en": "Whether new teams can still register is not stated; the listed registration deadline has passed.",
-            "ru": "Не указано, могут ли новые команды ещё зарегистрироваться; указанный срок регистрации прошёл.",
-            "uz": "Yangi jamoalar hali yozilishi mumkinligi aytilmagan; ko‘rsatilgan ro‘yxatdan o‘tish muddati o‘tgan."
-          },
-          {
-            "en": "The date on which age is measured is not stated.",
-            "ru": "Дата, на которую считается возраст, не указана.",
-            "uz": "Yosh qaysi sanaga hisoblanishi aytilmagan."
-          }
-        ],
-        "conflicts": []
-      },
-      "sources": [
-        {
-          "url": "https://conrad.spacecenter.org/wp-content/uploads/2026/08/2026-2027-Conrad-Challenge-Student-Guide-Official.pdf",
-          "title": "Conrad Challenge 2026–2027 Student Guide",
-          "type": "official",
-          "used": "age, team, coach, international participation, stage dates, fees"
-        },
-        {
-          "url": "https://conrad.spacecenter.org/the-challenge/rules-and-regulations/",
-          "title": "Conrad Challenge Rules and Regulations",
-          "type": "official",
-          "used": "team of 2–5 aged 13–18, open to international participants"
-        }
-      ],
-      "documents": [
-        {
-          "en": "Lean Canvas (Activation Stage)",
-          "ru": "Lean Canvas (этап Activation)",
-          "uz": "Lean Canvas (Activation bosqichi)"
-        },
-        {
-          "en": "Innovation Brief and business plan (Innovation Stage)",
-          "ru": "Innovation Brief и бизнес-план (этап Innovation)",
-          "uz": "Innovation Brief va biznes-reja (Innovation bosqichi)"
-        }
-      ]
-    },
-    {
-      "id": "technovation-girls-2027",
-      "name": "Technovation Girls (2026–2027 season)",
-      "organization": "Technovation",
-      "category": "competition",
-      "tags": [
-        "tech",
-        "entrepreneurship",
-        "social_impact"
-      ],
-      "format": "online",
-      "summary": {
-        "en": "Free global program where teams build a mobile or web app for a community problem, with a pitch video and a business plan.",
-        "ru": "Бесплатная международная программа: команды создают мобильное или веб-приложение для решения проблемы сообщества, снимают питч и готовят бизнес-план.",
-        "uz": "Bepul xalqaro dastur: jamoalar mahalla muammosi uchun mobil yoki veb ilova yaratadi, pitch video va biznes-reja tayyorlaydi."
-      },
-      "officialUrl": "https://technovationchallenge.org/get-involved/students",
-      "cost": {
-        "kind": "free",
-        "note": {
-          "en": "The competition is free.",
-          "ru": "Участие бесплатное.",
-          "uz": "Tanlov bepul."
-        }
-      },
-      "cycle": {
-        "label": "2026–27 season (August–May)",
-        "status": "open",
-        "deadline": null,
-        "deadlineText": null,
-        "milestones": [],
-        "note": {
-          "en": "Student registration is marked open for 2026–27, but the official page lists the 2025–26 deadlines and no 2026–27 deadlines. Check the official page before planning around a date.",
-          "ru": "Регистрация на сезон 2026–27 отмечена как открытая, но на странице указаны сроки сезона 2025–26, а сроков 2026–27 нет. Проверьте официальную страницу, прежде чем планировать вокруг даты.",
-          "uz": "2026–27 uchun o‘quvchilar ro‘yxati ochiq deb belgilangan, lekin rasmiy sahifada 2025–26 muddatlari turibdi, 2026–27 muddatlari yo‘q. Sanaga tayanishdan oldin rasmiy sahifani tekshiring."
-        }
-      },
-      "eligibility": {
-        "age": {
-          "min": 8,
-          "max": 18,
-          "at": null,
-          "note": {
-            "en": "Ages 8–18. The page does not state the cut-off date.",
-            "ru": "Возраст 8–18 лет. Дата отсечения на странице не указана.",
-            "uz": "8–18 yosh. Sahifada hisoblash sanasi aytilmagan."
-          }
-        },
-        "grades": null,
-        "countries": {
-          "mode": "none_stated",
-          "note": {
-            "en": "No country restriction is stated on the official student page.",
-            "ru": "На официальной странице для учеников ограничений по странам не указано.",
-            "uz": "Rasmiy o‘quvchilar sahifasida davlat bo‘yicha cheklov ko‘rsatilmagan."
-          }
-        },
-        "citizenship": {
-          "mode": "none_stated"
-        },
-        "checks": [
-          {
-            "id": "gender",
-            "text": {
-              "en": "Open to girls, plus nonbinary, gender-fluid and transgender participants who want a female-identified environment",
-              "ru": "Открыто для девочек, а также небинарных, гендерно-флюидных и трансгендерных участников, которые хотят быть в среде, идентифицирующей себя как женская",
-              "uz": "Qizlar, shuningdek qizlar muhitida qatnashishni istagan nobinar, gender-fluid va transgender ishtirokchilar uchun ochiq"
-            }
-          },
-          {
-            "id": "team",
-            "text": {
-              "en": "Individual or a team of up to 5",
-              "ru": "Индивидуально или в команде до 5 человек",
-              "uz": "Yakka yoki 5 kishigacha jamoa"
-            }
-          }
-        ]
-      },
-      "requirements": [
-        {
-          "en": "A mobile or web app addressing a community problem",
-          "ru": "Мобильное или веб-приложение, решающее проблему сообщества",
-          "uz": "Mahalla muammosini hal qiladigan mobil yoki veb ilova"
-        },
-        {
-          "en": "Pitch video and a Business Canvas or User Adoption Plan; Junior and Senior teams also submit a technical video",
-          "ru": "Питч-видео и Business Canvas или User Adoption Plan; команды Junior и Senior также отправляют техническое видео",
-          "uz": "Pitch video hamda Business Canvas yoki User Adoption Plan; Junior va Senior jamoalar texnik video ham yuboradi"
-        }
-      ],
-      "verification": {
-        "status": "partial",
-        "lastVerified": "2026-12-04",
-        "gaps": [
-          {
-            "en": "No 2026–27 registration or submission deadline is published on the page read.",
-            "ru": "На прочитанной странице нет сроков регистрации и подачи на 2026–27.",
-            "uz": "O‘qilgan sahifada 2026–27 ro‘yxatdan o‘tish yoki topshirish muddati e’lon qilinmagan."
-          },
-          {
-            "en": "Age cut-off date not stated.",
-            "ru": "Дата отсечения по возрасту не указана.",
-            "uz": "Yosh chegarasi sanasi aytilmagan."
-          }
-        ],
-        "conflicts": []
-      },
-      "sources": [
-        {
-          "url": "https://technovationchallenge.org/get-involved/students",
-          "title": "Technovation — Students",
-          "type": "official",
-          "used": "eligibility, ages 8–18, free, what to build, team size, registration open for 2026–27"
-        }
-      ],
-      "documents": [
-        {
-          "en": "Pitch video",
-          "ru": "Питч-видео",
-          "uz": "Pitch video"
-        },
-        {
-          "en": "Business Canvas or User Adoption Plan",
-          "ru": "Business Canvas или User Adoption Plan",
-          "uz": "Business Canvas yoki User Adoption Plan"
-        }
-      ]
-    },
-    {
-      "id": "flex-uzbekistan",
-      "name": "Future Leaders Exchange (FLEX) — Uzbekistan",
-      "organization": "U.S. Department of State, implemented by American Councils for International Education",
-      "category": "exchange",
-      "tags": [
-        "study_abroad",
-        "leadership"
-      ],
-      "format": "in_person",
-      "summary": {
-        "en": "Fully funded exchange year at a U.S. high school with a host family, for students from Uzbekistan. Selection runs in three rounds: online application, English test, interview.",
-        "ru": "Полностью финансируемый обменный год в американской школе с принимающей семьёй для школьников из Узбекистана. Отбор в три тура: онлайн-заявка, тест по английскому, интервью.",
-        "uz": "O‘zbekistonlik o‘quvchilar uchun AQSh maktabida, mezbon oilada bir yillik to‘liq moliyalashtirilgan almashinuv. Tanlov uch bosqich: onlayn ariza, ingliz tili testi, suhbat."
-      },
-      "officialUrl": "https://uzbekistan.americancouncils.org/flex-en",
-      "cost": {
-        "kind": "unknown",
-        "note": {
-          "en": "Cost to the student is not stated on the Uzbekistan page. The program is described as funded by the U.S. Department of State.",
-          "ru": "Стоимость для ученика на странице по Узбекистану не указана. Программа описана как финансируемая Госдепартаментом США.",
-          "uz": "O‘zbekiston sahifasida o‘quvchi uchun xarajat aytilmagan. Dastur AQSh Davlat departamenti tomonidan moliyalashtiriladi deb ta’riflangan."
-        }
-      },
-      "cycle": {
-        "label": "Next Uzbekistan selection",
-        "status": "unknown",
-        "deadline": null,
-        "deadlineText": null,
-        "milestones": [],
-        "note": {
-          "en": "The official Uzbekistan page gives no dates. It says Round 1 opens in late summer/early fall, must be finished within ten days of starting, and tells applicants to follow FLEX Uzbekistan's social media for current dates and eligibility. Other FLEX country offices published 2027–28 deadlines this autumn; Uzbekistan's could not be confirmed.",
-          "ru": "На официальной странице по Узбекистану дат нет. Там сказано, что 1-й тур открывается в конце лета/начале осени, его нужно завершить в течение десяти дней после начала, а актуальные даты и требования смотреть в соцсетях FLEX Uzbekistan. Офисы FLEX в других странах опубликовали сроки на 2027–28 этой осенью; сроки для Узбекистана подтвердить не удалось.",
-          "uz": "Rasmiy O‘zbekiston sahifasida sana yo‘q. Unda 1-bosqich yoz oxiri yoki kuz boshida ochilishi, boshlagach o‘n kun ichida tugatish kerakligi va dolzarb sanalar uchun FLEX Uzbekistan ijtimoiy tarmoqlarini kuzatish aytilgan. Boshqa FLEX davlat ofislari shu kuzda 2027–28 muddatlarini e’lon qilgan; O‘zbekistonniki tasdiqlanmadi."
-        }
-      },
-      "eligibility": {
-        "age": null,
-        "grades": null,
-        "countries": {
-          "mode": "list",
-          "list": [
-            "UZ"
-          ],
-          "note": {
-            "en": "Applicants must attend a secondary school, lyceum or college in Uzbekistan when applying and while attending.",
-            "ru": "На момент подачи и в процессе отбора нужно учиться в школе, лицее или колледже в Узбекистане.",
-            "uz": "Ariza berganda va o‘qish davomida O‘zbekistondagi maktab, litsey yoki kollejda o‘qish shart."
-          }
-        },
-        "citizenship": {
-          "mode": "list",
-          "list": [
-            "UZ"
-          ]
-        },
-        "checks": [
-          {
-            "id": "age_class",
-            "text": {
-              "en": "Meet the age criteria and class of study (exact birth-date range and grades are not stated on the official page)",
-              "ru": "Соответствовать возрастным критериям и классу обучения (точный диапазон дат рождения и классы на официальной странице не указаны)",
-              "uz": "Yosh va sinf talablariga mos bo‘lish (aniq tug‘ilgan sana oralig‘i va sinflar rasmiy sahifada aytilmagan)"
-            }
-          },
-          {
-            "id": "grades",
-            "text": {
-              "en": "Excellent and good grades",
-              "ru": "Отличные и хорошие оценки",
-              "uz": "A’lo va yaxshi baholar"
-            }
-          },
-          {
-            "id": "english",
-            "text": {
-              "en": "Studied English earlier and able to show proficiency during the competition",
-              "ru": "Ранее изучали английский и можете показать уровень во время отбора",
-              "uz": "Oldin ingliz tili o‘qigan va tanlov davomida bilimini ko‘rsata olish"
-            }
-          },
-          {
-            "id": "visa",
-            "text": {
-              "en": "Meet the requirements for a U.S. entry visa",
-              "ru": "Соответствовать требованиям для получения въездной визы США",
-              "uz": "AQShga kirish vizasi talablariga mos bo‘lish"
-            }
-          }
-        ]
-      },
-      "requirements": [
-        {
-          "en": "Round 1: online questionnaire and three essay questions",
-          "ru": "1-й тур: онлайн-анкета и три эссе-вопроса",
-          "uz": "1-bosqich: onlayn so‘rovnoma va uchta esse savoli"
-        },
-        {
-          "en": "Round 2: online English language test",
-          "ru": "2-й тур: онлайн-тест по английскому",
-          "uz": "2-bosqich: onlayn ingliz tili testi"
-        },
-        {
-          "en": "Round 3: interview, more essay questions, an application and an in-depth English test",
-          "ru": "3-й тур: интервью, дополнительные эссе, анкета и углублённый тест по английскому",
-          "uz": "3-bosqich: suhbat, qo‘shimcha esse savollari, ariza va chuqur ingliz tili testi"
-        }
-      ],
-      "verification": {
-        "status": "partial",
-        "lastVerified": "2026-12-04",
-        "gaps": [
-          {
-            "en": "No current cycle dates for Uzbekistan on the official page.",
-            "ru": "На официальной странице нет актуальных дат цикла для Узбекистана.",
-            "uz": "Rasmiy sahifada O‘zbekiston uchun joriy mavsum sanalari yo‘q."
-          },
-          {
-            "en": "Age and grade requirements are not stated, so age and grade eligibility cannot be checked.",
-            "ru": "Требования по возрасту и классу не указаны, поэтому проверить соответствие нельзя.",
-            "uz": "Yosh va sinf talablari aytilmagan, shuning uchun ularga moslikni tekshirib bo‘lmaydi."
-          },
-          {
-            "en": "Cost to the student is not stated.",
-            "ru": "Стоимость для ученика не указана.",
-            "uz": "O‘quvchi uchun xarajat aytilmagan."
-          }
-        ],
-        "conflicts": []
-      },
-      "sources": [
-        {
-          "url": "https://uzbekistan.americancouncils.org/flex-en",
-          "title": "American Councils Uzbekistan — FLEX",
-          "type": "official",
-          "used": "eligibility, rounds, contact, how dates are announced"
-        },
-        {
-          "url": "https://exchanges.state.gov/node/646/details",
-          "title": "U.S. Department of State — Future Leaders Exchange program details",
-          "type": "official",
-          "used": "program described as competitive, merit-based, State Department funded"
-        }
-      ],
-      "documents": [
-        {
-          "en": "Round 1 online questionnaire and three essays",
-          "ru": "Онлайн-анкета и три эссе 1-го тура",
-          "uz": "1-bosqich onlayn so‘rovnomasi va uchta esse"
-        }
-      ]
-    },
-    {
-      "id": "uwc-uzbekistan",
-      "name": "UWC IB Diploma scholarships via UWC Uzbekistan",
-      "organization": "UWC National Committee of Uzbekistan",
-      "category": "scholarship",
-      "tags": [
-        "study_abroad",
-        "social_impact",
-        "leadership"
-      ],
-      "format": "in_person",
-      "summary": {
-        "en": "Selection of Uzbekistan citizens for the two-year IB Diploma at UWC schools abroad. Scholarships are need-based, set after selection by a financial assessment.",
-        "ru": "Отбор граждан Узбекистана на двухлетнюю программу IB Diploma в школах UWC за рубежом. Стипендии назначаются по потребностям после отбора, по результатам финансовой оценки.",
-        "uz": "O‘zbekiston fuqarolarini chet eldagi UWC maktablarida ikki yillik IB Diploma dasturiga tanlash. Stipendiyalar ehtiyojga qarab, tanlovdan keyin moliyaviy baholash asosida belgilanadi."
-      },
-      "officialUrl": "https://www.uz.uwc.org/apply",
-      "cost": {
-        "kind": "paid_with_aid",
-        "note": {
-          "en": "Scholarships are need-based; successful candidates' families are invited to a financial assessment that sets the amount.",
-          "ru": "Стипендии по потребностям; семьи успешных кандидатов приглашают на финансовую оценку, которая определяет сумму.",
-          "uz": "Stipendiyalar ehtiyojga qarab beriladi; tanlanganlarning oilasi miqdorni belgilaydigan moliyaviy baholashga taklif qilinadi."
-        }
-      },
-      "cycle": {
-        "label": "2026 selection (IB Diploma 2026–2028 criteria)",
-        "status": "closed",
-        "deadline": "2026-09-30T23:59:00+05:00",
-        "deadlineText": "Deadline was 30 Sep 2026, 23:59 Tashkent time",
-        "milestones": [],
-        "note": {
-          "en": "The 2026 application window (31 Jul – 30 Sep 2026) has closed. A next-cycle date is not announced on the pages read; the criteria shown are from the 2026 cycle and may change.",
-          "ru": "Окно подачи 2026 года (31 июля – 30 сентября) закрыто. Дата следующего цикла на прочитанных страницах не объявлена; показанные критерии относятся к циклу 2026 и могут измениться.",
-          "uz": "2026-yilgi ariza davri (31-iyul – 30-sentabr 2026) yopilgan. Keyingi mavsum sanasi o‘qilgan sahifalarda e’lon qilinmagan; ko‘rsatilgan mezonlar 2026 mavsuminiki va o‘zgarishi mumkin."
-        }
-      },
-      "eligibility": {
-        "age": {
-          "min": 16,
-          "max": 17,
-          "at": "2026-09-01",
-          "note": {
-            "en": "16 or 17 years old on 1 September of the intake year (2026 cycle: born 2008–2010 range as published).",
-            "ru": "16 или 17 лет на 1 сентября года начала обучения (цикл 2026: диапазон годов рождения, как опубликован).",
-            "uz": "Qabul yilining 1-sentabrida 16 yoki 17 yosh (2026 mavsumi: e’lon qilinganidek 2008–2010 oralig‘ida tug‘ilganlar)."
-          }
-        },
-        "grades": {
-          "min": 9,
-          "max": 11,
-          "note": {
-            "en": "9th, 10th or 11th grade, not yet a university student.",
-            "ru": "9-й, 10-й или 11-й класс, не студент университета.",
-            "uz": "9, 10 yoki 11-sinf, hali universitet talabasi emas."
-          }
-        },
-        "countries": {
-          "mode": "none_stated"
-        },
-        "citizenship": {
-          "mode": "list",
-          "list": [
-            "UZ"
-          ]
-        },
-        "checks": [
-          {
-            "id": "english",
-            "text": {
-              "en": "Fluent English or able to learn it quickly; the application is completed in English",
-              "ru": "Свободный английский или способность быстро его освоить; заявка заполняется на английском",
-              "uz": "Ingliz tilini ravon bilish yoki tez o‘rgana olish; ariza ingliz tilida to‘ldiriladi"
-            }
-          },
-          {
-            "id": "one_application",
-            "text": {
-              "en": "Only one UWC application per cycle",
-              "ru": "Только одна заявка в UWC за цикл",
-              "uz": "Har mavsumda faqat bitta UWC arizasi"
-            }
-          },
-          {
-            "id": "parent",
-            "text": {
-              "en": "A parent or guardian completes the authorization form",
-              "ru": "Родитель или опекун заполняет форму согласия",
-              "uz": "Ota-ona yoki vasiy ruxsat shaklini to‘ldiradi"
-            }
-          },
-          {
-            "id": "ai_disclosure",
-            "text": {
-              "en": "AI use in the application must be disclosed",
-              "ru": "Использование ИИ в заявке нужно раскрыть",
-              "uz": "Arizada sun’iy intellektdan foydalanilgan bo‘lsa, aytish shart"
-            }
-          }
-        ]
-      },
-      "requirements": [
-        {
-          "en": "Online application at apply.uwc.org (programme: NC Uzbekistan)",
-          "ru": "Онлайн-заявка на apply.uwc.org (программа: NC Uzbekistan)",
-          "uz": "apply.uwc.org saytida onlayn ariza (dastur: NC Uzbekistan)"
-        },
-        {
-          "en": "School and community references at a later stage; household income documents for the financial assessment",
-          "ru": "Рекомендации из школы и сообщества на следующем этапе; документы о доходах семьи для финансовой оценки",
-          "uz": "Keyinroq maktab va mahalla tavsiyalari; moliyaviy baholash uchun oila daromadi hujjatlari"
-        }
-      ],
-      "verification": {
-        "status": "verified",
-        "lastVerified": "2026-12-04",
-        "gaps": [
-          {
-            "en": "Criteria and dates are for the 2026 cycle; the next cycle's dates are not announced.",
-            "ru": "Критерии и даты относятся к циклу 2026; даты следующего цикла не объявлены.",
-            "uz": "Mezon va sanalar 2026 mavsumiga tegishli; keyingi mavsum sanalari e’lon qilinmagan."
-          }
-        ],
-        "conflicts": []
-      },
-      "sources": [
-        {
-          "url": "https://www.uz.uwc.org/apply",
-          "title": "UWC Uzbekistan — Eligibility Criteria",
-          "type": "official",
-          "used": "citizenship, age, grades, English"
-        },
-        {
-          "url": "https://apply.uwc.org/prog/nc_uzbekistan_2026/",
-          "title": "UWC application portal — NC Uzbekistan 2026",
-          "type": "official",
-          "used": "deadline, one-application rule, parent form, AI disclosure, need-based scholarships"
-        }
-      ],
-      "documents": [
-        {
-          "en": "Parent or guardian authorization form",
-          "ru": "Форма согласия родителя или опекуна",
-          "uz": "Ota-ona yoki vasiyning ruxsat shakli"
-        },
-        {
-          "en": "School and community references (requested at a later stage)",
-          "ru": "Рекомендации из школы и сообщества (запрашиваются на следующем этапе)",
-          "uz": "Maktab va mahalla tavsiyalari (keyingi bosqichda so‘raladi)"
-        },
-        {
-          "en": "Household income documents (for the financial assessment)",
-          "ru": "Документы о доходах семьи (для финансовой оценки)",
-          "uz": "Oila daromadi hujjatlari (moliyaviy baholash uchun)"
-        }
-      ]
-    },
-    {
-      "id": "nasa-space-apps",
-      "name": "NASA International Space Apps Challenge",
-      "organization": "NASA",
-      "category": "hackathon",
-      "tags": [
-        "space",
-        "tech",
-        "science"
-      ],
-      "format": "hybrid",
-      "summary": {
-        "en": "Two-day global hackathon using NASA and partner space-agency open data. Open to all ages; participants join a local event or the virtual Universal Event.",
-        "ru": "Двухдневный международный хакатон на открытых данных NASA и партнёрских космических агентств. Открыт для любого возраста; можно участвовать на местной площадке или в виртуальном Universal Event.",
-        "uz": "NASA va hamkor kosmik agentliklarning ochiq ma’lumotlari asosida ikki kunlik xalqaro xakaton. Barcha yoshlar uchun ochiq; mahalliy tadbirda yoki virtual Universal Event da qatnashiladi."
-      },
-      "officialUrl": "https://www.spaceappschallenge.org/resources/participant-faqs/",
-      "cost": {
-        "kind": "free",
-        "note": {
-          "en": "Participation is free; the organizers say not to pay anyone who asks for money.",
-          "ru": "Участие бесплатное; организаторы просят ничего не платить, если кто-то просит деньги.",
-          "uz": "Qatnashish bepul; tashkilotchilar pul so‘ragan hech kimga to‘lamaslikni aytadi."
-        }
-      },
-      "cycle": {
-        "label": "2026 challenge",
-        "status": "closed",
-        "deadline": null,
-        "deadlineText": null,
-        "eventStart": "2026-11-14",
-        "eventEnd": "2026-11-15",
-        "milestones": [],
-        "note": {
-          "en": "The 2026 challenge took place on 14–15 November 2026. Dates for 2027 are not stated on the official FAQ.",
-          "ru": "Challenge 2026 прошёл 14–15 ноября 2026. Даты 2027 года в официальном FAQ не указаны.",
-          "uz": "2026-yilgi musobaqa 14–15 noyabrda bo‘lib o‘tdi. 2027 sanalari rasmiy FAQ da aytilmagan."
-        }
-      },
-      "eligibility": {
-        "age": {
-          "note": {
-            "en": "The official FAQ welcomes participants of all ages; no minimum or maximum age is published.",
-            "ru": "В официальном FAQ приглашаются участники любого возраста; минимальный и максимальный возраст не указаны.",
-            "uz": "Rasmiy FAQ barcha yoshdagi ishtirokchilarni qabul qiladi; eng kichik yoki eng katta yosh e’lon qilinmagan."
-          }
-        },
-        "grades": null,
-        "countries": {
-          "mode": "none_stated",
-          "note": {
-            "en": "A virtual Universal Event is offered; no country restriction is stated.",
-            "ru": "Есть виртуальный Universal Event; ограничений по странам не указано.",
-            "uz": "Virtual Universal Event mavjud; davlat bo‘yicha cheklov aytilmagan."
-          }
-        },
-        "citizenship": {
-          "mode": "none_stated"
-        },
-        "checks": [
-          {
-            "id": "minors",
-            "text": {
-              "en": "Participants under 18 must be registered by a parent or guardian and stay with them during the event; Local Events may add rules",
-              "ru": "Участников младше 18 лет должен зарегистрировать родитель или опекун; на время события они должны быть рядом; местные площадки могут добавлять правила",
-              "uz": "18 yoshgacha ishtirokchilarni ota-ona yoki vasiy ro‘yxatdan o‘tkazadi va tadbir davomida yonida bo‘ladi; mahalliy tadbirlar qoida qo‘shishi mumkin"
-            }
-          }
-        ]
-      },
-      "requirements": [
-        {
-          "en": "Create a NASA Space Apps account and register, then form or join a team",
-          "ru": "Создать аккаунт NASA Space Apps, зарегистрироваться, затем создать или найти команду",
-          "uz": "NASA Space Apps hisobini ochib ro‘yxatdan o‘tish, keyin jamoa tuzish yoki qo‘shilish"
-        },
-        {
-          "en": "Under-18s: no photo/video/voice of anyone under 18 in the project submission",
-          "ru": "Для младше 18: в материалах проекта не должно быть фото, видео или голоса людей младше 18",
-          "uz": "18 yoshgacha: loyihada 18 yoshga to‘lmaganlarning surati, videosi yoki ovozi bo‘lmasin"
-        }
-      ],
-      "verification": {
-        "status": "verified",
-        "lastVerified": "2026-12-04",
-        "gaps": [
-          {
-            "en": "2027 dates not announced on the official FAQ.",
-            "ru": "Даты 2027 года в официальном FAQ не объявлены.",
-            "uz": "2027 sanalari rasmiy FAQ da e’lon qilinmagan."
-          }
-        ],
-        "conflicts": []
-      },
-      "sources": [
-        {
-          "url": "https://www.spaceappschallenge.org/resources/participant-faqs/",
-          "title": "NASA Space Apps Challenge — Participant FAQs",
-          "type": "official",
-          "used": "dates, who can participate, under-18 rules, cost, registration"
-        }
-      ],
-      "documents": []
-    },
-    {
-      "id": "breakthrough-junior-challenge",
-      "name": "Breakthrough Junior Challenge",
-      "organization": "Breakthrough Prize Foundation",
-      "category": "competition",
-      "tags": [
-        "science",
-        "math",
-        "arts"
-      ],
-      "format": "online",
-      "summary": {
-        "en": "Global science-communication contest: explain a physics, life sciences or mathematics idea in an original video of two minutes or less.",
-        "ru": "Международный конкурс научной коммуникации: объясните идею из физики, наук о жизни или математики в оригинальном видео до двух минут.",
-        "uz": "Xalqaro ilmiy-ommabop tanlov: fizika, biologiya yoki matematikadagi bir g‘oyani ikki daqiqagacha bo‘lgan o‘z videongizda tushuntiring."
-      },
-      "officialUrl": "https://breakthroughjuniorchallenge.org/enter",
-      "cost": {
-        "kind": "unknown",
-        "note": {
-          "en": "Entry cost is not stated on the page read.",
-          "ru": "Стоимость участия на прочитанной странице не указана.",
-          "uz": "O‘qilgan sahifada qatnashish narxi aytilmagan."
-        }
-      },
-      "cycle": {
-        "label": "2026 cycle",
-        "status": "closed",
-        "deadline": "2026-09-15T23:59:00-07:00",
-        "deadlineText": "2026 submissions closed 15 Sep 2026, 11:59 pm PDT",
-        "milestones": [],
-        "note": {
-          "en": "The 2026 cycle has closed. The page does not indicate that next-cycle dates have been announced; the age rule shown is the 2026 one.",
-          "ru": "Цикл 2026 закрыт. На странице нет признаков, что даты следующего цикла объявлены; показанное правило по возрасту относится к 2026 году.",
-          "uz": "2026 mavsumi yopilgan. Sahifada keyingi mavsum sanalari e’lon qilingani ko‘rinmaydi; yosh qoidasi 2026-yilniki."
-        }
-      },
-      "eligibility": {
-        "age": {
-          "min": 13,
-          "max": 18,
-          "minAt": "2026-05-11",
-          "maxAt": "2026-10-01",
-          "at": null,
-          "note": {
-            "en": "2026 rule: 13 or older on 11 May 2026 and not yet 19 on 1 October 2026.",
-            "ru": "Правило 2026: 13 лет и старше на 11 мая 2026 и ещё нет 19 на 1 октября 2026.",
-            "uz": "2026 qoidasi: 2026-yil 11-mayda 13 yoshdan katta va 2026-yil 1-oktabrda 19 yoshga to‘lmagan."
-          }
-        },
-        "grades": null,
-        "countries": {
-          "mode": "any",
-          "note": {
-            "en": "The official page welcomes students from all over the world.",
-            "ru": "Официальная страница приветствует учеников со всего мира.",
-            "uz": "Rasmiy sahifa butun dunyo o‘quvchilarini qabul qiladi."
-          }
-        },
-        "citizenship": {
-          "mode": "none_stated"
-        },
-        "checks": [
-          {
-            "id": "english",
-            "text": {
-              "en": "Submissions are in English",
-              "ru": "Работы подаются на английском",
-              "uz": "Ishlar ingliz tilida topshiriladi"
-            }
-          }
-        ]
-      },
-      "requirements": [
-        {
-          "en": "Original video, maximum 2:00, on a physics, life sciences or mathematics concept",
-          "ru": "Оригинальное видео до 2:00 о концепции из физики, наук о жизни или математики",
-          "uz": "Fizika, biologiya yoki matematika tushunchasi haqida ko‘pi bilan 2:00 lik o‘z videongiz"
-        },
-        {
-          "en": "Peer-review step after submission (2026 deadline: 30 Sep 2026)",
-          "ru": "Этап взаимного оценивания после подачи (в 2026 — до 30 сентября)",
-          "uz": "Topshirgandan keyin o‘zaro baholash bosqichi (2026 muddati: 30-sentabr)"
-        }
-      ],
-      "verification": {
-        "status": "verified",
-        "lastVerified": "2026-12-04",
-        "gaps": [
-          {
-            "en": "Next-cycle dates and entry cost are not stated on the page read.",
-            "ru": "Даты следующего цикла и стоимость участия на прочитанной странице не указаны.",
-            "uz": "Keyingi mavsum sanalari va narxi o‘qilgan sahifada aytilmagan."
-          }
-        ],
-        "conflicts": []
-      },
-      "sources": [
-        {
-          "url": "https://breakthroughjuniorchallenge.org/enter",
-          "title": "Breakthrough Junior Challenge — Enter",
-          "type": "official",
-          "used": "age rule, window, topics, length, language"
-        }
-      ],
-      "documents": [
-        {
-          "en": "Original video, maximum 2:00",
-          "ru": "Оригинальное видео до 2:00",
-          "uz": "Ko‘pi bilan 2:00 lik o‘z videongiz"
-        }
-      ]
-    },
-    {
-      "id": "rise-global-winners",
-      "name": "Rise (Global Winners)",
-      "organization": "Schmidt Sciences and the Rhodes Trust",
-      "category": "leadership",
-      "tags": [
-        "leadership",
-        "social_impact"
-      ],
-      "format": "online",
-      "summary": {
-        "en": "Lifelong support program for talented 15–17-year-olds (scholarships, mentoring, network). The official FAQ says there are no plans for additional application cycles.",
-        "ru": "Программа пожизненной поддержки талантливых 15–17-летних (стипендии, менторство, сообщество). В официальном FAQ сказано, что дополнительные циклы набора не планируются.",
-        "uz": "15–17 yoshli iqtidorlilar uchun umrbod qo‘llab-quvvatlash dasturi (stipendiya, ustozlik, tarmoq). Rasmiy FAQ ga ko‘ra, yangi ariza mavsumlari rejalashtirilmagan."
-      },
-      "officialUrl": "https://www.risefortheworld.org/faq",
-      "cost": {
-        "kind": "unknown",
-        "note": {
-          "en": "Not stated on the page read.",
-          "ru": "На прочитанной странице не указано.",
-          "uz": "O‘qilgan sahifada aytilmagan."
-        }
-      },
-      "cycle": {
-        "label": "No upcoming cycle",
-        "status": "closed",
-        "deadline": null,
-        "deadlineText": null,
-        "milestones": [],
-        "note": {
-          "en": "The official FAQ states there are no plans for additional cycles. It does not say when the program ends, so this record is kept so the platform does not recommend it as open.",
-          "ru": "В официальном FAQ сказано, что дополнительные циклы не планируются. Когда именно программа завершается, не указано; запись сохранена, чтобы платформа не рекомендовала её как открытую.",
-          "uz": "Rasmiy FAQ da yangi mavsumlar rejasi yo‘qligi aytilgan. Dastur qachon tugashi aytilmagan, shuning uchun platforma uni ochiq deb tavsiya qilmasligi uchun yozuv saqlangan."
-        }
-      },
-      "eligibility": {
-        "age": {
-          "min": 15,
-          "max": 17,
-          "at": null,
-          "note": {
-            "en": "The program starts at ages 15–17; the cut-off date is not stated on the FAQ.",
-            "ru": "Программа начинается с 15–17 лет; дата отсечения в FAQ не указана.",
-            "uz": "Dastur 15–17 yoshdan boshlanadi; hisoblash sanasi FAQ da aytilmagan."
-          }
-        },
-        "grades": null,
-        "countries": {
-          "mode": "none_stated"
-        },
-        "citizenship": {
-          "mode": "none_stated"
-        },
-        "checks": [
-          {
-            "id": "english",
-            "text": {
-              "en": "Some command of English",
-              "ru": "Некоторое владение английским",
-              "uz": "Ingliz tilini ma’lum darajada bilish"
-            }
-          },
-          {
-            "id": "parent",
-            "text": {
-              "en": "Parent or guardian consent",
-              "ru": "Согласие родителя или опекуна",
-              "uz": "Ota-ona yoki vasiy roziligi"
-            }
-          }
-        ]
-      },
-      "requirements": [],
-      "verification": {
-        "status": "partial",
-        "lastVerified": "2026-12-04",
-        "gaps": [
-          {
-            "en": "The FAQ does not say whether applications are currently accepted or when the program ends.",
-            "ru": "В FAQ не сказано, принимаются ли заявки сейчас и когда программа завершается.",
-            "uz": "FAQ da hozir ariza qabul qilinadimi yoki dastur qachon tugashi aytilmagan."
-          }
-        ],
-        "conflicts": []
-      },
-      "sources": [
-        {
-          "url": "https://www.risefortheworld.org/faq",
-          "title": "Rise — FAQ",
-          "type": "official",
-          "used": "ages 15–17, English, parental consent, no additional cycles"
-        }
-      ],
-      "documents": []
-    },
-    {
-      "id": "uzspace-hackathon-2026",
-      "name": "Uzspace Hackathon 2026",
-      "organization": "Uzspace (Uzbekistan), with the Latvian IT Cluster",
-      "category": "hackathon",
-      "tags": [
-        "space",
-        "tech",
-        "science"
-      ],
-      "format": "in_person",
-      "summary": {
-        "en": "24-hour hackathon in Tashkent built around satellite data, with mentors in GIS and AI. Open to schoolchildren, students and young professionals aged 16–25.",
-        "ru": "24-часовой хакатон в Ташкенте на спутниковых данных, с менторами по ГИС и ИИ. Для школьников, студентов и молодых специалистов 16–25 лет.",
-        "uz": "Toshkentda sun’iy yo‘ldosh ma’lumotlari asosida 24 soatlik xakaton, GIS va AI bo‘yicha ustozlar bilan. 16–25 yoshli o‘quvchi, talaba va yosh mutaxassislar uchun."
-      },
-      "officialUrl": "https://gov.uz/en/uzspace/news/view/245110",
-      "cost": {
-        "kind": "unknown",
-        "note": {
-          "en": "Not stated.",
-          "ru": "Не указано.",
-          "uz": "Aytilmagan."
-        }
-      },
-      "cycle": {
-        "label": "2026 hackathon (Tashkent)",
-        "status": "closed",
-        "deadline": null,
-        "deadlineText": null,
-        "eventStart": "2026-12-05",
-        "eventEnd": "2026-12-06",
-        "milestones": [],
-        "note": {
-          "en": "Event: 5–6 December 2026 at Turin Polytechnic University in Tashkent. The registration deadline is reported inconsistently (13 November in the announcement text, 25 November in another reading of the page), but both dates have passed, so registration is treated as closed.",
-          "ru": "Событие: 5–6 декабря 2026, Туринский политехнический университет в Ташкенте. Срок регистрации указан неоднозначно (13 ноября в тексте анонса, 25 ноября при другом прочтении страницы), но обе даты прошли, поэтому регистрация считается закрытой.",
-          "uz": "Tadbir: 2026-yil 5–6-dekabr, Toshkentdagi Turin politexnika universiteti. Ro‘yxatdan o‘tish muddati turlicha ko‘rsatilgan (e’lon matnida 13-noyabr, sahifaning boshqa o‘qilishida 25-noyabr), lekin ikkalasi ham o‘tgan, shuning uchun ro‘yxat yopiq deb olingan."
-        }
-      },
-      "eligibility": {
-        "age": {
-          "min": 16,
-          "max": 25,
-          "at": null,
-          "note": {
-            "en": "Ages 16–25; the cut-off date is not stated.",
-            "ru": "Возраст 16–25 лет; дата отсечения не указана.",
-            "uz": "16–25 yosh; hisoblash sanasi aytilmagan."
-          }
-        },
-        "grades": null,
-        "countries": {
-          "mode": "none_stated",
-          "note": {
-            "en": "Nationality is not stated.",
-            "ru": "Гражданство не указано.",
-            "uz": "Fuqarolik aytilmagan."
-          }
-        },
-        "citizenship": {
-          "mode": "none_stated"
-        },
-        "checks": [
-          {
-            "id": "status",
-            "text": {
-              "en": "Schoolchild, student or young professional",
-              "ru": "Школьник, студент или молодой специалист",
-              "uz": "O‘quvchi, talaba yoki yosh mutaxassis"
-            }
-          }
-        ]
-      },
-      "requirements": [
-        {
-          "en": "Work on a real problem using satellite data within 24 hours",
-          "ru": "За 24 часа решить реальную задачу на спутниковых данных",
-          "uz": "24 soat ichida sun’iy yo‘ldosh ma’lumotlari bilan haqiqiy muammo ustida ishlash"
-        }
-      ],
-      "verification": {
-        "status": "partial",
-        "lastVerified": "2026-12-04",
-        "gaps": [
-          {
-            "en": "Team size, cost, prizes and nationality rules are not stated.",
-            "ru": "Размер команды, стоимость, призы и правила о гражданстве не указаны.",
-            "uz": "Jamoa hajmi, narx, sovrinlar va fuqarolik qoidalari aytilmagan."
-          }
-        ],
-        "conflicts": [
-          {
-            "en": "Registration deadline reported as 13 November in one reading and 25 November in another; both have passed.",
-            "ru": "Срок регистрации указан как 13 ноября в одном прочтении и 25 ноября в другом; обе даты прошли.",
-            "uz": "Ro‘yxatdan o‘tish muddati bir o‘qishda 13-noyabr, boshqasida 25-noyabr; ikkalasi ham o‘tgan."
-          }
-        ]
-      },
-      "sources": [
-        {
-          "url": "https://gov.uz/en/uzspace/news/view/245110",
-          "title": "Uzspace Hackathon: Registration is open (gov.uz)",
-          "type": "official",
-          "used": "dates, location, ages 16–25, who can participate"
-        }
-      ],
-      "documents": []
-    },
-    {
-      "id": "cosmo-hacks-2026",
-      "name": "Cosmo Hacks 2026",
-      "organization": "Not named on the listing",
-      "category": "hackathon",
-      "tags": [
-        "tech",
-        "social_impact"
-      ],
-      "format": "online",
-      "summary": {
-        "en": "Free four-day online hackathon for high school students aged 13–18, theme \"Tech for Student & Community Life\", with submissions through Devpost. Information comes from a third-party listing only.",
-        "ru": "Бесплатный четырёхдневный онлайн-хакатон для школьников 13–18 лет, тема «Tech for Student & Community Life», подача проектов через Devpost. Информация только со сторонней площадки.",
-        "uz": "13–18 yoshli yuqori sinf o‘quvchilari uchun bepul to‘rt kunlik onlayn xakaton, mavzu “Tech for Student & Community Life”, ishlar Devpost orqali topshiriladi. Ma’lumot faqat uchinchi tomon ro‘yxatidan olingan."
-      },
-      "officialUrl": null,
-      "cost": {
-        "kind": "free",
-        "note": {
-          "en": "Listed as free (third-party listing).",
-          "ru": "Указан как бесплатный (сторонняя площадка).",
-          "uz": "Bepul deb ko‘rsatilgan (uchinchi tomon ro‘yxati)."
-        }
-      },
-      "cycle": {
-        "label": "18–21 December 2026",
-        "status": "upcoming",
-        "deadline": null,
-        "deadlineText": null,
-        "eventStart": "2026-12-18",
-        "eventEnd": "2026-12-21",
-        "milestones": [],
-        "note": {
-          "en": "The listing gives the start as 18 December 2026, 3:00 PM \"CST\" (which time zone is not clear) and does not state a submission deadline.",
-          "ru": "В объявлении старт указан как 18 декабря 2026, 15:00 «CST» (какой именно часовой пояс — неясно); срок подачи проекта не указан.",
-          "uz": "Ro‘yxatda boshlanish 2026-yil 18-dekabr, soat 15:00 “CST” deb berilgan (qaysi vaqt mintaqasi ekani aniq emas), topshirish muddati aytilmagan."
-        }
-      },
-      "eligibility": {
-        "age": {
-          "min": 13,
-          "max": 18,
-          "at": null,
-          "note": {
-            "en": "High school students aged 13–18 (third-party listing).",
-            "ru": "Школьники 13–18 лет (сторонняя площадка).",
-            "uz": "13–18 yoshli yuqori sinf o‘quvchilari (uchinchi tomon ro‘yxati)."
-          }
-        },
-        "grades": {
-          "min": 9,
-          "max": 12,
-          "note": {
-            "en": "Grades 9–12 (third-party listing).",
-            "ru": "9–12 классы (сторонняя площадка).",
-            "uz": "9–12-sinflar (uchinchi tomon ro‘yxati)."
-          }
-        },
-        "countries": {
-          "mode": "none_stated",
-          "note": {
-            "en": "Online event; no country restriction on the listing.",
-            "ru": "Онлайн-событие; ограничений по странам в объявлении нет.",
-            "uz": "Onlayn tadbir; ro‘yxatda davlat cheklovi yo‘q."
-          }
-        },
-        "citizenship": {
-          "mode": "none_stated"
-        },
-        "checks": [
-          {
-            "id": "team",
-            "text": {
-              "en": "Individual or a team of up to four",
-              "ru": "Индивидуально или в команде до четырёх",
-              "uz": "Yakka yoki to‘rt kishigacha jamoa"
-            }
-          }
-        ]
-      },
-      "requirements": [
-        {
-          "en": "Register and submit through Devpost",
-          "ru": "Регистрация и подача проекта через Devpost",
-          "uz": "Devpost orqali ro‘yxatdan o‘tish va topshirish"
-        }
-      ],
-      "verification": {
-        "status": "unverified",
-        "lastVerified": "2026-12-04",
-        "gaps": [
-          {
-            "en": "No official page or Devpost link was found. Eligibility, dates, judging criteria, AI-use and pre-existing-code rules are unconfirmed.",
-            "ru": "Официальная страница или ссылка на Devpost не найдены. Требования, даты, критерии жюри и правила об ИИ и ранее написанном коде не подтверждены.",
-            "uz": "Rasmiy sahifa yoki Devpost havolasi topilmadi. Qatnashish shartlari, sanalar, baholash mezonlari, AI dan foydalanish va oldin yozilgan kod qoidalari tasdiqlanmagan."
-          }
-        ],
-        "conflicts": []
-      },
-      "sources": [
-        {
-          "url": "https://internshala.com/competitions/cosmo-hacks-2026/",
-          "title": "Internshala — Cosmo Hacks 2026 (third-party listing)",
-          "type": "third_party",
-          "used": "dates, theme, eligibility as listed"
-        }
-      ],
-      "documents": []
+ "_meta": {
+  "about": "Hand-verified opportunity records. Every field comes from the listed sources. Anything not stated by an official page is left null/unknown on purpose. Add records here; the server validates them against src/shared/schema.ts at startup.",
+  "verifiedOn": "2026-12-28",
+  "method": "Official page read on the verification date. Third-party pages are never used to mark a field verified."
+ },
+ "opportunities": [
+  {
+   "id": "yygs-2027",
+   "name": "Yale Young Global Scholars (YYGS) 2027",
+   "organization": "Yale University",
+   "category": "summer_school",
+   "tags": [
+    "study_abroad",
+    "leadership",
+    "science",
+    "social_impact"
+   ],
+   "format": "in_person",
+   "summary": {
+    "en": "Two-week residential academic summer program at Yale for high school students from any country, with need-based financial aid.",
+    "ru": "Двухнедельная летняя академическая программа в Йеле для школьников из любой страны, с финансовой помощью по уровню дохода.",
+    "uz": "Yeldagi ikki haftalik yotoqli akademik yozgi dastur: istalgan davlatdan yuqori sinf o‘quvchilari uchun, ehtiyojga qarab moliyaviy yordam bilan."
+   },
+   "officialUrl": "https://globalscholars.yale.edu/eligibility",
+   "cost": {
+    "kind": "paid_with_aid",
+    "note": {
+     "en": "Paid program; need-based financial aid is available (the official deadlines page says aid packages can cover up to 100% of tuition). The tuition amount was not confirmed on an official page in this check.",
+     "ru": "Платная программа; есть финансовая помощь по потребностям (на официальной странице сказано, что она может покрывать до 100% оплаты). Размер оплаты на официальной странице в этой проверке не подтверждён.",
+     "uz": "Pullik dastur; ehtiyojga qarab moliyaviy yordam bor (rasmiy muddatlar sahifasiga ko‘ra, yordam o‘qish to‘lovining 100% igacha qoplashi mumkin). To‘lov miqdori bu tekshiruvda rasmiy sahifada tasdiqlanmadi."
     }
-  ]
+   },
+   "cycle": {
+    "label": "YYGS 2027 application cycle",
+    "status": "open",
+    "deadline": "2027-01-06T23:59:00-05:00",
+    "deadlineText": "Regular Decision: 6 Jan 2027, 11:59 pm Eastern Time",
+    "milestones": [
+     {
+      "label": {
+       "en": "Early Action deadline (passed)",
+       "ru": "Ранний срок подачи (прошёл)",
+       "uz": "Early Action muddati (o‘tgan)"
+      },
+      "date": "2026-10-15T23:59:00-05:00"
+     },
+     {
+      "label": {
+       "en": "Early Action decisions released by",
+       "ru": "Решения по раннему сроку — не позднее",
+       "uz": "Early Action natijalari e’lon qilinadi (shu sanagacha)"
+      },
+      "date": "2026-12-11T23:59:00-05:00"
+     },
+     {
+      "label": {
+       "en": "Regular Decision decisions released by",
+       "ru": "Решения по основному сроку — не позднее",
+       "uz": "Regular Decision natijalari e’lon qilinadi (shu sanagacha)"
+      },
+      "date": "2027-03-10T23:59:00-05:00"
+     }
+    ],
+    "note": {
+     "en": "The Early Action deadline has passed; the Regular Decision deadline is still ahead. Financial aid is requested inside the application.",
+     "ru": "Ранний срок прошёл; основной срок ещё впереди. Заявка на финансовую помощь подаётся внутри анкеты.",
+     "uz": "Early Action muddati o‘tgan; Regular Decision muddati hali oldinda. Moliyaviy yordam ariza ichida so‘raladi."
+    }
+   },
+   "eligibility": {
+    "age": {
+     "min": 16,
+     "max": 18,
+     "at": "2027-07-18",
+     "note": {
+      "en": "Must be 16–18 on 18 July 2027 (first day of Session III). The page says no exceptions.",
+      "ru": "Нужно быть в возрасте 16–18 лет на 18 июля 2027 (первый день сессии III). Исключений нет.",
+      "uz": "2027-yil 18-iyulda (III sessiyaning birinchi kuni) 16–18 yoshda bo‘lish shart. Sahifada istisno yo‘qligi aytilgan."
+     }
+    },
+    "grades": null,
+    "countries": {
+     "mode": "any",
+     "note": {
+      "en": "The official page says applications are accepted from all countries.",
+      "ru": "На официальной странице сказано, что заявки принимаются из всех стран.",
+      "uz": "Rasmiy sahifaga ko‘ra, arizalar barcha davlatlardan qabul qilinadi."
+     }
+    },
+    "citizenship": {
+     "mode": "none_stated"
+    },
+    "checks": [
+     {
+      "id": "grade",
+      "text": {
+       "en": "Current high school sophomore or junior (or international equivalent)",
+       "ru": "Сейчас учитесь в 10-м или 11-м классе (sophomore или junior) либо в эквивалентном классе",
+       "uz": "Hozir high school 10- yoki 11-sinf o‘quvchisi (yoki xalqaro tengdoshi)"
+      }
+     },
+     {
+      "id": "english",
+      "text": {
+       "en": "Able to take a rigorous academic curriculum taught in English",
+       "ru": "Можете учиться по сложной академической программе на английском",
+       "uz": "Ingliz tilida o‘tiladigan jiddiy akademik dasturda o‘qiy olish"
+      }
+     },
+     {
+      "id": "first_time",
+      "text": {
+       "en": "First-time YYGS participant (no session in 2026 or earlier)",
+       "ru": "Вы впервые участвуете в YYGS (не были на сессиях 2026 года и раньше)",
+       "uz": "YYGS da birinchi marta qatnashish (2026 yoki oldin sessiyada bo‘lmagan)"
+      }
+     },
+     {
+      "id": "graduation",
+      "text": {
+       "en": "Graduating in May/June 2028 or 2029 (Northern Hemisphere schedule)",
+       "ru": "Выпуск из школы в мае/июне 2028 или 2029 года",
+       "uz": "2028 yoki 2029-yil may/iyunda maktabni bitirish (Shimoliy yarimshar taqvimi)"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    {
+     "en": "Online application including the optional financial aid section",
+     "ru": "Онлайн-заявка, включая необязательный раздел о финансовой помощи",
+     "uz": "Onlayn ariza, ixtiyoriy moliyaviy yordam bo‘limi bilan"
+    },
+    {
+     "en": "Application fee (a fee waiver can be requested in cases of hardship)",
+     "ru": "Сбор за подачу заявки (при финансовых трудностях можно запросить освобождение)",
+     "uz": "Ariza to‘lovi (qiyin ahvolda to‘lovdan ozod qilishni so‘rash mumkin)"
+    }
+   ],
+   "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-04",
+    "gaps": [
+     {
+      "en": "Tuition amount and session dates were not confirmed on an official page in this check.",
+      "ru": "Размер оплаты и даты сессий в этой проверке на официальной странице не подтверждены.",
+      "uz": "O‘qish to‘lovi va sessiya sanalari bu tekshiruvda rasmiy sahifada tasdiqlanmadi."
+     }
+    ],
+    "conflicts": []
+   },
+   "sources": [
+    {
+     "url": "https://globalscholars.yale.edu/node/1367",
+     "title": "YYGS — Eligibility (2027)",
+     "type": "official",
+     "used": "age rule and date, grade level, English, countries, graduation, first-time rule"
+    },
+    {
+     "url": "https://globalscholars.yale.edu/how-apply/application-deadlines",
+     "title": "YYGS — Application Dates & Deadlines",
+     "type": "official",
+     "used": "Early Action and Regular Decision deadlines, decision dates"
+    }
+   ],
+   "documents": [
+    {
+     "en": "Online application form",
+     "ru": "Онлайн-анкета",
+     "uz": "Onlayn ariza shakli"
+    },
+    {
+     "en": "Financial aid section of the application (if requesting aid)",
+     "ru": "Раздел о финансовой помощи в анкете (если запрашиваете помощь)",
+     "uz": "Arizaning moliyaviy yordam bo‘limi (yordam so‘ralsa)"
+    }
+   ]
+  },
+  {
+   "id": "diamond-challenge-2027",
+   "name": "Diamond Challenge 2027",
+   "organization": "Horn Entrepreneurship, University of Delaware",
+   "category": "competition",
+   "tags": [
+    "entrepreneurship",
+    "social_impact"
+   ],
+   "format": "hybrid",
+   "summary": {
+    "en": "Global entrepreneurship competition for teams of high school students: submit a business or social-venture concept; finalists pitch at a summit in Delaware.",
+    "ru": "Международный конкурс предпринимательства для команд школьников: нужно подать бизнес- или социальную идею; финалисты выступают на саммите в Делавэре.",
+    "uz": "Yuqori sinf o‘quvchilari jamoalari uchun xalqaro tadbirkorlik tanlovi: biznes yoki ijtimoiy loyiha g‘oyasini yuborasiz; finalchilar Delaverdagi sammitda taqdimot qiladi."
+   },
+   "officialUrl": "https://horn.udel.edu/dates-deadlines-2425",
+   "cost": {
+    "kind": "free",
+    "note": {
+     "en": "Described by the organizer as a free competition.",
+     "ru": "Организатор описывает конкурс как бесплатный.",
+     "uz": "Tashkilotchi bu tanlovni bepul deb ta’riflaydi."
+    }
+   },
+   "cycle": {
+    "label": "2026–27 season",
+    "status": "open",
+    "deadline": "2027-01-14T17:00:00-05:00",
+    "deadlineText": "Submission deadline: Thu 14 Jan 2027, 5:00 pm EST",
+    "milestones": [
+     {
+      "label": {
+       "en": "Finalists announced",
+       "ru": "Объявление финалистов",
+       "uz": "Finalchilar e’lon qilinadi"
+      },
+      "date": "2027-03-09T12:00:00-05:00"
+     },
+     {
+      "label": {
+       "en": "Limitless World Summit, Wilmington (in person) — starts",
+       "ru": "Limitless World Summit, Уилмингтон (очно) — начало",
+       "uz": "Limitless World Summit, Uilmington (bevosita qatnashiladi) — boshlanishi"
+      },
+      "date": "2027-04-29T09:00:00-04:00"
+     }
+    ],
+    "note": {
+     "en": "The dates page omits the year; 2027 is inferred from the season name (2026–27) and the weekday (14 January 2027 is a Thursday).",
+     "ru": "На странице с датами не указан год; 2027 выведен из названия сезона (2026–27) и дня недели (14 января 2027 — четверг).",
+     "uz": "Sanalar sahifasida yil ko‘rsatilmagan; 2027-yil mavsum nomi (2026–27) va hafta kunidan (2027-yil 14-yanvar payshanba) kelib chiqib olindi."
+    }
+   },
+   "eligibility": {
+    "age": {
+     "min": 14,
+     "max": 18,
+     "at": "deadline",
+     "note": {
+      "en": "Team members must be 14–18 at the submission deadline.",
+      "ru": "Участникам команды должно быть 14–18 лет на момент дедлайна.",
+      "uz": "Ariza muddati tugaydigan kuni jamoa a’zolari 14–18 yoshda bo‘lishi kerak."
+     }
+    },
+    "grades": null,
+    "countries": {
+     "mode": "any",
+     "note": {
+      "en": "The organizer's materials describe the competition as open to high school students worldwide; the rules PDF lists no eligible-country list.",
+      "ru": "Материалы организатора описывают конкурс как открытый для школьников всего мира; в PDF с правилами списка стран нет.",
+      "uz": "Tashkilotchi materiallarida tanlov butun dunyodagi yuqori sinf o‘quvchilari uchun ochiq deyilgan; qoidalar PDF faylida ruxsat etilgan davlatlar ro‘yxati yo‘q."
+     }
+    },
+    "citizenship": {
+     "mode": "none_stated"
+    },
+    "checks": [
+     {
+      "id": "team",
+      "text": {
+       "en": "A team of 2–4 high school students",
+       "ru": "Команда из 2–4 школьников",
+       "uz": "2–4 nafar yuqori sinf o‘quvchisidan iborat jamoa"
+      }
+     },
+     {
+      "id": "advisor",
+      "text": {
+       "en": "One adult advisor aged 21 or older",
+       "ru": "Один взрослый наставник от 21 года",
+       "uz": "21 yoshdan katta bitta kattalar maslahatchisi"
+      }
+     },
+     {
+      "id": "english",
+      "text": {
+       "en": "Written concept narrative in English",
+       "ru": "Письменное описание идеи на английском",
+       "uz": "Ingliz tilida yozilgan g‘oya bayoni"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    {
+     "en": "Original business or social-venture concept submitted by the deadline",
+     "ru": "Оригинальная бизнес- или социальная идея, поданная до дедлайна",
+     "uz": "Muddatgacha yuborilgan o‘ziga xos biznes yoki ijtimoiy loyiha g‘oyasi"
+    },
+    {
+     "en": "Contact details for every team member and the advisor",
+     "ru": "Контакты каждого участника команды и наставника",
+     "uz": "Har bir jamoa a’zosi va maslahatchining aloqa ma’lumotlari"
+    }
+   ],
+   "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-04",
+    "gaps": [
+     {
+      "en": "The rules PDF does not state the submission deadline or an eligible-country list; those come from the organizer's dates page and communications page.",
+      "ru": "В PDF с правилами нет дедлайна и списка стран; эти данные взяты со страницы организатора с датами и страницы с материалами.",
+      "uz": "Qoidalar PDF faylida topshirish muddati ham, davlatlar ro‘yxati ham yo‘q; ular tashkilotchining sanalar va aloqa sahifalaridan olindi."
+     }
+    ],
+    "conflicts": []
+   },
+   "sources": [
+    {
+     "url": "https://horn.udel.edu/hubfs/2027%20Diamond%20Challenge/26-27%20Diamond%20Challenge%20Rules.pdf",
+     "title": "Diamond Challenge 2026–27 Rules, Terms and Conditions",
+     "type": "official",
+     "used": "age, team size, adult advisor, English narrative"
+    },
+    {
+     "url": "https://horn.udel.edu/dates-deadlines-2425",
+     "title": "Diamond Challenge — Dates & Deadlines (2026–27 season)",
+     "type": "official",
+     "used": "submission deadline, finalists, summit"
+    },
+    {
+     "url": "https://horn.udel.edu/comms2627",
+     "title": "Diamond Challenge — communications toolkit 2026–27",
+     "type": "official",
+     "used": "free to enter, open to high school students worldwide"
+    }
+   ],
+   "documents": [
+    {
+     "en": "Written concept narrative in English",
+     "ru": "Письменное описание идеи на английском",
+     "uz": "Ingliz tilida yozilgan g‘oya bayoni"
+    },
+    {
+     "en": "Contact details for each team member and the adult advisor",
+     "ru": "Контакты каждого участника команды и взрослого наставника",
+     "uz": "Har bir jamoa a’zosi va kattalar maslahatchisining aloqa ma’lumotlari"
+    }
+   ]
+  },
+  {
+   "id": "conrad-challenge-2027",
+   "name": "Conrad Challenge 2026–2027",
+   "organization": "Space Center Houston",
+   "category": "competition",
+   "tags": [
+    "science",
+    "entrepreneurship",
+    "space",
+    "tech"
+   ],
+   "format": "hybrid",
+   "summary": {
+    "en": "Innovation and business-plan competition for teams of students aged 13–18 working on real-world problems; finalists attend a summit in Houston.",
+    "ru": "Конкурс инноваций и бизнес-планов для команд школьников 13–18 лет, решающих реальные проблемы; финалисты едут на саммит в Хьюстоне.",
+    "uz": "Haqiqiy muammolar ustida ishlaydigan 13–18 yoshli o‘quvchilar jamoalari uchun innovatsiya va biznes-reja tanlovi; finalchilar Xyustondagi sammitda qatnashadi."
+   },
+   "officialUrl": "https://conrad.spacecenter.org/the-challenge/rules-and-regulations/",
+   "cost": {
+    "kind": "paid_with_aid",
+    "note": {
+     "en": "No entry fee for the Activation Stage; the Innovation Stage fee is $499 per team, with financial aid available.",
+     "ru": "Этап Activation бесплатный; взнос за этап Innovation — $499 на команду, есть финансовая помощь.",
+     "uz": "Activation bosqichida to‘lov yo‘q; Innovation bosqichi har jamoaga 499 dollar, moliyaviy yordam mavjud."
+    }
+   },
+   "cycle": {
+    "label": "2026–27 season",
+    "status": "closed",
+    "deadline": "2026-10-29T23:59:00-05:00",
+    "deadlineText": "Team registration (Activation Stage) closed 29 Oct 2026, 11:59 pm CT",
+    "milestones": [
+     {
+      "label": {
+       "en": "Innovation Stage submission (registered teams)",
+       "ru": "Подача на этапе Innovation (для зарегистрированных команд)",
+       "uz": "Innovation bosqichiga topshirish (ro‘yxatdan o‘tgan jamoalar)"
+      },
+      "date": "2027-01-07T23:59:00-06:00"
+     },
+     {
+      "label": {
+       "en": "Innovation Summit, Houston — starts",
+       "ru": "Innovation Summit, Хьюстон — начало",
+       "uz": "Innovation Summit, Xyuston — boshlanishi"
+      },
+      "date": "2027-04-21T09:00:00-05:00"
+     }
+    ],
+    "note": {
+     "en": "The official guide lists the registration window but does not say whether late team registration is possible. The guide points to info@conradchallenge.org for status questions.",
+     "ru": "В официальном руководстве указано окно регистрации, но не сказано, возможна ли поздняя регистрация. По вопросам статуса руководство отсылает на info@conradchallenge.org.",
+     "uz": "Rasmiy qo‘llanmada ro‘yxatdan o‘tish davri ko‘rsatilgan, lekin kechikkan jamoa yozilishi mumkinmi, aytilmagan. Holatni info@conradchallenge.org dan so‘rash taklif qilingan."
+    }
+   },
+   "eligibility": {
+    "age": {
+     "min": 13,
+     "max": 18,
+     "at": null,
+     "note": {
+      "en": "Students aged 13–18; the guide does not state the date on which age is measured.",
+      "ru": "Ученики 13–18 лет; дата, на которую считается возраст, в руководстве не указана.",
+      "uz": "13–18 yoshli o‘quvchilar; qo‘llanmada yosh qaysi sanaga hisoblanishi aytilmagan."
+     }
+    },
+    "grades": null,
+    "countries": {
+     "mode": "any",
+     "note": {
+      "en": "The official guide says teams may compete from anywhere in the world.",
+      "ru": "В официальном руководстве сказано, что команды могут участвовать из любой точки мира.",
+      "uz": "Rasmiy qo‘llanmaga ko‘ra, jamoalar dunyoning istalgan joyidan qatnashishi mumkin."
+     }
+    },
+    "citizenship": {
+     "mode": "none_stated"
+    },
+    "checks": [
+     {
+      "id": "team",
+      "text": {
+       "en": "A team of 2–5 students",
+       "ru": "Команда из 2–5 учеников",
+       "uz": "2–5 o‘quvchidan iborat jamoa"
+      }
+     },
+     {
+      "id": "coach",
+      "text": {
+       "en": "A coach over 18 (teacher, parent, expert or other mentor)",
+       "ru": "Наставник старше 18 лет (учитель, родитель, эксперт или другой ментор)",
+       "uz": "18 yoshdan katta murabbiy (o‘qituvchi, ota-ona, mutaxassis yoki boshqa ustoz)"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    {
+     "en": "Team registration and a Lean Canvas in the Activation Stage",
+     "ru": "Регистрация команды и Lean Canvas на этапе Activation",
+     "uz": "Activation bosqichida jamoani ro‘yxatdan o‘tkazish va Lean Canvas"
+    },
+    {
+     "en": "Innovation Brief and business plan at the Innovation Stage",
+     "ru": "Innovation Brief и бизнес-план на этапе Innovation",
+     "uz": "Innovation bosqichida Innovation Brief va biznes-reja"
+    }
+   ],
+   "verification": {
+    "status": "partial",
+    "lastVerified": "2026-12-04",
+    "gaps": [
+     {
+      "en": "Whether new teams can still register is not stated; the listed registration deadline has passed.",
+      "ru": "Не указано, могут ли новые команды ещё зарегистрироваться; указанный срок регистрации прошёл.",
+      "uz": "Yangi jamoalar hali yozilishi mumkinligi aytilmagan; ko‘rsatilgan ro‘yxatdan o‘tish muddati o‘tgan."
+     },
+     {
+      "en": "The date on which age is measured is not stated.",
+      "ru": "Дата, на которую считается возраст, не указана.",
+      "uz": "Yosh qaysi sanaga hisoblanishi aytilmagan."
+     }
+    ],
+    "conflicts": []
+   },
+   "sources": [
+    {
+     "url": "https://conrad.spacecenter.org/wp-content/uploads/2026/08/2026-2027-Conrad-Challenge-Student-Guide-Official.pdf",
+     "title": "Conrad Challenge 2026–2027 Student Guide",
+     "type": "official",
+     "used": "age, team, coach, international participation, stage dates, fees"
+    },
+    {
+     "url": "https://conrad.spacecenter.org/the-challenge/rules-and-regulations/",
+     "title": "Conrad Challenge Rules and Regulations",
+     "type": "official",
+     "used": "team of 2–5 aged 13–18, open to international participants"
+    }
+   ],
+   "documents": [
+    {
+     "en": "Lean Canvas (Activation Stage)",
+     "ru": "Lean Canvas (этап Activation)",
+     "uz": "Lean Canvas (Activation bosqichi)"
+    },
+    {
+     "en": "Innovation Brief and business plan (Innovation Stage)",
+     "ru": "Innovation Brief и бизнес-план (этап Innovation)",
+     "uz": "Innovation Brief va biznes-reja (Innovation bosqichi)"
+    }
+   ]
+  },
+  {
+   "id": "technovation-girls-2027",
+   "name": "Technovation Girls (2026–2027 season)",
+   "organization": "Technovation",
+   "category": "competition",
+   "tags": [
+    "tech",
+    "entrepreneurship",
+    "social_impact"
+   ],
+   "format": "online",
+   "summary": {
+    "en": "Free global program where teams build a mobile or web app for a community problem, with a pitch video and a business plan.",
+    "ru": "Бесплатная международная программа: команды создают мобильное или веб-приложение для решения проблемы сообщества, снимают питч и готовят бизнес-план.",
+    "uz": "Bepul xalqaro dastur: jamoalar mahalla muammosi uchun mobil yoki veb ilova yaratadi, pitch video va biznes-reja tayyorlaydi."
+   },
+   "officialUrl": "https://technovationchallenge.org/get-involved/students",
+   "cost": {
+    "kind": "free",
+    "note": {
+     "en": "The competition is free.",
+     "ru": "Участие бесплатное.",
+     "uz": "Tanlov bepul."
+    }
+   },
+   "cycle": {
+    "label": "2026–27 season (August–May)",
+    "status": "open",
+    "deadline": "2027-05-05T17:00:00-07:00",
+    "deadlineText": "Submit by 5 May 2027, 5:00 pm PDT",
+    "milestones": [
+     {
+      "label": {
+       "en": "Registration closes",
+       "ru": "Регистрация закрывается"
+      },
+      "date": "2027-03-11T23:59:00+00:00"
+     }
+    ]
+   },
+   "eligibility": {
+    "age": {
+     "min": 8,
+     "max": 18,
+     "at": null,
+     "note": {
+      "en": "Ages 8–18. The page does not state the cut-off date.",
+      "ru": "Возраст 8–18 лет. Дата отсечения на странице не указана.",
+      "uz": "8–18 yosh. Sahifada hisoblash sanasi aytilmagan."
+     }
+    },
+    "grades": null,
+    "countries": {
+     "mode": "none_stated",
+     "note": {
+      "en": "No country restriction is stated on the official student page.",
+      "ru": "На официальной странице для учеников ограничений по странам не указано.",
+      "uz": "Rasmiy o‘quvchilar sahifasida davlat bo‘yicha cheklov ko‘rsatilmagan."
+     }
+    },
+    "citizenship": {
+     "mode": "none_stated"
+    },
+    "checks": [
+     {
+      "id": "gender",
+      "text": {
+       "en": "Open to girls, plus nonbinary, gender-fluid and transgender participants who want a female-identified environment",
+       "ru": "Открыто для девочек, а также небинарных, гендерно-флюидных и трансгендерных участников, которые хотят быть в среде, идентифицирующей себя как женская",
+       "uz": "Qizlar, shuningdek qizlar muhitida qatnashishni istagan nobinar, gender-fluid va transgender ishtirokchilar uchun ochiq"
+      }
+     },
+     {
+      "id": "team",
+      "text": {
+       "en": "Individual or a team of up to 5",
+       "ru": "Индивидуально или в команде до 5 человек",
+       "uz": "Yakka yoki 5 kishigacha jamoa"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    {
+     "en": "A mobile or web app addressing a community problem",
+     "ru": "Мобильное или веб-приложение, решающее проблему сообщества",
+     "uz": "Mahalla muammosini hal qiladigan mobil yoki veb ilova"
+    },
+    {
+     "en": "Pitch video and a Business Canvas or User Adoption Plan; Junior and Senior teams also submit a technical video",
+     "ru": "Питч-видео и Business Canvas или User Adoption Plan; команды Junior и Senior также отправляют техническое видео",
+     "uz": "Pitch video hamda Business Canvas yoki User Adoption Plan; Junior va Senior jamoalar texnik video ham yuboradi"
+    }
+   ],
+   "verification": {
+    "status": "partial",
+    "lastVerified": "2026-12-28",
+    "gaps": [],
+    "conflicts": []
+   },
+   "sources": [
+    {
+     "url": "https://technovationchallenge.org/get-involved/students",
+     "title": "Technovation — Students",
+     "type": "official",
+     "used": "eligibility, ages 8–18, free, what to build, team size, registration open for 2026–27"
+    },
+    {
+     "url": "https://technovationchallenge.org/program-timeline",
+     "title": "Technovation program timeline",
+     "type": "official",
+     "used": "2027 deadlines"
+    }
+   ],
+   "documents": [
+    {
+     "en": "Pitch video",
+     "ru": "Питч-видео",
+     "uz": "Pitch video"
+    },
+    {
+     "en": "Business Canvas or User Adoption Plan",
+     "ru": "Business Canvas или User Adoption Plan",
+     "uz": "Business Canvas yoki User Adoption Plan"
+    }
+   ]
+  },
+  {
+   "id": "flex-uzbekistan",
+   "name": "Future Leaders Exchange (FLEX) — Uzbekistan",
+   "organization": "U.S. Department of State, implemented by American Councils for International Education",
+   "category": "exchange",
+   "tags": [
+    "study_abroad",
+    "leadership"
+   ],
+   "format": "in_person",
+   "summary": {
+    "en": "Fully funded exchange year at a U.S. high school with a host family, for students from Uzbekistan. Selection runs in three rounds: online application, English test, interview.",
+    "ru": "Полностью финансируемый обменный год в американской школе с принимающей семьёй для школьников из Узбекистана. Отбор в три тура: онлайн-заявка, тест по английскому, интервью.",
+    "uz": "O‘zbekistonlik o‘quvchilar uchun AQSh maktabida, mezbon oilada bir yillik to‘liq moliyalashtirilgan almashinuv. Tanlov uch bosqich: onlayn ariza, ingliz tili testi, suhbat."
+   },
+   "officialUrl": "https://uzbekistan.americancouncils.org/flex-en",
+   "cost": {
+    "kind": "unknown",
+    "note": {
+     "en": "Cost to the student is not stated on the Uzbekistan page. The program is described as funded by the U.S. Department of State.",
+     "ru": "Стоимость для ученика на странице по Узбекистану не указана. Программа описана как финансируемая Госдепартаментом США.",
+     "uz": "O‘zbekiston sahifasida o‘quvchi uchun xarajat aytilmagan. Dastur AQSh Davlat departamenti tomonidan moliyalashtiriladi deb ta’riflangan."
+    }
+   },
+   "cycle": {
+    "label": "Next Uzbekistan selection",
+    "status": "unknown",
+    "deadline": null,
+    "deadlineText": null,
+    "milestones": [],
+    "note": {
+     "en": "The official Uzbekistan page gives no dates. It says Round 1 opens in late summer/early fall, must be finished within ten days of starting, and tells applicants to follow FLEX Uzbekistan's social media for current dates and eligibility. Other FLEX country offices published 2027–28 deadlines this autumn; Uzbekistan's could not be confirmed.",
+     "ru": "На официальной странице по Узбекистану дат нет. Там сказано, что 1-й тур открывается в конце лета/начале осени, его нужно завершить в течение десяти дней после начала, а актуальные даты и требования смотреть в соцсетях FLEX Uzbekistan. Офисы FLEX в других странах опубликовали сроки на 2027–28 этой осенью; сроки для Узбекистана подтвердить не удалось.",
+     "uz": "Rasmiy O‘zbekiston sahifasida sana yo‘q. Unda 1-bosqich yoz oxiri yoki kuz boshida ochilishi, boshlagach o‘n kun ichida tugatish kerakligi va dolzarb sanalar uchun FLEX Uzbekistan ijtimoiy tarmoqlarini kuzatish aytilgan. Boshqa FLEX davlat ofislari shu kuzda 2027–28 muddatlarini e’lon qilgan; O‘zbekistonniki tasdiqlanmadi."
+    }
+   },
+   "eligibility": {
+    "age": null,
+    "grades": null,
+    "countries": {
+     "mode": "list",
+     "list": [
+      "UZ"
+     ],
+     "note": {
+      "en": "Applicants must attend a secondary school, lyceum or college in Uzbekistan when applying and while attending.",
+      "ru": "На момент подачи и в процессе отбора нужно учиться в школе, лицее или колледже в Узбекистане.",
+      "uz": "Ariza berganda va o‘qish davomida O‘zbekistondagi maktab, litsey yoki kollejda o‘qish shart."
+     }
+    },
+    "citizenship": {
+     "mode": "list",
+     "list": [
+      "UZ"
+     ]
+    },
+    "checks": [
+     {
+      "id": "age_class",
+      "text": {
+       "en": "Meet the age criteria and class of study (exact birth-date range and grades are not stated on the official page)",
+       "ru": "Соответствовать возрастным критериям и классу обучения (точный диапазон дат рождения и классы на официальной странице не указаны)",
+       "uz": "Yosh va sinf talablariga mos bo‘lish (aniq tug‘ilgan sana oralig‘i va sinflar rasmiy sahifada aytilmagan)"
+      }
+     },
+     {
+      "id": "grades",
+      "text": {
+       "en": "Excellent and good grades",
+       "ru": "Отличные и хорошие оценки",
+       "uz": "A’lo va yaxshi baholar"
+      }
+     },
+     {
+      "id": "english",
+      "text": {
+       "en": "Studied English earlier and able to show proficiency during the competition",
+       "ru": "Ранее изучали английский и можете показать уровень во время отбора",
+       "uz": "Oldin ingliz tili o‘qigan va tanlov davomida bilimini ko‘rsata olish"
+      }
+     },
+     {
+      "id": "visa",
+      "text": {
+       "en": "Meet the requirements for a U.S. entry visa",
+       "ru": "Соответствовать требованиям для получения въездной визы США",
+       "uz": "AQShga kirish vizasi talablariga mos bo‘lish"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    {
+     "en": "Round 1: online questionnaire and three essay questions",
+     "ru": "1-й тур: онлайн-анкета и три эссе-вопроса",
+     "uz": "1-bosqich: onlayn so‘rovnoma va uchta esse savoli"
+    },
+    {
+     "en": "Round 2: online English language test",
+     "ru": "2-й тур: онлайн-тест по английскому",
+     "uz": "2-bosqich: onlayn ingliz tili testi"
+    },
+    {
+     "en": "Round 3: interview, more essay questions, an application and an in-depth English test",
+     "ru": "3-й тур: интервью, дополнительные эссе, анкета и углублённый тест по английскому",
+     "uz": "3-bosqich: suhbat, qo‘shimcha esse savollari, ariza va chuqur ingliz tili testi"
+    }
+   ],
+   "verification": {
+    "status": "partial",
+    "lastVerified": "2026-12-04",
+    "gaps": [
+     {
+      "en": "No current cycle dates for Uzbekistan on the official page.",
+      "ru": "На официальной странице нет актуальных дат цикла для Узбекистана.",
+      "uz": "Rasmiy sahifada O‘zbekiston uchun joriy mavsum sanalari yo‘q."
+     },
+     {
+      "en": "Age and grade requirements are not stated, so age and grade eligibility cannot be checked.",
+      "ru": "Требования по возрасту и классу не указаны, поэтому проверить соответствие нельзя.",
+      "uz": "Yosh va sinf talablari aytilmagan, shuning uchun ularga moslikni tekshirib bo‘lmaydi."
+     },
+     {
+      "en": "Cost to the student is not stated.",
+      "ru": "Стоимость для ученика не указана.",
+      "uz": "O‘quvchi uchun xarajat aytilmagan."
+     }
+    ],
+    "conflicts": []
+   },
+   "sources": [
+    {
+     "url": "https://uzbekistan.americancouncils.org/flex-en",
+     "title": "American Councils Uzbekistan — FLEX",
+     "type": "official",
+     "used": "eligibility, rounds, contact, how dates are announced"
+    },
+    {
+     "url": "https://exchanges.state.gov/node/646/details",
+     "title": "U.S. Department of State — Future Leaders Exchange program details",
+     "type": "official",
+     "used": "program described as competitive, merit-based, State Department funded"
+    }
+   ],
+   "documents": [
+    {
+     "en": "Round 1 online questionnaire and three essays",
+     "ru": "Онлайн-анкета и три эссе 1-го тура",
+     "uz": "1-bosqich onlayn so‘rovnomasi va uchta esse"
+    }
+   ]
+  },
+  {
+   "id": "uwc-uzbekistan",
+   "name": "UWC IB Diploma scholarships via UWC Uzbekistan",
+   "organization": "UWC National Committee of Uzbekistan",
+   "category": "scholarship",
+   "tags": [
+    "study_abroad",
+    "social_impact",
+    "leadership"
+   ],
+   "format": "in_person",
+   "summary": {
+    "en": "Selection of Uzbekistan citizens for the two-year IB Diploma at UWC schools abroad. Scholarships are need-based, set after selection by a financial assessment.",
+    "ru": "Отбор граждан Узбекистана на двухлетнюю программу IB Diploma в школах UWC за рубежом. Стипендии назначаются по потребностям после отбора, по результатам финансовой оценки.",
+    "uz": "O‘zbekiston fuqarolarini chet eldagi UWC maktablarida ikki yillik IB Diploma dasturiga tanlash. Stipendiyalar ehtiyojga qarab, tanlovdan keyin moliyaviy baholash asosida belgilanadi."
+   },
+   "officialUrl": "https://www.uz.uwc.org/apply",
+   "cost": {
+    "kind": "paid_with_aid",
+    "note": {
+     "en": "Scholarships are need-based; successful candidates' families are invited to a financial assessment that sets the amount.",
+     "ru": "Стипендии по потребностям; семьи успешных кандидатов приглашают на финансовую оценку, которая определяет сумму.",
+     "uz": "Stipendiyalar ehtiyojga qarab beriladi; tanlanganlarning oilasi miqdorni belgilaydigan moliyaviy baholashga taklif qilinadi."
+    }
+   },
+   "cycle": {
+    "label": "2026 selection (IB Diploma 2026–2028 criteria)",
+    "status": "closed",
+    "deadline": "2026-09-30T23:59:00+05:00",
+    "deadlineText": "Deadline was 30 Sep 2026, 23:59 Tashkent time",
+    "milestones": [],
+    "note": {
+     "en": "The 2026 application window (31 Jul – 30 Sep 2026) has closed. A next-cycle date is not announced on the pages read; the criteria shown are from the 2026 cycle and may change.",
+     "ru": "Окно подачи 2026 года (31 июля – 30 сентября) закрыто. Дата следующего цикла на прочитанных страницах не объявлена; показанные критерии относятся к циклу 2026 и могут измениться.",
+     "uz": "2026-yilgi ariza davri (31-iyul – 30-sentabr 2026) yopilgan. Keyingi mavsum sanasi o‘qilgan sahifalarda e’lon qilinmagan; ko‘rsatilgan mezonlar 2026 mavsuminiki va o‘zgarishi mumkin."
+    }
+   },
+   "eligibility": {
+    "age": {
+     "min": 16,
+     "max": 17,
+     "at": "2026-09-01",
+     "note": {
+      "en": "16 or 17 years old on 1 September of the intake year (2026 cycle: born 2008–2010 range as published).",
+      "ru": "16 или 17 лет на 1 сентября года начала обучения (цикл 2026: диапазон годов рождения, как опубликован).",
+      "uz": "Qabul yilining 1-sentabrida 16 yoki 17 yosh (2026 mavsumi: e’lon qilinganidek 2008–2010 oralig‘ida tug‘ilganlar)."
+     }
+    },
+    "grades": {
+     "min": 9,
+     "max": 11,
+     "note": {
+      "en": "9th, 10th or 11th grade, not yet a university student.",
+      "ru": "9-й, 10-й или 11-й класс, не студент университета.",
+      "uz": "9, 10 yoki 11-sinf, hali universitet talabasi emas."
+     }
+    },
+    "countries": {
+     "mode": "none_stated"
+    },
+    "citizenship": {
+     "mode": "list",
+     "list": [
+      "UZ"
+     ]
+    },
+    "checks": [
+     {
+      "id": "english",
+      "text": {
+       "en": "Fluent English or able to learn it quickly; the application is completed in English",
+       "ru": "Свободный английский или способность быстро его освоить; заявка заполняется на английском",
+       "uz": "Ingliz tilini ravon bilish yoki tez o‘rgana olish; ariza ingliz tilida to‘ldiriladi"
+      }
+     },
+     {
+      "id": "one_application",
+      "text": {
+       "en": "Only one UWC application per cycle",
+       "ru": "Только одна заявка в UWC за цикл",
+       "uz": "Har mavsumda faqat bitta UWC arizasi"
+      }
+     },
+     {
+      "id": "parent",
+      "text": {
+       "en": "A parent or guardian completes the authorization form",
+       "ru": "Родитель или опекун заполняет форму согласия",
+       "uz": "Ota-ona yoki vasiy ruxsat shaklini to‘ldiradi"
+      }
+     },
+     {
+      "id": "ai_disclosure",
+      "text": {
+       "en": "AI use in the application must be disclosed",
+       "ru": "Использование ИИ в заявке нужно раскрыть",
+       "uz": "Arizada sun’iy intellektdan foydalanilgan bo‘lsa, aytish shart"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    {
+     "en": "Online application at apply.uwc.org (programme: NC Uzbekistan)",
+     "ru": "Онлайн-заявка на apply.uwc.org (программа: NC Uzbekistan)",
+     "uz": "apply.uwc.org saytida onlayn ariza (dastur: NC Uzbekistan)"
+    },
+    {
+     "en": "School and community references at a later stage; household income documents for the financial assessment",
+     "ru": "Рекомендации из школы и сообщества на следующем этапе; документы о доходах семьи для финансовой оценки",
+     "uz": "Keyinroq maktab va mahalla tavsiyalari; moliyaviy baholash uchun oila daromadi hujjatlari"
+    }
+   ],
+   "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-04",
+    "gaps": [
+     {
+      "en": "Criteria and dates are for the 2026 cycle; the next cycle's dates are not announced.",
+      "ru": "Критерии и даты относятся к циклу 2026; даты следующего цикла не объявлены.",
+      "uz": "Mezon va sanalar 2026 mavsumiga tegishli; keyingi mavsum sanalari e’lon qilinmagan."
+     }
+    ],
+    "conflicts": []
+   },
+   "sources": [
+    {
+     "url": "https://www.uz.uwc.org/apply",
+     "title": "UWC Uzbekistan — Eligibility Criteria",
+     "type": "official",
+     "used": "citizenship, age, grades, English"
+    },
+    {
+     "url": "https://apply.uwc.org/prog/nc_uzbekistan_2026/",
+     "title": "UWC application portal — NC Uzbekistan 2026",
+     "type": "official",
+     "used": "deadline, one-application rule, parent form, AI disclosure, need-based scholarships"
+    }
+   ],
+   "documents": [
+    {
+     "en": "Parent or guardian authorization form",
+     "ru": "Форма согласия родителя или опекуна",
+     "uz": "Ota-ona yoki vasiyning ruxsat shakli"
+    },
+    {
+     "en": "School and community references (requested at a later stage)",
+     "ru": "Рекомендации из школы и сообщества (запрашиваются на следующем этапе)",
+     "uz": "Maktab va mahalla tavsiyalari (keyingi bosqichda so‘raladi)"
+    },
+    {
+     "en": "Household income documents (for the financial assessment)",
+     "ru": "Документы о доходах семьи (для финансовой оценки)",
+     "uz": "Oila daromadi hujjatlari (moliyaviy baholash uchun)"
+    }
+   ]
+  },
+  {
+   "id": "nasa-space-apps",
+   "name": "NASA International Space Apps Challenge",
+   "organization": "NASA",
+   "category": "hackathon",
+   "tags": [
+    "space",
+    "tech",
+    "science"
+   ],
+   "format": "hybrid",
+   "summary": {
+    "en": "Two-day global hackathon using NASA and partner space-agency open data. Open to all ages; participants join a local event or the virtual Universal Event.",
+    "ru": "Двухдневный международный хакатон на открытых данных NASA и партнёрских космических агентств. Открыт для любого возраста; можно участвовать на местной площадке или в виртуальном Universal Event.",
+    "uz": "NASA va hamkor kosmik agentliklarning ochiq ma’lumotlari asosida ikki kunlik xalqaro xakaton. Barcha yoshlar uchun ochiq; mahalliy tadbirda yoki virtual Universal Event da qatnashiladi."
+   },
+   "officialUrl": "https://www.spaceappschallenge.org/resources/participant-faqs/",
+   "cost": {
+    "kind": "free",
+    "note": {
+     "en": "Participation is free; the organizers say not to pay anyone who asks for money.",
+     "ru": "Участие бесплатное; организаторы просят ничего не платить, если кто-то просит деньги.",
+     "uz": "Qatnashish bepul; tashkilotchilar pul so‘ragan hech kimga to‘lamaslikni aytadi."
+    }
+   },
+   "cycle": {
+    "label": "2026 challenge",
+    "status": "closed",
+    "deadline": null,
+    "deadlineText": null,
+    "eventStart": "2026-11-14",
+    "eventEnd": "2026-11-15",
+    "milestones": [],
+    "note": {
+     "en": "The 2026 challenge took place on 14–15 November 2026. Dates for 2027 are not stated on the official FAQ.",
+     "ru": "Challenge 2026 прошёл 14–15 ноября 2026. Даты 2027 года в официальном FAQ не указаны.",
+     "uz": "2026-yilgi musobaqa 14–15 noyabrda bo‘lib o‘tdi. 2027 sanalari rasmiy FAQ da aytilmagan."
+    }
+   },
+   "eligibility": {
+    "age": {
+     "note": {
+      "en": "The official FAQ welcomes participants of all ages; no minimum or maximum age is published.",
+      "ru": "В официальном FAQ приглашаются участники любого возраста; минимальный и максимальный возраст не указаны.",
+      "uz": "Rasmiy FAQ barcha yoshdagi ishtirokchilarni qabul qiladi; eng kichik yoki eng katta yosh e’lon qilinmagan."
+     }
+    },
+    "grades": null,
+    "countries": {
+     "mode": "none_stated",
+     "note": {
+      "en": "A virtual Universal Event is offered; no country restriction is stated.",
+      "ru": "Есть виртуальный Universal Event; ограничений по странам не указано.",
+      "uz": "Virtual Universal Event mavjud; davlat bo‘yicha cheklov aytilmagan."
+     }
+    },
+    "citizenship": {
+     "mode": "none_stated"
+    },
+    "checks": [
+     {
+      "id": "minors",
+      "text": {
+       "en": "Participants under 18 must be registered by a parent or guardian and stay with them during the event; Local Events may add rules",
+       "ru": "Участников младше 18 лет должен зарегистрировать родитель или опекун; на время события они должны быть рядом; местные площадки могут добавлять правила",
+       "uz": "18 yoshgacha ishtirokchilarni ota-ona yoki vasiy ro‘yxatdan o‘tkazadi va tadbir davomida yonida bo‘ladi; mahalliy tadbirlar qoida qo‘shishi mumkin"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    {
+     "en": "Create a NASA Space Apps account and register, then form or join a team",
+     "ru": "Создать аккаунт NASA Space Apps, зарегистрироваться, затем создать или найти команду",
+     "uz": "NASA Space Apps hisobini ochib ro‘yxatdan o‘tish, keyin jamoa tuzish yoki qo‘shilish"
+    },
+    {
+     "en": "Under-18s: no photo/video/voice of anyone under 18 in the project submission",
+     "ru": "Для младше 18: в материалах проекта не должно быть фото, видео или голоса людей младше 18",
+     "uz": "18 yoshgacha: loyihada 18 yoshga to‘lmaganlarning surati, videosi yoki ovozi bo‘lmasin"
+    }
+   ],
+   "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-04",
+    "gaps": [
+     {
+      "en": "2027 dates not announced on the official FAQ.",
+      "ru": "Даты 2027 года в официальном FAQ не объявлены.",
+      "uz": "2027 sanalari rasmiy FAQ da e’lon qilinmagan."
+     }
+    ],
+    "conflicts": []
+   },
+   "sources": [
+    {
+     "url": "https://www.spaceappschallenge.org/resources/participant-faqs/",
+     "title": "NASA Space Apps Challenge — Participant FAQs",
+     "type": "official",
+     "used": "dates, who can participate, under-18 rules, cost, registration"
+    }
+   ],
+   "documents": []
+  },
+  {
+   "id": "breakthrough-junior-challenge",
+   "name": "Breakthrough Junior Challenge",
+   "organization": "Breakthrough Prize Foundation",
+   "category": "competition",
+   "tags": [
+    "science",
+    "math",
+    "arts"
+   ],
+   "format": "online",
+   "summary": {
+    "en": "Global science-communication contest: explain a physics, life sciences or mathematics idea in an original video of two minutes or less.",
+    "ru": "Международный конкурс научной коммуникации: объясните идею из физики, наук о жизни или математики в оригинальном видео до двух минут.",
+    "uz": "Xalqaro ilmiy-ommabop tanlov: fizika, biologiya yoki matematikadagi bir g‘oyani ikki daqiqagacha bo‘lgan o‘z videongizda tushuntiring."
+   },
+   "officialUrl": "https://breakthroughjuniorchallenge.org/enter",
+   "cost": {
+    "kind": "unknown",
+    "note": {
+     "en": "Entry cost is not stated on the page read.",
+     "ru": "Стоимость участия на прочитанной странице не указана.",
+     "uz": "O‘qilgan sahifada qatnashish narxi aytilmagan."
+    }
+   },
+   "cycle": {
+    "label": "2026 cycle",
+    "status": "closed",
+    "deadline": "2026-09-15T23:59:00-07:00",
+    "deadlineText": "2026 submissions closed 15 Sep 2026, 11:59 pm PDT",
+    "milestones": [],
+    "note": {
+     "en": "The 2026 cycle has closed. The page does not indicate that next-cycle dates have been announced; the age rule shown is the 2026 one.",
+     "ru": "Цикл 2026 закрыт. На странице нет признаков, что даты следующего цикла объявлены; показанное правило по возрасту относится к 2026 году.",
+     "uz": "2026 mavsumi yopilgan. Sahifada keyingi mavsum sanalari e’lon qilingani ko‘rinmaydi; yosh qoidasi 2026-yilniki."
+    }
+   },
+   "eligibility": {
+    "age": {
+     "min": 13,
+     "max": 18,
+     "minAt": "2026-05-11",
+     "maxAt": "2026-10-01",
+     "at": null,
+     "note": {
+      "en": "2026 rule: 13 or older on 11 May 2026 and not yet 19 on 1 October 2026.",
+      "ru": "Правило 2026: 13 лет и старше на 11 мая 2026 и ещё нет 19 на 1 октября 2026.",
+      "uz": "2026 qoidasi: 2026-yil 11-mayda 13 yoshdan katta va 2026-yil 1-oktabrda 19 yoshga to‘lmagan."
+     }
+    },
+    "grades": null,
+    "countries": {
+     "mode": "any",
+     "note": {
+      "en": "The official page welcomes students from all over the world.",
+      "ru": "Официальная страница приветствует учеников со всего мира.",
+      "uz": "Rasmiy sahifa butun dunyo o‘quvchilarini qabul qiladi."
+     }
+    },
+    "citizenship": {
+     "mode": "none_stated"
+    },
+    "checks": [
+     {
+      "id": "english",
+      "text": {
+       "en": "Submissions are in English",
+       "ru": "Работы подаются на английском",
+       "uz": "Ishlar ingliz tilida topshiriladi"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    {
+     "en": "Original video, maximum 2:00, on a physics, life sciences or mathematics concept",
+     "ru": "Оригинальное видео до 2:00 о концепции из физики, наук о жизни или математики",
+     "uz": "Fizika, biologiya yoki matematika tushunchasi haqida ko‘pi bilan 2:00 lik o‘z videongiz"
+    },
+    {
+     "en": "Peer-review step after submission (2026 deadline: 30 Sep 2026)",
+     "ru": "Этап взаимного оценивания после подачи (в 2026 — до 30 сентября)",
+     "uz": "Topshirgandan keyin o‘zaro baholash bosqichi (2026 muddati: 30-sentabr)"
+    }
+   ],
+   "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-04",
+    "gaps": [
+     {
+      "en": "Next-cycle dates and entry cost are not stated on the page read.",
+      "ru": "Даты следующего цикла и стоимость участия на прочитанной странице не указаны.",
+      "uz": "Keyingi mavsum sanalari va narxi o‘qilgan sahifada aytilmagan."
+     }
+    ],
+    "conflicts": []
+   },
+   "sources": [
+    {
+     "url": "https://breakthroughjuniorchallenge.org/enter",
+     "title": "Breakthrough Junior Challenge — Enter",
+     "type": "official",
+     "used": "age rule, window, topics, length, language"
+    }
+   ],
+   "documents": [
+    {
+     "en": "Original video, maximum 2:00",
+     "ru": "Оригинальное видео до 2:00",
+     "uz": "Ko‘pi bilan 2:00 lik o‘z videongiz"
+    }
+   ]
+  },
+  {
+   "id": "rise-global-winners",
+   "name": "Rise (Global Winners)",
+   "organization": "Schmidt Sciences and the Rhodes Trust",
+   "category": "leadership",
+   "tags": [
+    "leadership",
+    "social_impact"
+   ],
+   "format": "online",
+   "summary": {
+    "en": "Lifelong support program for talented 15–17-year-olds (scholarships, mentoring, network). The official FAQ says there are no plans for additional application cycles.",
+    "ru": "Программа пожизненной поддержки талантливых 15–17-летних (стипендии, менторство, сообщество). В официальном FAQ сказано, что дополнительные циклы набора не планируются.",
+    "uz": "15–17 yoshli iqtidorlilar uchun umrbod qo‘llab-quvvatlash dasturi (stipendiya, ustozlik, tarmoq). Rasmiy FAQ ga ko‘ra, yangi ariza mavsumlari rejalashtirilmagan."
+   },
+   "officialUrl": "https://www.risefortheworld.org/faq",
+   "cost": {
+    "kind": "unknown",
+    "note": {
+     "en": "Not stated on the page read.",
+     "ru": "На прочитанной странице не указано.",
+     "uz": "O‘qilgan sahifada aytilmagan."
+    }
+   },
+   "cycle": {
+    "label": "No upcoming cycle",
+    "status": "closed",
+    "deadline": null,
+    "deadlineText": null,
+    "milestones": [],
+    "note": {
+     "en": "The official FAQ states there are no plans for additional cycles. It does not say when the program ends, so this record is kept so the platform does not recommend it as open.",
+     "ru": "В официальном FAQ сказано, что дополнительные циклы не планируются. Когда именно программа завершается, не указано; запись сохранена, чтобы платформа не рекомендовала её как открытую.",
+     "uz": "Rasmiy FAQ da yangi mavsumlar rejasi yo‘qligi aytilgan. Dastur qachon tugashi aytilmagan, shuning uchun platforma uni ochiq deb tavsiya qilmasligi uchun yozuv saqlangan."
+    }
+   },
+   "eligibility": {
+    "age": {
+     "min": 15,
+     "max": 17,
+     "at": null,
+     "note": {
+      "en": "The program starts at ages 15–17; the cut-off date is not stated on the FAQ.",
+      "ru": "Программа начинается с 15–17 лет; дата отсечения в FAQ не указана.",
+      "uz": "Dastur 15–17 yoshdan boshlanadi; hisoblash sanasi FAQ da aytilmagan."
+     }
+    },
+    "grades": null,
+    "countries": {
+     "mode": "none_stated"
+    },
+    "citizenship": {
+     "mode": "none_stated"
+    },
+    "checks": [
+     {
+      "id": "english",
+      "text": {
+       "en": "Some command of English",
+       "ru": "Некоторое владение английским",
+       "uz": "Ingliz tilini ma’lum darajada bilish"
+      }
+     },
+     {
+      "id": "parent",
+      "text": {
+       "en": "Parent or guardian consent",
+       "ru": "Согласие родителя или опекуна",
+       "uz": "Ota-ona yoki vasiy roziligi"
+      }
+     }
+    ]
+   },
+   "requirements": [],
+   "verification": {
+    "status": "partial",
+    "lastVerified": "2026-12-04",
+    "gaps": [
+     {
+      "en": "The FAQ does not say whether applications are currently accepted or when the program ends.",
+      "ru": "В FAQ не сказано, принимаются ли заявки сейчас и когда программа завершается.",
+      "uz": "FAQ da hozir ariza qabul qilinadimi yoki dastur qachon tugashi aytilmagan."
+     }
+    ],
+    "conflicts": []
+   },
+   "sources": [
+    {
+     "url": "https://www.risefortheworld.org/faq",
+     "title": "Rise — FAQ",
+     "type": "official",
+     "used": "ages 15–17, English, parental consent, no additional cycles"
+    }
+   ],
+   "documents": []
+  },
+  {
+   "id": "uzspace-hackathon-2026",
+   "name": "Uzspace Hackathon 2026",
+   "organization": "Uzspace (Uzbekistan), with the Latvian IT Cluster",
+   "category": "hackathon",
+   "tags": [
+    "space",
+    "tech",
+    "science"
+   ],
+   "format": "in_person",
+   "summary": {
+    "en": "24-hour hackathon in Tashkent built around satellite data, with mentors in GIS and AI. Open to schoolchildren, students and young professionals aged 16–25.",
+    "ru": "24-часовой хакатон в Ташкенте на спутниковых данных, с менторами по ГИС и ИИ. Для школьников, студентов и молодых специалистов 16–25 лет.",
+    "uz": "Toshkentda sun’iy yo‘ldosh ma’lumotlari asosida 24 soatlik xakaton, GIS va AI bo‘yicha ustozlar bilan. 16–25 yoshli o‘quvchi, talaba va yosh mutaxassislar uchun."
+   },
+   "officialUrl": "https://gov.uz/en/uzspace/news/view/245110",
+   "cost": {
+    "kind": "unknown",
+    "note": {
+     "en": "Not stated.",
+     "ru": "Не указано.",
+     "uz": "Aytilmagan."
+    }
+   },
+   "cycle": {
+    "label": "2026 hackathon (Tashkent)",
+    "status": "closed",
+    "deadline": null,
+    "deadlineText": null,
+    "eventStart": "2026-12-05",
+    "eventEnd": "2026-12-06",
+    "milestones": [],
+    "note": {
+     "en": "Event: 5–6 December 2026 at Turin Polytechnic University in Tashkent. The registration deadline is reported inconsistently (13 November in the announcement text, 25 November in another reading of the page), but both dates have passed, so registration is treated as closed.",
+     "ru": "Событие: 5–6 декабря 2026, Туринский политехнический университет в Ташкенте. Срок регистрации указан неоднозначно (13 ноября в тексте анонса, 25 ноября при другом прочтении страницы), но обе даты прошли, поэтому регистрация считается закрытой.",
+     "uz": "Tadbir: 2026-yil 5–6-dekabr, Toshkentdagi Turin politexnika universiteti. Ro‘yxatdan o‘tish muddati turlicha ko‘rsatilgan (e’lon matnida 13-noyabr, sahifaning boshqa o‘qilishida 25-noyabr), lekin ikkalasi ham o‘tgan, shuning uchun ro‘yxat yopiq deb olingan."
+    }
+   },
+   "eligibility": {
+    "age": {
+     "min": 16,
+     "max": 25,
+     "at": null,
+     "note": {
+      "en": "Ages 16–25; the cut-off date is not stated.",
+      "ru": "Возраст 16–25 лет; дата отсечения не указана.",
+      "uz": "16–25 yosh; hisoblash sanasi aytilmagan."
+     }
+    },
+    "grades": null,
+    "countries": {
+     "mode": "none_stated",
+     "note": {
+      "en": "Nationality is not stated.",
+      "ru": "Гражданство не указано.",
+      "uz": "Fuqarolik aytilmagan."
+     }
+    },
+    "citizenship": {
+     "mode": "none_stated"
+    },
+    "checks": [
+     {
+      "id": "status",
+      "text": {
+       "en": "Schoolchild, student or young professional",
+       "ru": "Школьник, студент или молодой специалист",
+       "uz": "O‘quvchi, talaba yoki yosh mutaxassis"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    {
+     "en": "Work on a real problem using satellite data within 24 hours",
+     "ru": "За 24 часа решить реальную задачу на спутниковых данных",
+     "uz": "24 soat ichida sun’iy yo‘ldosh ma’lumotlari bilan haqiqiy muammo ustida ishlash"
+    }
+   ],
+   "verification": {
+    "status": "partial",
+    "lastVerified": "2026-12-04",
+    "gaps": [
+     {
+      "en": "Team size, cost, prizes and nationality rules are not stated.",
+      "ru": "Размер команды, стоимость, призы и правила о гражданстве не указаны.",
+      "uz": "Jamoa hajmi, narx, sovrinlar va fuqarolik qoidalari aytilmagan."
+     }
+    ],
+    "conflicts": [
+     {
+      "en": "Registration deadline reported as 13 November in one reading and 25 November in another; both have passed.",
+      "ru": "Срок регистрации указан как 13 ноября в одном прочтении и 25 ноября в другом; обе даты прошли.",
+      "uz": "Ro‘yxatdan o‘tish muddati bir o‘qishda 13-noyabr, boshqasida 25-noyabr; ikkalasi ham o‘tgan."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://gov.uz/en/uzspace/news/view/245110",
+     "title": "Uzspace Hackathon: Registration is open (gov.uz)",
+     "type": "official",
+     "used": "dates, location, ages 16–25, who can participate"
+    }
+   ],
+   "documents": []
+  },
+  {
+   "id": "cosmo-hacks-2026",
+   "name": "Cosmo Hacks 2026",
+   "organization": "Cosmo Hacks",
+   "category": "hackathon",
+   "tags": [
+    "tech",
+    "social_impact"
+   ],
+   "format": "online",
+   "summary": {
+    "en": "Free online hackathon for students aged 13 and up, theme “Tech for Student & Community Life”. Middle & high school (13–18) and college divisions are judged separately.",
+    "ru": "Бесплатный онлайн-хакатон с 13 лет, тема «Tech for Student & Community Life». Школьная лига (13–18) и студенческая оцениваются отдельно."
+   },
+   "officialUrl": "https://www.cosmohacks.com/",
+   "cost": {
+    "kind": "free",
+    "note": {
+     "en": "Free to enter.",
+     "ru": "Участие бесплатное."
+    }
+   },
+   "cycle": {
+    "label": "19 Dec 2026 – 18 Jan 2027",
+    "status": "open",
+    "deadline": "2027-01-18T16:00:00-06:00",
+    "deadlineText": "Submit by 18 Jan 2027, 4:00 pm CST",
+    "eventStart": "2026-12-19",
+    "eventEnd": "2027-01-18",
+    "milestones": [
+     {
+      "label": {
+       "en": "Winners announced",
+       "ru": "Объявление победителей"
+      },
+      "date": "2027-01-23T10:00:00-06:00"
+     }
+    ]
+   },
+   "eligibility": {
+    "age": {
+     "min": 13,
+     "max": 18,
+     "at": null,
+     "note": {
+      "en": "Middle & high school division: ages 13–18.",
+      "ru": "Школьная лига: 13–18 лет."
+     }
+    },
+    "grades": null,
+    "countries": {
+     "mode": "none_stated",
+     "note": {
+      "en": "Online; set your country on Devpost to be prize-eligible.",
+      "ru": "Онлайн; чтобы претендовать на приз, укажите страну в Devpost."
+     }
+    },
+    "citizenship": {
+     "mode": "none_stated"
+    },
+    "checks": [
+     {
+      "id": "team",
+      "text": {
+       "en": "Individual or a team of up to four",
+       "ru": "Индивидуально или в команде до четырёх",
+       "uz": "Yakka yoki to‘rt kishigacha jamoa"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    {
+     "en": "Public GitHub repository and a 2–3 minute demo video, built during the event",
+     "ru": "Открытый репозиторий GitHub и демо-видео 2–3 минуты; проект делается во время хакатона"
+    },
+    {
+     "en": "Explain in the video and submission how you used AI",
+     "ru": "Расскажите в видео и в заявке, как вы использовали ИИ"
+    },
+    {
+     "en": "Register on Devpost and join the Discord",
+     "ru": "Зарегистрируйтесь на Devpost и вступите в Discord"
+    }
+   ],
+   "verification": {
+    "status": "verified",
+    "lastVerified": "2026-12-28",
+    "gaps": [],
+    "conflicts": [
+     {
+      "en": "Third-party listings show 18–21 December; the official site says 19 December – 18 January.",
+      "ru": "Сторонние площадки пишут 18–21 декабря; на официальном сайте 19 декабря – 18 января."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.cosmohacks.com/",
+     "title": "Cosmo Hacks 2026 — official site",
+     "type": "official",
+     "used": "dates, divisions, rules, prizes"
+    }
+   ],
+   "documents": [],
+   "prize": "$1,700 cash pool"
+  }
+ ]
 }

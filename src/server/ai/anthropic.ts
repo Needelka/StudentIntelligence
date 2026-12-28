@@ -17,6 +17,7 @@ export class AiError extends Error {
 
 export type ContentBlock =
   | { type: "text"; text: string }
+  | { type: "image"; media_type: string; data: string }
   | { type: "tool_use"; id: string; name: string; input: Record<string, unknown> }
   | { type: "tool_result"; tool_use_id: string; content: string; is_error?: boolean };
 
@@ -41,11 +42,11 @@ const MODEL_NAME = () => (config.ai.provider === "groq" ? "GROQ_MODEL" : "ANTHRO
       functions translate in both directions so the advisor's tool loop does not care who answers. ── */
 interface GroqMessage {
   role: "system" | "user" | "assistant" | "tool";
-  content?: string | null;
+  content?: string | null | ({ type: "text"; text: string } | { type: "image_url"; image_url: { url: string } })[];
   tool_calls?: { id: string; type: "function"; function: { name: string; arguments: string } }[];
   tool_call_id?: string;
 }
-function toGroq(p: { model: string; max_tokens: number; system: string; messages: ApiMessage[]; tools?: ToolDef[] }) {
+function toGroq(p: { model: string; max_tokens: number; system: string; messages: ApiMessage[]; tools?: ToolDef[]; json?: boolean }) {
   const messages: GroqMessage[] = [{ role: "system", content: p.system }];
   for (const m of p.messages) {
     if (typeof m.content === "string") {
@@ -60,6 +61,13 @@ function toGroq(p: { model: string; max_tokens: number; system: string; messages
         content: text || null,
         ...(calls.length ? { tool_calls: calls.map((c) => ({ id: c.id, type: "function" as const, function: { name: c.name, arguments: JSON.stringify(c.input) } })) } : {}),
       });
+    } else if (m.content.some((b) => b.type === "image")) {
+      messages.push({
+        role: "user",
+        content: m.content.flatMap((b): Extract<GroqMessage["content"], unknown[]> =>
+          b.type === "image" ? [{ type: "image_url" as const, image_url: { url: `data:${b.media_type};base64,${b.data}` } }] : b.type === "text" ? [{ type: "text" as const, text: b.text }] : [],
+        ),
+      });
     } else {
       for (const b of m.content) {
         if (b.type === "tool_result") messages.push({ role: "tool", tool_call_id: b.tool_use_id, content: b.content });
@@ -72,6 +80,7 @@ function toGroq(p: { model: string; max_tokens: number; system: string; messages
     max_tokens: p.max_tokens,
     ...(p.model.includes("gpt-oss") ? { reasoning_effort: "low" } : {}),
     messages,
+    ...(p.json ? { response_format: { type: "json_object" } } : {}),
     ...(p.tools?.length ? { tools: p.tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema } })), tool_choice: "auto" } : {}),
   };
 }
@@ -111,8 +120,19 @@ async function findReplacement(current: string): Promise<string> {
 async function post(body: unknown, attempt = 0): Promise<ApiResponse> {
   if (!aiConfigured()) throw new AiNotConfigured();
   const groq = config.ai.provider === "groq";
-  const model = (groq && replacement) || config.ai.model;
+  const asked = (body as { model: string }).model;
+  const model = (groq && asked === config.ai.model && replacement) || asked;
   if (groq) body = { ...(body as object), model };
+  else {
+    // Anthropic wants images wrapped in a "source" object and has no JSON switch.
+    const { json: _json, messages, ...rest } = body as { json?: boolean; messages: ApiMessage[] };
+    body = {
+      ...rest,
+      messages: messages.map((m) =>
+        typeof m.content === "string" ? m : { ...m, content: m.content.map((b) => (b.type === "image" ? { type: "image", source: { type: "base64", media_type: b.media_type, data: b.data } } : b)) },
+      ),
+    };
+  }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), config.ai.timeoutMs);
   try {
@@ -132,7 +152,7 @@ async function post(body: unknown, attempt = 0): Promise<ApiResponse> {
       } catch {
         /* non-JSON error body */
       }
-      if (groq && !replacement && isGone(res.status, detail)) {
+      if (groq && !replacement && model === config.ai.model && isGone(res.status, detail)) {
         replacement = await findReplacement(model);
         console.warn(`[ai] model "${model}" is unavailable, switching to "${replacement}". Update GROQ_MODEL.`);
         return post(body, attempt);
@@ -173,15 +193,18 @@ export interface CreateParams {
   messages: ApiMessage[];
   tools?: ToolDef[];
   maxTokens?: number;
+  model?: string;
+  json?: boolean;
 }
 
 export function createMessage(p: CreateParams) {
   return post({
-    model: config.ai.model,
+    model: p.model ?? config.ai.model,
     max_tokens: p.maxTokens ?? 1500,
     system: p.system,
     messages: p.messages,
     ...(p.tools?.length ? { tools: p.tools } : {}),
+    ...(p.json ? { json: true } : {}),
   });
 }
 

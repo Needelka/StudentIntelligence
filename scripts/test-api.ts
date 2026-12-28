@@ -101,8 +101,8 @@ async function phaseA() {
     const byId = Object.fromEntries(all.json.items.map((i: any) => [i.opportunity.id, i]));
     ok(byId["yygs-2027"].eligibility.verdict === "meets_published", "YYGS: student aged 17 on the cut-off date meets published rules", byId["yygs-2027"].eligibility);
     ok(byId["flex-uzbekistan"].eligibility.verdict === "cannot_verify", "FLEX unpublished age rule → cannot_verify");
-    ok(byId["cosmo-hacks-2026"].eligibility.verdict === "cannot_verify", "unverified record capped at cannot_verify");
-    ok(byId["cosmo-hacks-2026"].opportunity.officialUrl === null, "CosmoHack has no invented official URL");
+    ok(byId["cosmo-hacks-2026"].opportunity.officialUrl === "https://www.cosmohacks.com/", "CosmoHack links to the official site");
+    ok(byId["cosmo-hacks-2026"].opportunity.sources.every((s: any) => s.type === "official"), "CosmoHack facts come from the official source");
     ok(byId["conrad-challenge-2027"].eligibility.availability === "closed", "closed cycle detected");
     ok(all.json.items.every((i: any) => i.opportunity.sources.length > 0), "every record keeps sources");
 
@@ -114,6 +114,7 @@ async function phaseA() {
     ok((await c.req("PUT", "/saved/yygs-2027")).json.ids.includes("yygs-2027"), "save");
     ok((await c.req("GET", "/opportunities?saved=1")).json.items.length === 1, "saved filter");
     ok((await c.req("PUT", "/saved/nope")).status === 404, "saving unknown id → 404");
+    ok((await c.req("POST", "/interview", { turns: [] })).status === 503, "interview without a key says AI is not configured");
 
     const nm = await c.req("GET", "/next-move");
     ok(nm.status === 200 && nm.json.items.length > 0 && nm.json.ai.configured === false, "next move works without AI", nm.json.ai);
@@ -325,6 +326,49 @@ async function phaseD() {
   }
 }
 
+async function phaseFiles() {
+  console.log("Phase F — Ustoz interview and attached files");
+  const seen: any[] = [];
+  const stub = createServer((req, res) => {
+    let raw = "";
+    req.on("data", (d) => (raw += d));
+    req.on("end", () => {
+      const body = JSON.parse(raw);
+      seen.push(body);
+      const picture = Array.isArray(body.messages.at(-1).content);
+      const done = JSON.stringify(body.messages).includes("finish now");
+      const content = picture
+        ? "A certificate reading ROBOTICS 2026"
+        : JSON.stringify(done ? { say: "Thanks", done: true, summary: "tech: knows HTML", goals: "build a site", skills: ["Python", "made-up"] } : { say: "What exactly?", options: ["HTML", "CSS"], multi: true });
+      res.setHeader("content-type", "application/json");
+      res.end(JSON.stringify({ choices: [{ message: { content } }] }));
+    });
+  });
+  await new Promise<void>((r) => stub.listen(3298, r));
+  const child = await boot(3205, { GROQ_API_KEY: "gsk-test", GROQ_BASE_URL: "http://localhost:3298" });
+  try {
+    const c = new Client("http://localhost:3205");
+    await c.req("POST", "/session/guest");
+    await c.req("PUT", "/profile", { displayName: "T", birthDate: "2010-03-14", country: "UZ", grade: 10, interests: ["tech"], onboarded: true });
+    const file = (name: string, text: string) => ({ name, data: Buffer.from(text).toString("base64") });
+    const a = await c.req("POST", "/interview", { turns: [{ from: "bot", text: "Level?" }, { from: "me", text: "Basics" }], files: [file("page.html", "<h1>My page</h1>")] });
+    ok(a.status === 200 && a.json.multi === true && a.json.options.length === 2 && a.json.attached.includes("<h1>My page</h1>"), "interview asks a follow-up and reads the file", a);
+    ok(JSON.stringify(seen.at(-1)).includes("<h1>My page</h1>") && seen.at(-1).response_format?.type === "json_object", "file text reaches the model, JSON requested");
+    const pic = await c.req("POST", "/interview", { turns: [], files: [file("cert.png", "not-really-a-png")] });
+    ok(pic.status === 200 && pic.json.attached.includes("ROBOTICS 2026") && seen.at(-2).model === "qwen/qwen3.8-27b", "pictures are read by the vision model", pic);
+    ok((await c.req("POST", "/interview", { turns: [], files: [file("x.exe", "MZ")] })).status === 415, "unsupported file type is refused");
+    ok((await c.req("POST", "/interview", { turns: [], files: [file("broken.pdf", "nope")] })).status === 415, "unreadable PDF is refused, not guessed");
+    const end = await c.req("POST", "/interview", { turns: [{ from: "me", text: "finish now" }] });
+    const p = (await c.req("GET", "/profile")).json.profile;
+    ok(end.json.done === true && p.skills.includes("Python") && !p.skills.includes("made-up") && p.currentProjects === "tech: knows HTML", "a finished interview saves only known skills", p);
+    const chat = await c.req("POST", "/advisor/chat", { message: "", files: [file("notes.txt", "chapter one")] });
+    ok(chat.status === 200 && chat.json.user.content.includes("[[file:notes.txt]]\nchapter one"), "chat accepts a file without a message", chat);
+  } finally {
+    child.kill();
+    stub.close();
+  }
+}
+
 async function phaseCheck() {
   const child = await boot(3377, {});
   try {
@@ -374,7 +418,7 @@ async function phaseCatalog() {
     ok(items.length >= 150, "at least 150 events", items.length);
     ok(new Set(items.map((i) => i.opportunity.field)).size >= 15, "many different fields");
     ok(items.every((i) => i.opportunity.sources.length && i.opportunity.field), "every event has a source and a field");
-    ok(items.filter((i) => i.opportunity.verification.status === "listed").every((i) => !i.opportunity.cycle.deadline && i.eligibility.verdict === "cannot_verify"), "link-only records claim no dates or eligibility");
+    ok(items.filter((i) => i.opportunity.verification.status === "listed").every((i) => (!i.opportunity.cycle.deadline || !!i.opportunity.info?.source) && i.eligibility.verdict === "cannot_verify"), "link-only records claim dates only with a source, and no eligibility");
   } finally {
     child.kill();
   }
@@ -385,5 +429,6 @@ await phaseCheck();
 await phaseB();
 await phaseD();
 await phaseCatalog();
+await phaseFiles();
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

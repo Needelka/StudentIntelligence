@@ -5,7 +5,7 @@ import { ErrorNote, Icon, LoadingBlock } from "../components/ui";
 import { Mark } from "../x/brand";
 import { useI18n } from "../i18n";
 import { Pick } from "../x/Pick";
-import { prizeOf, todo } from "../x/facts";
+import { Facts } from "../x/Facts";
 import { usePlan } from "../x/usePlan";
 import { cx } from "../lib";
 import { deadlineTime, matches, usable, useEvents } from "../useEvents";
@@ -16,7 +16,7 @@ const fieldOf = (i: OpportunityListItem) => i.opportunity.field ?? "social";
 const soon = (i: OpportunityListItem) => i.daysLeft != null && i.daysLeft >= 0;
 
 export function Explore() {
-  const { t, date, lang } = useI18n();
+  const { t } = useI18n();
   const [sp] = useSearchParams();
   const nav = useNavigate();
   const { list, all, toggle } = useEvents();
@@ -85,15 +85,8 @@ export function Explore() {
                   <small>
                     {o.organization} · {t(`field.${fieldOf(i)}`)}
                   </small>
-                  <p>
-                    {prizeOf(i) && <b>{t("u.prize", { v: prizeOf(i)! })} · </b>}
-                    {todo(o, t, lang)}
-                  </p>
                 </div>
-                <dl>
-                  <dt>{t("iv2.deadline")}</dt>
-                  <dd>{o.cycle.deadline ? date(o.cycle.deadline.slice(0, 10), { day: "numeric", month: "short" }) : t("sr.datesOnSite")}</dd>
-                </dl>
+                <Facts item={i} />
                 <div className="x-acts">
                   <button type="button" className={cx("x-btn", "sm", plan.inPlan(i) && "done")} disabled={plan.busy} onClick={() => (plan.inPlan(i) ? nav("/plan") : void plan.add(i))}>
                     {t(plan.inPlan(i) ? "sr.mine" : "iv2.add")}

@@ -31,6 +31,7 @@ export const config = {
           provider,
           apiKey: groqKey,
           model: (process.env.GROQ_MODEL || "openai/gpt-oss-120b").trim(),
+          visionModel: (process.env.GROQ_VISION_MODEL || "qwen/qwen3.8-27b").trim(),
           baseUrl: (process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/$/, ""),
           timeoutMs: Number(process.env.AI_TIMEOUT_MS ?? 60_000),
         }
@@ -38,6 +39,7 @@ export const config = {
           provider,
           apiKey: anthKey,
           model: (process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5").trim(),
+          visionModel: (process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5").trim(),
           baseUrl: (process.env.ANTHROPIC_BASE_URL ?? "https://api.anthropic.com").replace(/\/$/, ""),
           timeoutMs: Number(process.env.AI_TIMEOUT_MS ?? 60_000),
         };

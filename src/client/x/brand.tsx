@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { BrandMark } from "../components/ui";
 import type { OpportunityListItem } from "../../shared/schema";
 
 /** Brand marks (Simple Icons), served from /public/logos. */
@@ -20,14 +22,20 @@ export function brandOf(i: OpportunityListItem): string | null {
   return BRANDS.find(([re]) => re.test(hay))?.[1] ?? null;
 }
 
-/** A square tile: the platform's mark, or the organiser's initials. */
+/** A square tile: the platform's mark, else the icon of the organiser's own site, else our field-neutral star. */
 export function Mark({ item }: { item: OpportunityListItem }) {
   const brand = brandOf(item);
-  const words = item.opportunity.organization.replace(/[^\p{L}\p{N} ]/gu, " ").split(/\s+/).filter(Boolean);
-  const initials = (words.length > 1 ? words[0]![0]! + words[1]![0]! : (words[0] ?? "?").slice(0, 2)).toUpperCase();
+  const [failed, setFailed] = useState(false);
+  const icon = !brand && !failed && item.opportunity.officialUrl ? `/api/logo/${item.opportunity.id}` : null;
   return (
-    <span className={brand ? "x-mark logo" : "x-mark"} aria-hidden>
-      {brand ? <Logo id={brand} size={30} /> : initials}
+    <span className={brand || icon ? "x-mark logo" : "x-mark"} aria-hidden>
+      {brand ? (
+        <Logo id={brand} size={30} />
+      ) : icon ? (
+        <img className="x-logo" src={icon} width={32} height={32} alt="" loading="lazy" draggable={false} onError={() => setFailed(true)} />
+      ) : (
+        <BrandMark />
+      )}
     </span>
   );
 }

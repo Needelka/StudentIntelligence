@@ -111,7 +111,7 @@ export function Advice() {
             <dl>
               <div>
                 <dt>{t("u.prizeH")}</dt>
-                <dd>{prizeOf(item) ?? t("u.onSite")}</dd>
+                <dd>{prizeOf(item, lang) ?? t("u.onSite")}</dd>
               </div>
               <div>
                 <dt>{t("iv2.deadline")}</dt>
@@ -199,7 +199,7 @@ export function Advice() {
                     <Mark item={i} />
                     <span>
                       <b>{i.opportunity.name}</b>
-                      <small>{prizeOf(i) ?? i.opportunity.organization}</small>
+                      <small>{prizeOf(i, lang) ?? i.opportunity.organization}</small>
                     </span>
                   </button>
                 </li>

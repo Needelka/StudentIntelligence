@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import path from "node:path";
 import { config } from "./config";
 import { opportunityFileSchema, type Field, type Opportunity } from "../shared/schema";
 import { catalog } from "./catalog";
@@ -61,6 +62,24 @@ const fieldOf = (o: Opportunity): Field =>
 
 const nameKey = (s: string) => s.toLowerCase().replace(/\b20\d\d\b|\(.*?\)|[^a-zа-я0-9]+/g, "");
 
+type Fact = NonNullable<Opportunity["info"]> & { eventStart?: string; eventEnd?: string; deadline?: string; deadlineText?: string; format?: Opportunity["format"] };
+let facts: Record<string, Fact> | null = null;
+
+/** data/facts.json: dates, places and prizes read by hand, keyed by record id or (for the link catalogue) by name. */
+function withFacts(o: Opportunity): Opportunity {
+  facts ??= JSON.parse(readFileSync(path.join(config.root, "data", "facts.json"), "utf8")) as Record<string, Fact>;
+  const f = facts[o.id] ?? facts[o.name];
+  if (!f) return o;
+  const { eventStart, eventEnd, deadline, deadlineText, format, ...info } = f;
+  const listed = o.verification.status === "listed";
+  return {
+    ...o,
+    info,
+    format: listed && format ? format : o.format,
+    cycle: listed ? { ...o.cycle, eventStart, eventEnd, deadline: deadline ?? o.cycle.deadline, deadlineText: deadlineText ?? o.cycle.deadlineText, status: deadline ? "open" : o.cycle.status } : o.cycle,
+  };
+}
+
 /** Hand-checked records first, then the link catalog, then the live feeds. Duplicates by name are dropped. */
 export function allOpportunities(): Opportunity[] {
   const seen = new Set<string>();
@@ -71,7 +90,7 @@ export function allOpportunities(): Opportunity[] {
     const k = nameKey(o.name) || o.id;
     if (seen.has(k) || seen.has(o.id)) continue;
     seen.add(k).add(o.id);
-    out.push(o);
+    out.push(withFacts(o));
   }
   return out;
 }

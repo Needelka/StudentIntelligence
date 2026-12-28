@@ -13,4 +13,7 @@ export function todo(o: Opportunity, t: (k: string) => string, lang: Lang): stri
   return o.summary[lang] ?? o.summary.en;
 }
 
-export const prizeOf = (i: OpportunityListItem) => i.opportunity.prize ?? null;
+export const prizeOf = (i: OpportunityListItem, lang: Lang = "en") => {
+  const p = i.opportunity.info?.prize;
+  return (p ? (p[lang] ?? p.en) : i.opportunity.prize) ?? null;
+};
