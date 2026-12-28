@@ -12,6 +12,7 @@ import type {
   ChatMessage,
   DocItem,
   Essay,
+  Feedback,
   EssayFeedback,
   EssayVersion,
   Goal,
@@ -130,6 +131,14 @@ CREATE TABLE IF NOT EXISTS chat_messages (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_chat_user ON chat_messages(user_id, id);
+CREATE TABLE IF NOT EXISTS feedback (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  opportunity_id TEXT NOT NULL,
+  good INTEGER NOT NULL,
+  reasons TEXT NOT NULL DEFAULT '[]',
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, opportunity_id)
+);
 `);
 
 /* ───────────── helpers ───────────── */
@@ -673,3 +682,11 @@ export function addMessage(userId: string, role: "user" | "assistant", content: 
   return toMessage(get("SELECT * FROM chat_messages WHERE id = ?", id)!);
 }
 export const clearMessages = (userId: string) => run("DELETE FROM chat_messages WHERE user_id = ?", userId);
+
+/* ───────────── feedback on suggestions ───────────── */
+
+export const listFeedback = (userId: string): Feedback[] =>
+  all("SELECT * FROM feedback WHERE user_id = ? ORDER BY created_at", userId).map((r) => ({ opportunityId: r.opportunity_id, good: !!r.good, reasons: json(r.reasons, []) }));
+export const saveFeedbackFor = (userId: string, f: Feedback) =>
+  void run("INSERT OR REPLACE INTO feedback (user_id, opportunity_id, good, reasons, created_at) VALUES (?,?,?,?,?)", userId, f.opportunityId, f.good ? 1 : 0, JSON.stringify(f.reasons), iso());
+export const clearFeedback = (userId: string) => void run("DELETE FROM feedback WHERE user_id = ?", userId);

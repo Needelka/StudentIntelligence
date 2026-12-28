@@ -51,6 +51,7 @@ interface Raw {
   status: "open" | "upcoming";
   platform: string;
   audience?: Opportunity["audience"];
+  prize?: string;
   en: string;
   ru: string;
   uz: string;
@@ -68,6 +69,7 @@ function record(r: Raw): Opportunity | null {
     audience: r.audience,
     summary: { en: r.en, ru: r.ru, uz: r.uz },
     officialUrl: r.url,
+    prize: r.prize,
     cost: { kind: "unknown", note: { en: "See the event page.", ru: "Смотрите на странице события.", uz: "Tadbir sahifasiga qarang." } },
     cycle: { label: r.platform, status: r.status, deadline: r.deadline ? stamp(r.deadline) : null, deadlineText: r.deadlineText, milestones: [] },
     eligibility: { age: null, grades: null, countries: { mode: "none_stated" }, citizenship: { mode: "none_stated" }, checks: [] },
@@ -88,6 +90,13 @@ export function endOfPeriod(text: string): Date | null {
   const mi = m ? MONTHS.indexOf(m.toLowerCase()) : -1;
   if (!year || !d || mi < 0) return null;
   return new Date(Date.UTC(Number(year), mi, Number(d), 23, 59));
+}
+
+/** Devpost sends the amount as HTML, e.g. `$<span data-currency-value>25,000</span>`. Zero means no money prize. */
+export function prizeText(raw: unknown): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  const text = raw.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+  return /[1-9]/.test(text) && text.length <= 40 ? text : undefined;
 }
 
 async function devpost(): Promise<Opportunity[]> {
@@ -115,6 +124,7 @@ async function devpost(): Promise<Opportunity[]> {
         status: h.open_state === "upcoming" ? "upcoming" : "open",
         platform: "Devpost",
         audience: { min: 13, ...(online ? {} : { place: where }) },
+        prize: prizeText(h.prize_amount),
         en: `Hackathon on Devpost. ${where}${themes ? `. Themes: ${themes}` : ""}.`,
         ru: `Хакатон на Devpost. ${where}${themes ? `. Темы: ${themes}` : ""}.`,
         uz: `Devpostdagi xakaton. ${where}${themes ? `. Mavzular: ${themes}` : ""}.`,

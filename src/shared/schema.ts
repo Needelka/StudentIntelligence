@@ -104,6 +104,8 @@ export const opportunitySchema = z.object({
   format: z.enum(["online", "in_person", "hybrid", "unknown"]),
   summary: localized,
   officialUrl: z.string().url().nullable(),
+  /** prize as published by the organiser or its platform; absent when not published */
+  prize: z.string().max(80).optional(),
   cost: z.object({
     kind: z.enum(["free", "paid", "paid_with_aid", "unknown"]),
     note: localized,
@@ -388,4 +390,14 @@ export interface LockCheck {
   unpublished: number;
   locked: number;
   open: { id: string; short: string; url: string; deadline: string | null }[];
+}
+
+/** What the student thought of a suggestion; used to reorder the next ones. */
+export const REASONS = ["interesting", "level", "prize", "hard", "boring", "dates", "far"] as const;
+export type Reason = (typeof REASONS)[number];
+export const feedbackSchema = z.object({ good: z.boolean(), reasons: z.array(z.enum(REASONS)).max(REASONS.length).default([]) });
+export interface Feedback {
+  opportunityId: string;
+  good: boolean;
+  reasons: Reason[];
 }

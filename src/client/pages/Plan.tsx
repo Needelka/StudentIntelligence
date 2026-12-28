@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { APPLICATION_STATUSES, type ApplicationRecord, type ApplicationStatus, type OpportunityListItem } from "../../shared/schema";
 import { ConfirmModal, Empty, ErrorNote, Icon, LoadingBlock, Spinner, Stamp, useToast } from "../components/ui";
+import { Pick } from "../x/Pick";
+import { DateField } from "../x/Dates";
 import { useI18n } from "../i18n";
 import { ApiError, cx, del, get, patch, post, useAsync } from "../lib";
 
@@ -30,7 +32,6 @@ export function Plan() {
       <div className="page-head">
         <p className="eyebrow">{t("nav.plan")}</p>
         <h1 className="h1">{t("pl.h")}</h1>
-        <p className="lede">{t("pl.lede")}</p>
       </div>
 
       {apps.loading && !apps.data && <LoadingBlock rows={4} />}
@@ -100,11 +101,7 @@ function AppItem({ a, item, run, onRemove }: { a: ApplicationRecord; item?: Oppo
           </div>
         </div>
         <div className="row">
-          <select className="select" style={{ width: "auto", minHeight: 34 }} value={a.status} aria-label={t("pl.status")} onChange={(e) => run(() => patch(`/applications/${a.id}`, { status: e.target.value }))}>
-            {APPLICATION_STATUSES.map((s) => (
-              <option key={s} value={s}>{t(`status.${s}`)}</option>
-            ))}
-          </select>
+          <Pick value={a.status} label={t("pl.status")} options={APPLICATION_STATUSES.map((s) => ({ v: s, label: t(`status.${s}`) }))} onChange={(v) => run(() => patch(`/applications/${a.id}`, { status: v }))} />
           <button className="btn btn-icon btn-ghost" aria-label={t("common.delete")} onClick={onRemove}>
             <Icon name="trash" size={15} />
           </button>
@@ -154,7 +151,7 @@ function AppItem({ a, item, run, onRemove }: { a: ApplicationRecord; item?: Oppo
             }}
           >
             <input className="input" value={task} maxLength={160} placeholder={t("pl.task.ph")} aria-label={t("pl.task.ph")} onChange={(e) => setTask(e.target.value)} />
-            <input type="date" className="input" style={{ maxWidth: 150, flex: "none" }} value={taskDue} onChange={(e) => setTaskDue(e.target.value)} aria-label={t("g.goals.date")} />
+            <DateField value={taskDue} onChange={setTaskDue} label={t("g.goals.date")} />
             <button className="btn btn-sm" disabled={!task.trim()}>{t("common.add")}</button>
           </form>
         </div>
@@ -187,11 +184,11 @@ function AppItem({ a, item, run, onRemove }: { a: ApplicationRecord; item?: Oppo
           </form>
 
           <div className="stack" style={{ marginTop: 22 }}>
-            <label className="field">
+            <div className="field">
               <span className="label">{t("d.deadline")}</span>
-              <input type="date" className="input" value={a.deadline ?? ""} onChange={(e) => run(() => patch(`/applications/${a.id}`, { deadline: e.target.value || null }))} />
+              <DateField value={a.deadline ?? ""} label={t("d.deadline")} onChange={(v) => run(() => patch(`/applications/${a.id}`, { deadline: v || null }))} />
               <span className="hint">{o?.cycle.deadlineText ? `${t("pl.official")}: ${o.cycle.deadlineText}` : t("pl.noOfficial")}</span>
-            </label>
+            </div>
             <label className="field">
               <span className="label">{t("pl.notes")}</span>
               <textarea className="textarea" rows={3} maxLength={2000} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== a.notes && run(() => patch(`/applications/${a.id}`, { notes }))} />

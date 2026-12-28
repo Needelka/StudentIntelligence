@@ -138,7 +138,7 @@ export function Section({ label, children, id }: { n?: string; label: ReactNode;
 }
 
 export function Spinner() {
-  return <span className="spinner" role="status" aria-label="loading" />;
+  return <span className="x-wait" role="status" aria-label="loading">…</span>;
 }
 
 export function LoadingBlock({ rows = 3 }: { rows?: number }) {
@@ -184,11 +184,11 @@ export function ErrorNote({ error, retry }: { error: ApiError | Error | string; 
 
 export function Field({ label, hint, error, children, className }: { label: string; hint?: string; error?: string | null; children: ReactNode; className?: string }) {
   return (
-    <label className={cx("field", className)}>
+    <div className={cx("field", className)} role="group" aria-label={label}>
       <span className="label">{label}</span>
       {children}
       {error ? <span className="err">{error}</span> : hint ? <span className="hint">{hint}</span> : null}
-    </label>
+    </div>
   );
 }
 

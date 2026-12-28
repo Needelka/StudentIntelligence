@@ -8,6 +8,7 @@ import { useI18n } from "../i18n";
 import { get, useAsync } from "../lib";
 import { useSession } from "../session";
 import { Logo } from "../x/brand";
+import { HeroLines } from "../x/HeroLines";
 import { useLine, useSeen } from "../landing/hooks";
 import { Lock } from "../landing/Lock";
 import { Demo } from "../landing/Demo";
@@ -407,17 +408,8 @@ export function Welcome() {
       <LandNav />
       <main>
         <section className="hx" id="top">
+          <HeroLines target="#tour" />
           <div className="hr">
-            <svg className="hr-lines" viewBox="0 0 1920 780" preserveAspectRatio="none" aria-hidden>
-              {["", "translate(1920 0) scale(-1 1)"].map((mirror) => (
-                <g key={mirror} transform={mirror}>
-                  <path d="M0 50C190 230 386 420 386 790" />
-                  <path d="M0 165C170 300 378 455 377 790" />
-                  <path d="M0 255C140 355 372 515 370 790" />
-                  <path d="M0 380C120 460 368 575 369 790" />
-                </g>
-              ))}
-            </svg>
             <p className="hr-pill">
               <span aria-hidden>
                 {["lichess", "devpost", "codeforces", "python", "nasa"].map((l) => (

@@ -100,7 +100,6 @@ export function Advisor() {
       <div className="page-head">
         <p className="eyebrow">{t("nav.advisor")}</p>
         <h1 className="h1">{t("adv.h")}</h1>
-        <p className="lede">{t("adv.lede")}</p>
       </div>
 
       <div className="sr-chat">
@@ -218,7 +217,7 @@ export function Advisor() {
               </button>
             </div>
             <div className="row between" style={{ marginTop: 8 }}>
-              <p className="hint">{t("adv.disclaimer")}</p>
+              <p className="hint">{t("u.check")}</p>
               {messages.length > 0 && (
                 <button type="button" className="btn btn-sm btn-quiet" onClick={() => setConfirmClear(true)}>
                   {t("adv.clear")}

@@ -31,7 +31,7 @@ const part = (t: number, a: number, b: number) => ease(Math.min(1, Math.max(0, (
 const scrollAt = (ms: number) => 0.55 * part(ms, 1200, 2050) + 0.45 * part(ms, 2300, 3150);
 const TABS = ["t1", "t2", "t4"] as const;
 const CAPS = [1, 2, 4];
-const SIDE = ["nav.overview", "nav.advisor", "nav.opportunities", "nav.growth", "nav.plan"];
+const SIDE = ["u.home", "u.advice", "sr.allTab", "db.grow", "sr.mine"];
 const SIDE_ON = [0, 2, 4];
 
 /** A 21 second scripted tour of the real UI: three stages of 7 s, a moving cursor, a timeline underneath. */
@@ -256,8 +256,8 @@ export function Demo() {
                 <div data-f="fgrade">
                   <p className="dm-l">{t("z.d.grade")}</p>
                   <div className="dm-row" data-t="grade">
-                    {[9, 10, 11, 12].map((g) => (
-                      <span key={g} className={"dm-chip" + (g === 10 && k >= 1 ? " on" : "")}>
+                    {[5, 6, 7, 8].map((g) => (
+                      <span key={g} className={"dm-chip" + (g === 6 && k >= 1 ? " on" : "")}>
                         {g}
                       </span>
                     ))}

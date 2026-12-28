@@ -6,7 +6,6 @@ import type { Profile } from "../../shared/schema";
 import { BrandMark, ErrorNote, Spinner } from "../components/ui";
 import { useI18n } from "../i18n";
 import { put } from "../lib";
-import { START_KEY } from "./Explore";
 import { useProfile, useSession } from "../session";
 
 type Q = { id: string; text: string; quick: string[] };
@@ -79,12 +78,7 @@ export function Ustoz() {
         currentProjects: [study, ...Object.entries(levels).map(([k, v]) => `${k}: ${v}`), ...extra].filter(Boolean).join("\n").slice(0, 800),
       });
       setProfile(r.profile);
-      try {
-        sessionStorage.removeItem(START_KEY);
-      } catch {
-        /* nothing to clear */
-      }
-      nav("/");
+      nav("/advice");
     } catch (e) {
       setError(e as Error);
       setBusy(false);

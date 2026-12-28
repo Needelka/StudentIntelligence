@@ -8,6 +8,7 @@ import { allOpportunities, getOpportunity, loadOpportunities } from "./opportuni
 import { availabilityOf, daysUntil, evaluate, fitsProfile } from "./eligibility";
 import { getNextMove, matchContext, scoreOpportunity } from "./nextmove";
 import { addToPlan } from "./plan";
+import { rankByFeedback } from "./advice";
 import { seedDemoUser } from "./seed";
 import { runAdvisor } from "./ai/advisor";
 import { essayFeedback } from "./ai/essay";
@@ -20,6 +21,7 @@ import {
   achievementInputSchema,
   applicationPatchSchema,
   goalInputSchema,
+  feedbackSchema,
   profileInputSchema,
   type GrowthInsights,
   type Interest,
@@ -437,10 +439,41 @@ export function buildRouter(): Router {
     res.json({ items, total: allOpportunities().length });
   });
 
+  /* Ustoz suggests: what fits, is still open and is not planned yet, reordered by the student's answers. */
+  r.get("/advice", (req, res) => {
+    const user = requireUser(req);
+    const ctx = matchContext(user.id);
+    const open = allOpportunities()
+      .map((o) => listItem(o, req, ctx))
+      .filter((i) => i.fits && i.applicationId == null && i.eligibility.availability !== "closed" && i.eligibility.verdict !== "not_eligible");
+    const ranked = rankByFeedback(open, db.listFeedback(user.id), getOpportunity);
+    // at most two of one area among the first picks, so it is not five of the same thing
+    const used = new Map<string, number>();
+    const items = ranked.filter((i) => {
+      const n = used.get(i.opportunity.field ?? "") ?? 0;
+      used.set(i.opportunity.field ?? "", n + 1);
+      return n < 2;
+    });
+    res.json({ items: items.slice(0, 8), rated: db.listFeedback(user.id).length });
+  });
+
   r.get("/opportunities/:oppId", (req, res) => {
     const opp = getOpportunity(String(req.params.oppId));
     if (!opp) throw new HttpError(404, "Opportunity not found", "not_found");
     res.json({ item: listItem(opp, req, matchContext(req.user?.id ?? null)) });
+  });
+
+  r.get("/feedback", (req, res) => res.json({ feedback: db.listFeedback(requireUser(req).id) }));
+  r.put("/feedback/:oppId", (req, res) => {
+    const user = requireUser(req);
+    const opp = getOpportunity(String(req.params.oppId));
+    if (!opp) throw new HttpError(404, "Opportunity not found", "not_found");
+    db.saveFeedbackFor(user.id, { opportunityId: opp.id, ...parse(feedbackSchema, req.body) });
+    res.json({ feedback: db.listFeedback(user.id) });
+  });
+  r.delete("/feedback", (req, res) => {
+    db.clearFeedback(requireUser(req).id);
+    res.json({ feedback: [] });
   });
 
   r.get("/saved", (req, res) => res.json({ ids: db.listSaved(requireUser(req).id) }));

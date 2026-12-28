@@ -362,6 +362,15 @@ async function phaseCatalog() {
     await c.req("PUT", "/profile", { interests: ["tech", "social_impact"] });
     const kid = (await c.req("GET", "/opportunities?status=all")).json.items.filter((i: any) => i.fits).map((i: any) => i.opportunity.name);
     ok(!kid.includes("Google Summer of Code") && !kid.includes("Congressional App Challenge"), "adult-only and other-country events are not suggested to a 12-year-old in Uzbekistan", kid);
+    const first = (await c.req("GET", "/advice")).json.items as any[];
+    ok(first.length > 0 && first.every((i) => i.fits), "Ustoz suggests only events that fit", first.length);
+    const top = first[0].opportunity.id;
+    const bad = await c.req("PUT", `/feedback/${top}`, { good: false, reasons: ["boring"] });
+    ok(bad.status === 200 && bad.json.feedback.length === 1, "feedback is saved", bad.json);
+    const after = (await c.req("GET", "/advice")).json.items as any[];
+    ok(!after.some((i) => i.opportunity.id === top), "a rejected suggestion does not come back");
+    ok((await c.req("PUT", `/feedback/${top}`, { good: false, reasons: ["nonsense"] })).status === 400, "unknown reasons are rejected");
+    ok((await c.req("DELETE", "/feedback")).status === 200 && (await c.req("GET", "/advice")).json.rated === 0, "feedback can be reset");
     ok(items.length >= 150, "at least 150 events", items.length);
     ok(new Set(items.map((i) => i.opportunity.field)).size >= 15, "many different fields");
     ok(items.every((i) => i.opportunity.sources.length && i.opportunity.field), "every event has a source and a field");

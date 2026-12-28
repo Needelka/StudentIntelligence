@@ -10,6 +10,8 @@ import { useI18n } from "../i18n";
 import { ApiError, cx, get, put } from "../lib";
 import { useProfile, useSession } from "../session";
 import { CountrySelect, validateBirth } from "./Onboarding";
+import { BirthPick } from "../x/Dates";
+import { Pick } from "../x/Pick";
 
 const TABS = [
   ["me", "ob.about"],
@@ -147,17 +149,10 @@ export function Profile() {
                 <input className="input" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} />
               </Field>
               <Field label={t("f.birth")} error={showErr ? birthErr : null}>
-                <input type="date" className="input" value={birth} onChange={(e) => setBirth(e.target.value)} />
+                <BirthPick value={birth} onChange={setBirth} />
               </Field>
               <Field label={t("f.grade")}>
-                <select className="select" value={grade} onChange={(e) => setGrade(e.target.value)}>
-                  <option value="">—</option>
-                  {Array.from({ length: 12 }, (_, i) => i + 1).map((g) => (
-                    <option key={g} value={g}>
-                      {g}
-                    </option>
-                  ))}
-                </select>
+                <Pick value={grade} onChange={setGrade} label={t("f.grade")} options={[{ v: "", label: "—" }, ...["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"].map((g) => ({ v: g, label: g })), { v: "none", label: t("sr.noSchool") }]} />
               </Field>
               <Field label={t("f.country")}>
                 <CountrySelect value={country} onChange={setCountry} allowEmpty emptyLabel="—" />

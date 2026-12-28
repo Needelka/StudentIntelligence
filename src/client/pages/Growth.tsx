@@ -2,6 +2,8 @@ import { useState } from "react";
 import { ACHIEVEMENT_KINDS, INTERESTS, type Achievement, type AchievementKind, type Goal, type GrowthInsights, type Interest } from "../../shared/schema";
 import { interestLabel } from "../../shared/labels";
 import { ConfirmModal, Empty, ErrorNote, Field, Icon, LoadingBlock, Section, Spinner, useToast } from "../components/ui";
+import { Pick } from "../x/Pick";
+import { DateField } from "../x/Dates";
 import { PickInput } from "../components/PickInput";
 import { SKILL_OPTIONS } from "../../shared/options";
 import { useI18n } from "../i18n";
@@ -114,7 +116,6 @@ export function Growth() {
       <div className="page-head">
         <p className="eyebrow">{t("nav.growth")}</p>
         <h1 className="h1">{t("g.h")}</h1>
-        <p className="lede">{t("g.lede")}</p>
       </div>
 
       {res.loading && !data && <LoadingBlock rows={4} />}
@@ -137,14 +138,7 @@ export function Growth() {
                 <Icon name="plus" /> {t("g.add")}
               </button>
               <span className="grow" />
-              <select className="select" style={{ width: "auto", minHeight: 34 }} value={filter} onChange={(e) => setFilter(e.target.value as AchievementKind | "all")} aria-label={t("g.kind")}>
-                <option value="all">{t("g.allKinds")}</option>
-                {ACHIEVEMENT_KINDS.map((k) => (
-                  <option key={k} value={k}>
-                    {t(`kind.${k}`)}
-                  </option>
-                ))}
-              </select>
+              <Pick value={filter} label={t("g.kind")} onChange={(v) => setFilter(v as AchievementKind | "all")} options={[{ v: "all", label: t("g.allKinds") }, ...ACHIEVEMENT_KINDS.map((k) => ({ v: k, label: t(`kind.${k}`) }))]} />
             </div>
 
             {editing && (
@@ -158,16 +152,10 @@ export function Growth() {
                 }}
               >
                 <Field label={t("g.kind")}>
-                  <select className="select" value={editing.d.kind} onChange={(e) => setEditing({ ...editing, d: { ...editing.d, kind: e.target.value as AchievementKind } })}>
-                    {ACHIEVEMENT_KINDS.map((k) => (
-                      <option key={k} value={k}>
-                        {t(`kind.${k}`)}
-                      </option>
-                    ))}
-                  </select>
+                  <Pick value={editing.d.kind} label={t("g.kind")} onChange={(v) => setEditing({ ...editing, d: { ...editing.d, kind: v as AchievementKind } })} options={ACHIEVEMENT_KINDS.map((k) => ({ v: k, label: t(`kind.${k}`) }))} />
                 </Field>
                 <Field label={t("g.date")} error={errs.date}>
-                  <input type="date" className="input" max={todayIso()} value={editing.d.date} onChange={(e) => setEditing({ ...editing, d: { ...editing.d, date: e.target.value } })} />
+                  <DateField value={editing.d.date} label={t("g.date")} max={todayIso()} onChange={(v) => setEditing({ ...editing, d: { ...editing.d, date: v } })} />
                 </Field>
                 <Field label={t("g.title")} error={errs.title} className="span2">
                   <input className="input" autoFocus maxLength={120} value={editing.d.title} onChange={(e) => setEditing({ ...editing, d: { ...editing.d, title: e.target.value } })} />
@@ -285,7 +273,7 @@ export function Growth() {
               }}
             >
               <input className="input" value={goalTitle} maxLength={160} onChange={(e) => setGoalTitle(e.target.value)} placeholder={t("g.goals.ph")} aria-label={t("g.goals.ph")} />
-              <input type="date" className="input" style={{ maxWidth: 160, flex: "none" }} min={todayIso()} value={goalDate} onChange={(e) => setGoalDate(e.target.value)} aria-label={t("g.goals.date")} />
+              <DateField value={goalDate} label={t("g.goals.date")} min={todayIso()} onChange={setGoalDate} />
               <button className="btn" disabled={!goalTitle.trim()}>{t("common.add")}</button>
             </form>
           </Section>

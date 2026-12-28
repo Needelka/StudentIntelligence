@@ -6,6 +6,8 @@ import { Spinner, BrandMark, ErrorNote } from "../components/ui";
 import { PickInput } from "../components/PickInput";
 import { LangSwitch } from "../components/LangSwitch";
 import { Logo, SKILL_LOGOS } from "../x/brand";
+import { BirthPick } from "../x/Dates";
+import { Pick } from "../x/Pick";
 import { Lines } from "../x/Lines";
 import { LANGUAGE_OPTIONS, SKILL_OPTIONS, optionLabel, type Option } from "../../shared/options";
 import { useI18n } from "../i18n";
@@ -25,25 +27,8 @@ export function useCountryOptions() {
 export function CountrySelect({ value, onChange, allowEmpty, emptyLabel }: { value: string; onChange: (v: string) => void; allowEmpty?: boolean; emptyLabel?: string }) {
   const { lang, t } = useI18n();
   const { central, rest } = useCountryOptions();
-  return (
-    <select className="select" value={value} onChange={(e) => onChange(e.target.value)}>
-      {allowEmpty && <option value="">{emptyLabel ?? "—"}</option>}
-      <optgroup label={t("country.central")}>
-        {central.map((c) => (
-          <option key={c} value={c}>
-            {countryName(c, lang)}
-          </option>
-        ))}
-      </optgroup>
-      <optgroup label={t("country.other")}>
-        {rest.map((c) => (
-          <option key={c} value={c}>
-            {countryName(c, lang)}
-          </option>
-        ))}
-      </optgroup>
-    </select>
-  );
+  const options = [...(allowEmpty ? [{ v: "", label: emptyLabel ?? "—" }] : []), ...[...central, ...rest].map((c) => ({ v: c, label: countryName(c, lang) }))];
+  return <Pick value={value} onChange={onChange} options={options} label={emptyLabel ?? "—"} search={t("common.search")} />;
 }
 
 export function validateBirth(iso: string, t: (k: string) => string): string | null {
@@ -175,7 +160,7 @@ export function Onboarding() {
           </div>
 
           {step === 0 && <input className="x-huge" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} autoFocus aria-label={t("f.name")} />}
-          {step === 1 && <input className="x-huge" type="date" value={birth} onChange={(e) => setBirth(e.target.value)} max={new Date().toISOString().slice(0, 10)} aria-label={t("f.birth")} />}
+          {step === 1 && <BirthPick value={birth} onChange={setBirth} />}
           {step === 2 && (
             <div className="x-numbers">
               {["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"].map((g) => (
