@@ -1,3 +1,4 @@
+import { Chain } from "../x/Path";
 import { useEffect, useMemo, useRef, useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import type { OpportunityListItem } from "../../shared/schema";
@@ -450,6 +451,7 @@ export function Welcome() {
             ))}
           </ul>
         </section>
+        <Chain />
 
         <Partners />
       <Steps />

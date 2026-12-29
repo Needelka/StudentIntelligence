@@ -1215,7 +1215,7 @@ export const en: Record<string, string> = {
   "hr.1": "See which programs you qualify for,",
   "hr.2": "what you are missing,",
   "hr.3": "and what to do in the next 30 days.",
-  "hr.sub": "Example: a 10th grader picks a STEM program → no project experience yet → four weeks of tasks. Preparation (skills, projects, essays) is separate from applying (documents, deadlines).",
+  "hr.sub": "Looking for olympiads and hackathons? StudentRise picks the ones that fit your age, country and interests, links to the official site and keeps them all in your plan.",
   "hr.note": "For school and university students in Uzbekistan and beyond",
   "x.q1": "What is your name?",
   "x.q2": "When is your birthday?",
