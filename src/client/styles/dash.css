@@ -1,6 +1,6 @@
 /* The app: one dark frame, tabs in a white capsule, stat panels, filter pills and a white sheet with a
    list and a dark detail card. Blue is the only accent. Loaded after app.css. */
-.shell.dz.db { display: block; min-height: 100vh; padding: 14px; box-sizing: border-box; background: #000; font-family: "Plus Jakarta Sans Variable", "Onest Variable", sans-serif; }
+.shell.dz.db { display: block; min-height: 100vh; padding: 14px; box-sizing: border-box; background: #fff; font-family: "Plus Jakarta Sans Variable", "Onest Variable", sans-serif; }
 .db-frame { min-height: calc(100vh - 28px); padding: 22px 26px 26px; box-sizing: border-box; border-radius: 34px; border: 1px solid rgba(255, 255, 255, .08); background: radial-gradient(70% 45% at 60% 0%, rgba(91, 133, 245, .22), transparent 70%), linear-gradient(180deg, #151a2c, #0a0c15 46%, #080910); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 40px 80px -30px rgba(91, 133, 245, .28); }
 .db-main, .shell.dz .db-main { max-width: none; margin: 0; padding: 0; }
 .shell.dz .db-main > .page { max-width: none; margin: 0; padding: 20px 0 0; }
@@ -8,18 +8,18 @@
 .shell.dz .db-main .sr-chat .composer { bottom: 14px; }
 
 .tb { display: flex; align-items: center; gap: 16px; min-width: 0; }
-.shell.dz .tb-brand { display: flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; font-size: 19px; font-weight: 700 !important; margin-right: 18px; }
+.shell.dz .tb-brand { display: flex; align-items: center; gap: 9px; color: #0a1030; text-decoration: none; font-size: 19px; font-weight: 700 !important; margin-right: 18px; }
 .tb-brand svg, .tb-brand img { width: 30px; height: 30px; }
 .tb-brand i { font-style: normal; color: #7ea2ff; }
 .tb-pill { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 5px; border-radius: 999px; background: #fff; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .7); }
-.shell.dz .tb-pill > button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #141828; color: #fff; cursor: pointer; }
+.shell.dz .tb-pill > button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; color: #0a1030; cursor: pointer; }
 .tb-pill svg, .board svg, .tb-acts svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .tb-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .shell.dz .tb-tabs a { flex: none; padding: 11px 22px; border-radius: 999px; color: #2a2f42; text-decoration: none; font-size: 14px; white-space: nowrap; }
 .shell.dz .tb-tabs a:hover { background: #eef1fb; }
-.shell.dz .tb-tabs a.on { background: linear-gradient(180deg, #6f97ff, #3f63d8); color: #fff; box-shadow: 0 10px 18px -8px rgba(63, 99, 216, .9); }
+.shell.dz .tb-tabs a.on { background: linear-gradient(180deg, #6f97ff, #3f63d8); color: #fff; box-shadow: 0 10px 18px -8px rgba(10,16,48,.06); }
 .tb-acts { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-.shell.dz .bd-round { flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .03); color: #dfe4f5; cursor: pointer; text-decoration: none; }
+.shell.dz .bd-round { flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 1px solid #dde3f3; background: #e6ecff; color: #0a1030; cursor: pointer; text-decoration: none; }
 .shell.dz .bd-round:hover { border-color: #7ea2ff; }
 .shell.dz .bd-round:disabled { opacity: .35; cursor: default; }
 .tb-me { text-decoration: none; }
@@ -28,7 +28,7 @@
 /* title */
 .bd-title { display: flex; align-items: center; gap: 16px; margin: 26px 0 20px; flex-wrap: wrap; }
 .shell.dz .bd-title h1 { margin: 0 auto 0 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 500 !important; letter-spacing: -.02em; }
-.shell.dz .bd-out { display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .03); color: #fff; cursor: pointer; font: inherit; font-size: 13.5px; }
+.shell.dz .bd-out { display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 20px; border-radius: 999px; border: 1px solid #dde3f3; background: #e6ecff; color: #0a1030; cursor: pointer; font: inherit; font-size: 13.5px; }
 
 /* stat panels */
 .bd-stats { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; }
@@ -49,8 +49,8 @@
 .shell.dz .bd-corner { position: absolute; top: 18px; right: 18px; }
 .bd-wallet { display: flex; flex-direction: column; }
 .bd-folders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 6px; margin-top: auto; padding-top: 18px; }
-.shell.dz .bd-folders > :not(.bd-white) { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 16px; min-width: 0; height: 86px; padding: 12px; box-sizing: border-box; border: 0; border-radius: 16px; background: rgba(255, 255, 255, .07); color: #fff; text-align: left; text-decoration: none; cursor: pointer; font: inherit; }
-.shell.dz .bd-folders > .hi { height: 108px; background: linear-gradient(180deg, #6f97ff, #3f63d8); box-shadow: 0 18px 28px -14px rgba(91, 133, 245, 1); }
+.shell.dz .bd-folders > :not(.bd-white) { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 16px; min-width: 0; height: 86px; padding: 12px; box-sizing: border-box; border: 0; border-radius: 16px; background: #e6ecff; color: #0a1030; text-align: left; text-decoration: none; cursor: pointer; font: inherit; }
+.shell.dz .bd-folders > .hi { height: 108px; background: linear-gradient(180deg, #6f97ff, #3f63d8); box-shadow: 0 18px 28px -14px rgba(10,16,48,.06); }
 .bd-folders b { font-size: 17px; font-weight: 600; }
 .bd-folders span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
 .bd-folders .hi span { color: #fff; }
@@ -60,11 +60,11 @@
 .bd-filters { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr); gap: 8px; align-items: center; margin: 16px 0; }
 .bd-filters strong { display: flex; align-items: center; gap: 10px; margin-right: 12px; font-size: 15px; font-weight: 500; white-space: nowrap; }
 .bd-filters em, .bd-notch em { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; box-sizing: border-box; border-radius: 11px; background: #fff; color: #10142a; font-style: normal; font-size: 11.5px; font-weight: 700; }
-.shell.dz .bd-filters select, .shell.dz .bd-filters label { height: 46px; min-width: 0; border-radius: 999px; border: 0; background-color: rgba(255, 255, 255, .06); color: #e6e9f6; font: inherit; font-size: 13.5px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.shell.dz .bd-filters select, .shell.dz .bd-filters label { height: 46px; min-width: 0; border-radius: 999px; border: 0; background-color: #e6ecff; color: #0a1030; font: inherit; font-size: 13.5px; box-shadow: inset 0 1px 0 rgba(10,16,48,.06); }
 .shell.dz .bd-filters select { padding: 0 18px; cursor: pointer; }
 .bd-filters option { background: #141828; color: #fff; }
 .bd-filters label { display: flex; align-items: center; padding: 0 5px 0 18px; }
-.shell.dz .bd-filters input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: 0; color: #fff; font: inherit; }
+.shell.dz .bd-filters input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: 0; color: #0a1030; font: inherit; }
 .bd-filters label i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .08); }
 
 /* white sheet */
@@ -73,7 +73,7 @@
 .bd-notch::before, .bd-notch::after { content: ""; position: absolute; top: 14px; width: 22px; height: 22px; background: radial-gradient(circle at 0 100%, transparent 21px, #0b0e19 22px); }
 .bd-notch::before { right: 100%; }
 .bd-notch::after { left: 100%; transform: scaleX(-1); }
-.shell.dz .bd-notch button { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px 0 18px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; font: inherit; font-size: 13px; }
+.shell.dz .bd-notch button { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px 0 18px; border-radius: 999px; border: 0; background: #e6ecff; color: #0a1030; cursor: pointer; font: inherit; font-size: 13px; }
 .shell.dz .bd-notch button.on { background: linear-gradient(180deg, #6f97ff, #3f63d8); }
 .bd-notch button.on em { background: #0b0e19; color: #fff; }
 
@@ -82,7 +82,7 @@
 .bd-list ul { list-style: none; margin: 0; padding: 0; flex: 1; }
 .shell.dz .bd-list li button { display: flex; align-items: center; gap: 12px; width: 100%; height: 64px; padding: 0 16px 0 8px; margin-bottom: 4px; border: 0; border-radius: 999px; background: none; color: #11152a; text-align: left; cursor: pointer; font: inherit; }
 .shell.dz .bd-list li button:hover { background: #f0f3fd; }
-.shell.dz .bd-list li button.on { background: #121627; color: #fff; box-shadow: 0 16px 24px -14px rgba(10, 14, 30, .9); }
+.shell.dz .bd-list li button.on { background: #fff; color: #0a1030; box-shadow: 0 16px 24px -14px rgba(10,16,48,.06); }
 .bd-list u { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(160deg, #dfe7ff, #b9ccff); color: #2b49a8; text-decoration: none; }
 .bd-list button > span { flex: 1; min-width: 0; }
 .bd-list b, .bd-list small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -91,7 +91,7 @@
 .bd-list strong { flex: none; font-size: 14px; font-weight: 500; }
 .bd-none { padding: 30px 10px; color: #6b7188; }
 .bd-pager { display: flex; justify-content: center; align-items: center; gap: 14px; padding-top: 8px; font-size: 13px; color: #6b7188; }
-.shell.dz .bd-pager .bd-round, .shell.dz .bd-tools .bd-round { border-color: #e3e6f0; background: #fff; color: #11152a; box-shadow: 0 8px 16px -10px rgba(20, 30, 70, .45); }
+.shell.dz .bd-pager .bd-round, .shell.dz .bd-tools .bd-round { border-color: #e3e6f0; background: #fff; color: #11152a; box-shadow: 0 8px 16px -10px rgba(10,16,48,.06); }
 .bd-side { display: flex; flex-direction: column; min-width: 0; }
 .bd-tools { display: flex; justify-content: flex-end; gap: 8px; min-height: 52px; }
 .shell.dz .bd-tools .bd-round.on { background: #5b85f5; border-color: #5b85f5; color: #fff; }
@@ -107,16 +107,16 @@
 .bd-detail header u { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #2b49a8; text-decoration: none; }
 .bd-sum { margin: 0; padding: 0 8px; min-height: 42px; color: #c3c9dd; font-size: 13.5px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .bd-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.shell.dz .bd-cards > * { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-width: 0; min-height: 96px; padding: 14px; box-sizing: border-box; border: 0; border-radius: 18px; background: rgba(255, 255, 255, .06); color: #fff; font: inherit; }
+.shell.dz .bd-cards > * { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-width: 0; min-height: 96px; padding: 14px; box-sizing: border-box; border: 0; border-radius: 18px; background: #e6ecff; color: #0a1030; font: inherit; }
 .bd-cards b { font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
 .bd-cards span { color: #9aa1bb; font-size: 12px; }
-.shell.dz .bd-cards > button { align-items: center; justify-content: center; gap: 8px; cursor: pointer; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .045) 0 6px, transparent 6px 12px); }
+.shell.dz .bd-cards > button { align-items: center; justify-content: center; gap: 8px; cursor: pointer; background: repeating-linear-gradient(135deg, #e6ecff 0 6px, transparent 6px 12px); }
 .shell.dz .bd-cards > button:hover { background-color: rgba(111, 151, 255, .2); }
 .bd-cards button i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .1); }
 .bd-detail footer { display: flex; align-items: center; gap: 18px; margin-top: auto; padding: 14px 16px; border-radius: 22px; background: rgba(255, 255, 255, .08); }
 .bd-detail footer > div { flex: 1; min-width: 0; }
 .bd-detail footer b { display: block; font-size: 16px; font-weight: 500; line-height: 1.25; }
-.shell.dz .bd-go { flex: none; padding: 13px 24px; border-radius: 999px; background: linear-gradient(180deg, #6f97ff, #3f63d8); color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 700; box-shadow: 0 14px 22px -12px rgba(91, 133, 245, 1); }
+.shell.dz .bd-go { flex: none; padding: 13px 24px; border-radius: 999px; background: linear-gradient(180deg, #6f97ff, #3f63d8); color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 700; box-shadow: 0 14px 22px -12px rgba(10,16,48,.06); }
 
 /* the other tabs share the frame */
 .shell.dz .sr-start { min-height: calc(100vh - 150px); }
@@ -126,7 +126,7 @@
 .ob-choose { border: 0; padding: 0; margin: 0; min-width: 0; }
 .ob-choose legend { margin-bottom: 10px; font-weight: 700; }
 .ob-caps { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
-.shell.dz .ob-caps button { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--db-line); background: #08090f; color: var(--ink); cursor: pointer; }
+.shell.dz .ob-caps button { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--db-line); background: #fff; color: var(--ink); cursor: pointer; }
 .shell.dz .ob-caps button.on { background: linear-gradient(180deg, #5b85f5, #3150b8); border-color: #8dadff; color: #fff; }
 .shell.dz .ob-caps button:disabled { opacity: .4; }
 .ob-hint { margin: 0; color: var(--db-mute); font-size: 14px; }

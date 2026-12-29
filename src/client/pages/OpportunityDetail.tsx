@@ -7,7 +7,7 @@ import { ApiError, del, get, post, put, useAsync } from "../lib";
 
 export function OpportunityDetail() {
   const { id = "" } = useParams();
-  const { t, L, date, orgTime } = useI18n();
+  const { t, L, date, orgTime, lang } = useI18n();
   const nav = useNavigate();
   const toast = useToast();
   const res = useAsync(() => get<{ item: OpportunityListItem }>(`/opportunities/${id}`), [id]);
@@ -82,6 +82,7 @@ export function OpportunityDetail() {
           <h1 className="h1" style={{ marginTop: 14, fontSize: "clamp(32px, 5.2vw, 68px)" }}>
             {o.name}
           </h1>
+          <p>{{ en: "Grades in the rules may follow another school system. US grade 11 is the second-to-last year: check your graduation year.", ru: "Классы в правилах могут быть по другой системе. 11 класс в США предпоследний: сверь год окончания школы.", uz: "Qoidalardagi sinflar boshqa tizimda bo‘lishi mumkin. AQShda 11-sinf oxirgidan oldingi yil: bitirish yilingni solishtir." }[lang]}</p>
           <p className="lede" style={{ marginTop: 18 }}>
             {L(o.summary)}
           </p>

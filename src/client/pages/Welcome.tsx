@@ -1,4 +1,3 @@
-import { Chain } from "../x/Path";
 import { useEffect, useMemo, useRef, useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import type { OpportunityListItem } from "../../shared/schema";
@@ -451,7 +450,6 @@ export function Welcome() {
             ))}
           </ul>
         </section>
-        <Chain />
 
         <Partners />
       <Steps />
@@ -472,7 +470,7 @@ export function Welcome() {
       </main>
 
       <footer className="z-foot">
-        <nav aria-label={t("p.nav")}>
+        <nav aria-label="Footer">
           <a href="#how" onClick={(e) => (e.preventDefault(), goTo("how"))}>
             {t("z.nav.how")}
           </a>
@@ -484,7 +482,6 @@ export function Welcome() {
           </a>
           <Link to="/signin">{t("z.nav.login")}</Link>
           <Link to="/signup">{t("z.nav.start")}</Link>
-          <Link to="/privacy">{t("p.link")}</Link>
         </nav>
         <p className="z-copy">{t("z.foot.copy")}</p>
         <div className="z-fog" aria-hidden>

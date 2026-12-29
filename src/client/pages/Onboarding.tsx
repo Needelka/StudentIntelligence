@@ -16,6 +16,21 @@ import { useSession } from "../session";
 
 const CENTRAL_ASIA = ["UZ", "KZ", "KG", "TJ", "TM"];
 
+const BY_INTEREST: Record<string, string[]> = {
+  science: ["Research", "Physics", "Chemistry", "Biology", "Data analysis", "Writing"],
+  space: ["Astronomy", "Physics", "Mathematics", "Research"],
+  math: ["Mathematics", "Problem solving", "Physics"],
+  entrepreneurship: ["Entrepreneurship", "Public speaking", "Marketing", "Project management"],
+  leadership: ["Leadership", "Teamwork", "Volunteering", "Debate"],
+};
+/** Skills that match the chosen interests come first. */
+function byInterest(list: readonly Option[], interests: string[]): readonly Option[] {
+  if (list !== SKILL_OPTIONS) return list;
+  const first = interests.flatMap((i) => BY_INTEREST[i] ?? []);
+  const rank = (o: Option) => (first.includes(o[0]) ? 0 : 1);
+  return [...list].sort((a, b) => rank(a) - rank(b));
+}
+
 export function useCountryOptions() {
   const { lang } = useI18n();
   return useMemo(() => {
@@ -113,7 +128,7 @@ export function Onboarding() {
   const picks = (options: readonly Option[], value: string[], set: (v: string[]) => void, label: string, max: number) => (
     <>
       <div className="x-chips">
-        {[...options.slice(0, options === SKILL_OPTIONS ? 12 : 8), ...options.slice(options === SKILL_OPTIONS ? 12 : 8).filter((o) => value.includes(o[0]))].map((o) => {
+        {[...byInterest(options, interests).slice(0, options === SKILL_OPTIONS ? 12 : 8), ...byInterest(options, interests).slice(options === SKILL_OPTIONS ? 12 : 8).filter((o) => value.includes(o[0]))].map((o) => {
           const on = value.includes(o[0]);
           return (
             <button key={o[0]} type="button" className={cx("x-opt", on && "on")} aria-pressed={on} disabled={!on && value.length >= max} onClick={() => flip(value, set, o[0])}>
