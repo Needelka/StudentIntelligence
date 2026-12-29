@@ -305,6 +305,18 @@ export function evaluate(opp: Opportunity, profile: Profile | null, now: Date, l
   return { verdict, availability, criteria, confirm, caveats };
 }
 
+/** Hard gate for every suggestion: a failed published rule or an audience mismatch removes the event. */
+export function allowed(opp: Opportunity, profile: Profile | null, now: Date, el: EligibilityResult): boolean {
+  if (el.verdict === "not_eligible") return false;
+  const a = opp.audience;
+  if (!a || !profile) return true;
+  if (profile.birthDate) {
+    const age = ageOn(profile.birthDate, now);
+    if ((a.min != null && age < a.min) || (a.max != null && age > a.max)) return false;
+  }
+  return !(a.countries && profile.country && !a.countries.includes(profile.country));
+}
+
 /** Should this appear under "For you"? Interests, age and country, using only what is known. */
 export function fitsProfile(opp: Opportunity, profile: Profile | null, now: Date, el: EligibilityResult): boolean {
   if (!profile || opp.linkDown || el.availability === "closed" || el.verdict === "not_eligible") return false;

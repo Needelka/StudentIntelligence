@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import { aiConfigured } from "./config";
 import { allOpportunities } from "./opportunities";
-import { availabilityOf, daysUntil, evaluate } from "./eligibility";
+import { availabilityOf, daysUntil, evaluate, allowed } from "./eligibility";
 import * as db from "./db";
 import { complete, AiError } from "./ai/anthropic";
 import { interestLabel } from "../shared/labels";
@@ -137,7 +137,7 @@ export function computeNextMove(userId: string, lang: Lang, now: Date) {
   });
 
   const items: NextMoveItem[] = scored
-    .filter((x) => x.el.availability !== "closed" && x.el.verdict !== "not_eligible")
+    .filter((x) => x.el.availability !== "closed" && allowed(x.opp, ctx.profile, now, x.el))
     .sort((a, b) => b.score - a.score)
     .slice(0, 4)
     .map(({ opp, el, score }) => ({
