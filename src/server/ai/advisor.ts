@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { allOpportunities, getOpportunity } from "../opportunities";
-import { availabilityOf, evaluate } from "../eligibility";
+import { availabilityOf, evaluate, allowed } from "../eligibility";
 import { matchContext, scoreOpportunity } from "../nextmove";
 import { addToPlan } from "../plan";
 import * as db from "../db";
@@ -173,6 +173,7 @@ function runTool(name: string, input: unknown, ctx: ToolCtx): unknown {
           return { opp, el, score: scoreOpportunity(opp, mctx, el, ctx.now) };
         })
         .filter(({ opp, el }) => {
+          if (!allowed(opp, profile, ctx.now, el)) return false;
           if (!a.include_closed && el.availability === "closed") return false;
           if (a.categories?.length && !a.categories.includes(opp.category)) return false;
           if (a.field && opp.field !== a.field) return false;

@@ -46,7 +46,7 @@ export async function loadDict(lang: Lang) {
 }
 
 /* Browsers ship patchy Uzbek date data, so month names are written out here. */
-const UZ_MONTHS = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"];
+const UZ_MONTHS = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"];
 export function formatDate(lang: Lang, d: Date, opts: Intl.DateTimeFormatOptions): string {
   if (lang !== "uz") return new Intl.DateTimeFormat(lang === "ru" ? "ru-RU" : "en-GB", opts).format(d);
   const utc = opts.timeZone === "UTC";
