@@ -11,7 +11,7 @@ const COUNTRIES = ["UZ", "KZ", "KG", "TJ", "TM", "AZ", "TR", "IN", "CN", "KR", "
 
 /** Turn the rings to your grade, age and country; the server answers with the same rules engine the app uses. */
 export function Lock({ records }: { records: OpportunityListItem[] }) {
-  const { t, lang, date } = useI18n();
+  const { t, lang } = useI18n();
   const [pos, setPos] = useState([1, 3, 0]); // grade 10, age 16, Uzbekistan
   const [cols, setCols] = useState([{ left: 6, width: 20 }, { left: 30, width: 20 }, { left: 54, width: 40 }]);
   const [flat, setFlat] = useState(false);
@@ -84,29 +84,6 @@ export function Lock({ records }: { records: OpportunityListItem[] }) {
             <p className="lk-n">
               <b>{d.pass}</b> {t("z.lk.pass", { n: d.total })}
             </p>
-            <p className="lk-scope">{t("z.lk.scope", { n: d.total })}</p>
-            {Math.abs(AGES[pos[1]]! - GRADES[pos[0]]! - 6) > 2 && <p className="lk-odd">{t("z.lk.odd", { age: AGES[pos[1]]!, grade: GRADES[pos[0]]! })}</p>}
-            {([["z.lk.yes", d.passList], ["z.lk.maybe", d.unclearList], ["z.lk.no", d.lockedList]] as const).map(
-              ([k, rows], n) =>
-                !!rows.length && (
-                  <details key={k} className="lk-list" open={n === 0}>
-                    <summary>
-                      {t(k)} <em>{rows.length}</em>
-                    </summary>
-                    <ul>
-                      {rows.map((r) => (
-                        <li key={r.id}>
-                          <a href={r.url} target="_blank" rel="noreferrer">
-                            {r.name}
-                          </a>
-                          <time>{r.closed ? t("avail.closed") : r.deadline ? date(r.deadline.slice(0, 10), { day: "numeric", month: "short", year: "numeric" }) : t("sr.datesOnSite")}</time>
-                          {n > 0 && r.why && <small>{r.why}</small>}
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                ),
-            )}
           </>
         ) : (
           <p className="lk-more">{t("z.lk.wait")}</p>

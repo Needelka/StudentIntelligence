@@ -1,21 +1,22 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import type { ApplicationRecord, OpportunityListItem } from "../../shared/schema";
 import { ErrorNote, LoadingBlock } from "../components/ui";
 import { useI18n } from "../i18n";
-import { cx, get, useAsync } from "../lib";
+import { get, useAsync } from "../lib";
 import { useSession } from "../session";
-import { deadlineTime, dueIn, forMe, regular, SOON_DAYS, usable, useEvents } from "../useEvents";
-import { activityOf } from "../../shared/activity";
-import { gapsOf } from "../../shared/prep";
-import { optionLabel, SKILL_OPTIONS } from "../../shared/options";
-import { Mark } from "../x/brand";
-import { prizeOf, todo } from "../x/facts";
+import { deadlineTime, usable, useEvents } from "../useEvents";
+import { todo } from "../x/facts";
 import { usePlan } from "../x/usePlan";
+
+const T = {
+  ru: { route: "Твой маршрут к", left: "дней до дедлайна", nodate: "даты на официальном сайте", gap: "Что проверить: каких навыков и опыта тебе не хватает", prep: "Подготовка", w: ["Разобрать требования и найти пробелы", "Сделать небольшой проект", "Написать черновик эссе", "Доработать по отзывам"], d: "Дни", late: "До дедлайна меньше недели. Готовься к следующему набору.", app: "Подача заявок", none: "Пока нет подходящей программы. Дополни профиль.", add: "Взять в план", open: "Открыть план", note: "Этапы типовые, свои задачи смотри в плане." },
+  en: { route: "Your route to", left: "days to the deadline", nodate: "dates on the official site", gap: "To check: which skills and experience you are missing", prep: "Preparation", w: ["Read the requirements and find gaps", "Build a small project", "Draft the essay", "Improve using feedback"], d: "Days", late: "Less than a week left. Prepare for the next intake.", app: "Applications", none: "No matching program yet. Complete your profile.", add: "Add to plan", open: "Open plan", note: "These stages are typical. Your own tasks are in the plan." },
+  uz: { route: "Yo‘ling:", left: "kun qoldi", nodate: "sanalar rasmiy saytda", gap: "Tekshir: qaysi ko‘nikma va tajriba yetishmaydi", prep: "Tayyorgarlik", w: ["Talablarni o‘qib, kamchiliklarni topish", "Kichik loyiha qilish", "Esse qoralamasini yozish", "Fikrlar asosida yaxshilash"], d: "Kunlar", late: "Bir haftadan kam qoldi. Keyingi qabulga tayyorlan.", app: "Ariza topshirish", none: "Mos dastur hali yo‘q. Profilni to‘ldir.", add: "Rejaga qo‘shish", open: "Rejani ochish", note: "Bosqichlar namunaviy. O‘z vazifalaring rejada." },
+};
 
 export function Home() {
   const { t, date, lang } = useI18n();
   const { profile } = useSession();
-  const nav = useNavigate();
   const { list, all } = useEvents();
   const advice = useAsync(() => get<{ items: OpportunityListItem[] }>("/advice"), []);
   const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), []);
@@ -25,127 +26,44 @@ export function Home() {
   if (failed) return <ErrorNote error={failed} retry={() => (list.reload(), advice.reload(), apps.reload())} />;
   if (!list.data || !advice.data || !apps.data) return <LoadingBlock rows={6} />;
 
-  const mine = apps.data.applications;
-  const fits = all.filter(forMe);
-  const total = all.filter((i) => usable(i) && !regular(i)).length;
-  const dated = fits.filter((i) => i.daysLeft != null && i.daysLeft >= 0).sort((a, b) => deadlineTime(a) - deadlineTime(b));
-  const steps = mine.reduce((n, a) => n + a.tasks.filter((x) => x.done).length, 0);
-  const sent = mine.filter((a) => ["submitted", "interview", "accepted"].includes(a.status)).length;
-  const goals = [
-    ["u.g1", mine.length, 3, "/advice"],
-    ["u.g2", steps, 5, "/plan"],
-    ["u.g3", sent, 1, "/plan"],
-  ] as const;
-  const level = goals.filter(([, have, need]) => have >= need).length;
-  const top = advice.data.items.find((i) => !regular(i));
-  const skillName = (id: string) => {
-    const o = SKILL_OPTIONS.find((x) => x[0] === id);
-    return o ? optionLabel(o, lang) : id;
-  };
-  const gaps = top ? gapsOf(activityOf(top.opportunity), profile?.skills ?? []).map(skillName) : [];
-  // no published dates among the matches: show the matches themselves rather than an empty block
-  const listed = (dated.length ? dated : fits.filter((i) => i.opportunity.id !== top?.opportunity.id)).slice(0, 4);
-  const day = (i: OpportunityListItem) => (i.opportunity.cycle.deadline ? date(i.opportunity.cycle.deadline.slice(0, 10), { day: "numeric", month: "short" }) : t("sr.datesOnSite"));
+  const x = T[lang];
+  const top = advice.data.items[0];
+  const rows = all.filter((i) => i.fits && usable(i)).sort((a, b) => deadlineTime(a) - deadlineTime(b)).slice(0, 8);
+  const left = top?.daysLeft;
+  const span = left != null && left >= 0 && left < 30 ? left : 30;
+  const added = top ? plan.inPlan(top) : false;
 
   return (
-    <div className="x-home">
-      <h1 className="x-hello">
-        {profile?.displayName ? <>{t("u.hello")} <span>{profile.displayName}</span></> : t("u.hello").replace(/[,،]\s*$/, "")}
-      </h1>
-
-      {!profile?.skills.length && !profile?.currentProjects && (
-        <Link to="/ustoz" className="x-card x-tell">
-          <b>{t("x.tell")}</b>
-          <span>→</span>
-        </Link>
-      )}
-
-      <aside className="x-card x-level">
-        <div className="x-ring" style={{ ["--p" as string]: `${(level / goals.length) * 100}%` }}>
-          <b>{level + 1}</b>
-        </div>
-        <p>{t(`u.l${level + 1}`)}</p>
-        <ul>
-          {goals.map(([k, have, need, to]) => (
-            <li key={k}>
-              <Link to={to} style={{ ["--p" as string]: `${Math.min(100, (have / need) * 100)}%` }}>
-                <span>{t(k)}</span>
-                <em>
-                  {Math.min(have, need)}/{need}
-                </em>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </aside>
-
-      <div className="x-stats">
-        {(
-          [
-            [t("u.s1", { total }), fits.length, "/opportunities?match=me"],
-            [t("u.s2", { n: SOON_DAYS }), dated.filter((i) => dueIn(i, SOON_DAYS)).length, `/opportunities?tab=soon&match=me&days=${SOON_DAYS}`],
-            [t("u.s3"), mine.length, "/plan"],
-          ] as const
-        ).map(([k, n, to]) => (
-          <Link key={k} to={to} className="x-card">
-            <span>{k}</span>
-            <b>{n}</b>
-          </Link>
+    <div className="w-home">
+      <p>{t("u.hello")} {profile?.displayName}</p>
+      {top ? (
+        <>
+          <h1>{x.route} {top.opportunity.name}</h1>
+          <p><b>{left != null && left >= 0 ? `${left} ${x.left}` : x.nodate}</b>. {todo(top.opportunity, t, lang)}</p>
+          <p>{x.gap}</p>
+          <h2>{x.prep}</h2>
+          {span < 7 ? <p>{x.late}</p> : (
+            <ol className="w-route">
+              {x.w.map((w, i) => (
+                <li key={w}><span>{x.d} {Math.floor((i * span) / 4) + 1}–{Math.floor(((i + 1) * span) / 4)}</span>{w}</li>
+              ))}
+            </ol>
+          )}
+          <p>{x.note}</p>
+          {added
+            ? <Link to="/plan" className="x-btn">{x.open}</Link>
+            : <button type="button" className="x-btn" disabled={plan.busy} onClick={() => void plan.add(top).then((a) => a && apps.reload())}>{x.add}</button>}
+        </>
+      ) : <h1><Link to="/profile">{x.none}</Link></h1>}
+      <h2>{x.app}</h2>
+      <ul className="w-ledger">
+        {rows.map((i) => (
+          <li key={i.opportunity.id}>
+            <Link to={`/opportunities/${i.opportunity.id}`}>{i.opportunity.name}</Link>
+            <span>{i.opportunity.cycle.deadline ? date(i.opportunity.cycle.deadline.slice(0, 10), { day: "numeric", month: "short" }) : x.nodate}</span>
+          </li>
         ))}
-      </div>
-
-      <section className="x-banner">
-        {top ? (
-          <>
-            <Mark item={top} />
-            <p className="x-kicker">{t("u.advice")}</p>
-            <h2>{top.opportunity.name}</h2>
-            <p className="x-do">{todo(top.opportunity, t, lang)}</p>
-            {!!gaps.length && <p className="x-gap">{t("x.gap", { v: gaps.join(", ") })}</p>}
-            <p className="x-meta">
-              {prizeOf(top, lang) && <b>{t("u.prize", { v: prizeOf(top, lang)! })}</b>}
-              <span>
-                {t("iv2.deadline")}: {day(top)}
-              </span>
-            </p>
-            <div className="x-acts">
-              <button type="button" className={cx("x-btn", plan.inPlan(top) && "done")} disabled={plan.busy} onClick={() => (plan.inPlan(top) ? nav("/plan") : void plan.add(top).then((a) => a && apps.reload()))}>
-                {t(plan.inPlan(top) ? "sr.mine" : "u.accept")}
-              </button>
-              <Link to="/advice" className="x-ghost">
-                {t("u.more")}
-              </Link>
-            </div>
-          </>
-        ) : (
-          <>
-            <h2>{t("u.none")}</h2>
-            <div className="x-acts">
-              <Link to="/opportunities" className="x-btn">
-                {t("sr.allTab")}
-              </Link>
-            </div>
-          </>
-        )}
-      </section>
-
-      <section className="x-card x-next">
-        <h2>{dated.length ? t("u.next3") : t("x.forYou")}</h2>
-        <ul>
-          {listed.map((i) => (
-            <li key={i.opportunity.id}>
-              <Mark item={i} />
-              <Link to={`/opportunities/${i.opportunity.id}`}>
-                <b>{i.opportunity.name}</b>
-                <small>{todo(i.opportunity, t, lang)}</small>
-              </Link>
-              <span className="x-prize">{prizeOf(i, lang) ?? ""}</span>
-              <time>{day(i)}</time>
-            </li>
-          ))}
-        </ul>
-        {!listed.length && <p className="x-none">{t("u.none")}</p>}
-      </section>
+      </ul>
     </div>
   );
 }

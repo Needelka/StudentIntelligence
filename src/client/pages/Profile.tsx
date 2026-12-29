@@ -32,7 +32,6 @@ export function Profile() {
   const [country, setCountry] = useState(p.country ?? "");
   const [citizenship, setCitizenship] = useState(p.citizenship ?? "");
   const [grade, setGrade] = useState(p.grade ? String(p.grade) : "");
-  const [gradYear, setGradYear] = useState(p.graduationYear ? String(p.graduationYear) : "");
   const [languages, setLanguages] = useState(p.languages);
   const [interests, setInterests] = useState<Interest[]>(p.interests);
   const [skills, setSkills] = useState(p.skills);
@@ -51,7 +50,6 @@ export function Profile() {
     (country || null) !== p.country ||
     (citizenship || null) !== p.citizenship ||
     (grade ? Number(grade) : null) !== p.grade ||
-    (gradYear ? Number(gradYear) : null) !== (p.graduationYear ?? null) ||
     JSON.stringify(languages) !== JSON.stringify(p.languages) ||
     JSON.stringify(interests) !== JSON.stringify(p.interests) ||
     JSON.stringify(skills) !== JSON.stringify(p.skills) ||
@@ -61,7 +59,7 @@ export function Profile() {
   const save = async () => {
     setShowErr(true);
     // open the tab that holds the missing answer
-    if (birthErr) return setTab("me");
+    if (!name.trim() || birthErr) return setTab("me");
     if (!birth || !country || !interests.length) {
       setTab(!interests.length && birth && country ? "like" : "me");
       return toast(t("sr.required"), true);
@@ -69,9 +67,8 @@ export function Profile() {
     setBusy(true);
     try {
       const r = await put<{ profile: ProfileT }>("/profile", {
-        displayName: name.trim() || undefined,
+        displayName: name.trim(),
         birthDate: birth || null,
-        graduationYear: gradYear ? Number(gradYear) : null,
         country: country || null,
         citizenship: citizenship || null,
         grade: grade ? Number(grade) : null,
@@ -101,7 +98,7 @@ export function Profile() {
       const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), ...(profile as object), ...(growth as object), ...(apps as object), ...(essays as object) }, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "studentrise-export.json";
+      a.download = "student-intelligence-export.json";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     } catch (e) {
@@ -148,7 +145,7 @@ export function Profile() {
 
           {tab === "me" && (
             <div className="form-grid">
-              <Field label={t("f.name")}>
+              <Field label={t("f.name")} error={showErr && !name.trim() ? t("err.name") : null}>
                 <input className="input" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} />
               </Field>
               <Field label={t("f.birth")} error={showErr ? birthErr : null}>
@@ -156,9 +153,6 @@ export function Profile() {
               </Field>
               <Field label={t("f.grade")}>
                 <Pick value={grade} onChange={setGrade} label={t("f.grade")} options={[{ v: "", label: "—" }, ...["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"].map((g) => ({ v: g, label: g })), { v: "none", label: t("sr.noSchool") }]} />
-              </Field>
-              <Field label={t("x.gradYear")}>
-                <Pick value={gradYear} onChange={setGradYear} label={t("x.gradYear")} options={[{ v: "", label: "—" }, ...Array.from({ length: 12 }, (_, i) => String(new Date().getFullYear() + i)).map((y) => ({ v: y, label: y }))]} />
               </Field>
               <Field label={t("f.country")}>
                 <CountrySelect value={country} onChange={setCountry} allowEmpty emptyLabel="—" />
@@ -223,9 +217,6 @@ export function Profile() {
                 </button>
               </div>
               <p className="pr-note">{t("pf.signout.hint")}</p>
-              <p className="pr-note">
-                <Link to="/privacy">{t("x.privacy")}</Link>
-              </p>
             </>
           ) : (
             <div className="pr-save">

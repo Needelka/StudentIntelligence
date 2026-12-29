@@ -5,7 +5,7 @@ const NAMES = { en: "English", ru: "Русский", uz: "O‘zbekcha" } as cons
 
 /** One button showing the current language; the list opens on click. */
 export function LangSwitch() {
-  const { lang, setLang, t } = useI18n();
+  const { lang, setLang } = useI18n();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -21,7 +21,7 @@ export function LangSwitch() {
   }, [open]);
   return (
     <div className="lsw" ref={box}>
-      <button type="button" className="lsw-btn" aria-expanded={open} aria-label={`${t("cmd.lang")}: ${NAMES[lang]}`} onClick={() => setOpen(!open)}>
+      <button type="button" className="lsw-btn" aria-expanded={open} aria-label={`Language: ${NAMES[lang]}`} onClick={() => setOpen(!open)}>
         {lang.toUpperCase()}
         <svg viewBox="0 0 10 6" width="9" height="6" aria-hidden>
           <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

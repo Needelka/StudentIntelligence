@@ -1,4 +1,3 @@
-import { interestLabel } from "../../shared/labels";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { ChatMessage, OpportunityListItem } from "../../shared/schema";
@@ -10,8 +9,7 @@ import { ApiError, del, get, post, useAsync } from "../lib";
 import { useSession } from "../session";
 
 export function Advisor() {
-  const { profile } = useSession();
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const { status } = useSession();
   const toast = useToast();
   const [params, setParams] = useSearchParams();
@@ -80,7 +78,7 @@ export function Advisor() {
     }
   };
 
-  const suggestions = [t("adv.s1"), t("adv.s2"), ...(profile?.interests.length ? [t("adv.s3", { x: profile.interests.slice(0, 2).map((i) => interestLabel(i, lang)).join(", ") })] : []), t("adv.s4")];
+  const suggestions = [t("adv.s1"), t("adv.s2"), t("adv.s3"), t("adv.s4")];
 
   if (aiOff) {
     return (

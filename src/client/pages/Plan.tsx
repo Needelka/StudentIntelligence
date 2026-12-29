@@ -6,10 +6,6 @@ import { Pick } from "../x/Pick";
 import { DateField } from "../x/Dates";
 import { useI18n } from "../i18n";
 import { ApiError, cx, del, get, patch, post, useAsync } from "../lib";
-import { useProfile } from "../session";
-import { activityOf } from "../../shared/activity";
-import { gapsOf, SHORT_DAYS } from "../../shared/prep";
-import { optionLabel, SKILL_OPTIONS } from "../../shared/options";
 
 const FINAL: ApplicationStatus[] = ["submitted", "interview", "accepted", "rejected", "withdrawn"];
 
@@ -75,16 +71,8 @@ export function Plan() {
 }
 
 function AppItem({ a, item, run, onRemove }: { a: ApplicationRecord; item?: OpportunityListItem; run: (fn: () => Promise<unknown>) => Promise<void>; onRemove: () => void }) {
-  const { t, lang, date } = useI18n();
+  const { t } = useI18n();
   const o = item?.opportunity;
-  const profile = useProfile();
-  const gaps = o
-    ? gapsOf(activityOf(o), profile.skills).map((id) => {
-        const s = SKILL_OPTIONS.find((x) => x[0] === id);
-        return s ? optionLabel(s, lang) : id;
-      })
-    : [];
-  const left = item?.daysLeft ?? null;
   const [task, setTask] = useState("");
   const [taskDue, setTaskDue] = useState("");
   const [doc, setDoc] = useState("");
@@ -130,30 +118,19 @@ function AppItem({ a, item, run, onRemove }: { a: ApplicationRecord; item?: Oppo
         </div>
       </div>
 
-      {o && !!gaps.length && <p className="x-gap">{t("x.gap", { v: gaps.join(", ") })}</p>}
-      {left != null && left >= 0 && left <= SHORT_DAYS && <p className="x-warn">{t("x.short", { n: left })}</p>}
-
-      <details className="fold" open>
+      <details className="fold">
         <summary>{t("dz.checklist")}</summary>
       <div className="app-body">
         <div>
-          {(["prep", "apply"] as const).map((kind) => {
-            // the application keeps its natural order: open the page first, submit last
-            const part = a.tasks.filter((k) => (k.kind ?? "apply") === kind);
-            if (kind === "apply") part.sort((x, y) => Number(x.done) - Number(y.done) || x.id - y.id);
-            if (!part.length) return null;
-            return (
-          <div key={kind} className={"x-part " + kind}>
-          <p className="eyebrow" style={{ marginBottom: 8 }}>{t(`x.part.${kind}`)}</p>
-          {kind === "prep" && <p className="x-advicenote">{t("x.prepNote")}</p>}
+          <p className="eyebrow" style={{ marginBottom: 8 }}>{t("pl.tasks")}</p>
           <ul className="lines">
-            {part.map((k) => (
+            {a.tasks.map((k) => (
               <li key={k.id} style={{ alignItems: "center" }}>
                 <label className={cx("check", k.done && "done")} style={{ flex: 1 }}>
                   <input type="checkbox" checked={k.done} onChange={() => run(() => patch(`/applications/${a.id}/tasks/${k.id}`, { done: !k.done }))} />
                   <span>
                     {k.title}
-                    {k.due && <span className="muted small"> {date(k.due, { day: "numeric", month: "short" })}</span>}
+                    {k.due && <span className="muted small"> {k.due}</span>}
                   </span>
                 </label>
                 <button className="btn btn-icon btn-ghost" aria-label={t("common.delete")} onClick={() => run(() => del(`/applications/${a.id}/tasks/${k.id}`))}>
@@ -162,9 +139,6 @@ function AppItem({ a, item, run, onRemove }: { a: ApplicationRecord; item?: Oppo
               </li>
             ))}
           </ul>
-          </div>
-            );
-          })}
           <form
             className="addrow"
             onSubmit={(e) => {
@@ -213,7 +187,7 @@ function AppItem({ a, item, run, onRemove }: { a: ApplicationRecord; item?: Oppo
             <div className="field">
               <span className="label">{t("d.deadline")}</span>
               <DateField value={a.deadline ?? ""} label={t("d.deadline")} onChange={(v) => run(() => patch(`/applications/${a.id}`, { deadline: v || null }))} />
-              <span className="hint">{o?.cycle.deadlineText ? `${t("pl.official")}: ${o.cycle.deadlineTextL?.[lang] ?? o.cycle.deadlineText}` : t("pl.noOfficial")}</span>
+              <span className="hint">{o?.cycle.deadlineText ? `${t("pl.official")}: ${o.cycle.deadlineText}` : t("pl.noOfficial")}</span>
             </div>
             <label className="field">
               <span className="label">{t("pl.notes")}</span>

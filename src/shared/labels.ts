@@ -26,7 +26,7 @@ export const ISO_COUNTRIES =
   );
 
 /* browsers ship patchy Uzbek region names */
-const UZ_REGIONS: Record<string, string> = { UZ: "O‘zbekiston", KZ: "Qozog‘iston", KG: "Qirg‘iziston", TJ: "Tojikiston", TM: "Turkmaniston", RU: "Rossiya", TR: "Turkiya", US: "AQSh", GB: "Buyuk Britaniya", DE: "Germaniya", KR: "Janubiy Koreya", CN: "Xitoy", AF: "Afg‘oniston", AZ: "Ozarbayjon", IN: "Hindiston" };
+const UZ_REGIONS: Record<string, string> = { UZ: "O‘zbekiston", KZ: "Qozog‘iston", KG: "Qirg‘iziston", TJ: "Tojikiston", TM: "Turkmaniston", RU: "Rossiya", TR: "Turkiya", US: "AQSh", GB: "Buyuk Britaniya", DE: "Germaniya", KR: "Janubiy Koreya", CN: "Xitoy", AF: "Afg‘oniston", AZ: "Ozarbayjon" };
 
 /** Region name in the given language, falling back to the code. */
 export function countryName(code: string | null | undefined, lang: Lang): string {

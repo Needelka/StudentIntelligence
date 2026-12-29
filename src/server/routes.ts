@@ -1,4 +1,3 @@
-import { deadLinks, linkReport } from "./sync";
 import { FileError, filesSchema, readFiles } from "./files";
 import { interview, turnsSchema } from "./interview";
 import { logoFor } from "./logos";
@@ -158,7 +157,7 @@ export function buildRouter(): Router {
   const VERIFY_TTL = 24 * 60 * 60_000;
   const RESET_TTL = 60 * 60_000;
 
-  r.get("/auth/config", (_req, res) => res.json({ google: googleConfigured(), email: mailConfigured(), production: config.production, contact: process.env.CONTACT_EMAIL?.trim() || null }));
+  r.get("/auth/config", (_req, res) => res.json({ google: googleConfigured(), email: mailConfigured(), production: config.production }));
 
   /** Sends the verification mail. Throws an HttpError (never silently succeeds). */
   async function sendVerification(req: Request, row: { id: string; email: string; display_name: string }) {
@@ -334,7 +333,7 @@ export function buildRouter(): Router {
     const patch = parse(profileInputSchema.partial(), req.body);
     if (patch.onboarded) {
       const m = { ...u, ...Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined)) } as Profile;
-      const missing = [!m.birthDate && "birthDate", !m.country && "country", !m.interests?.length && "interests"].filter(Boolean);
+      const missing = [!m.displayName && "name", !m.birthDate && "birthDate", !m.country && "country", !m.interests?.length && "interests", !m.languages?.length && "languages"].filter(Boolean);
       if (missing.length) throw new HttpError(400, `Fill in: ${missing.join(", ")}`, "profile_incomplete");
     }
     res.json({ profile: db.updateProfile(u.id, patch) });
@@ -377,34 +376,22 @@ export function buildRouter(): Router {
   });
 
   // Nothing is stored: the numbers are turned into a throwaway profile for the rules engine.
-  // what the daily link check found, for manual review
-  r.get("/health/links", (_req, res) => res.json(linkReport()));
-
   r.get("/check", (req, res) => {
     const q = parse(checkQuery, req.query);
     const at = now();
     const birth = new Date(Date.UTC(at.getUTCFullYear() - q.age, at.getUTCMonth() - 6, at.getUTCDate()));
     const profile = { birthDate: birth.toISOString().slice(0, 10), grade: q.grade, country: q.country, citizenship: q.country } as Profile;
-    const down = deadLinks();
-    const rows = loadOpportunities().items.filter((o) => !o.officialUrl || !down.has(o.officialUrl)).map((o) => ({ o, el: evaluate(o, profile, at, req.lang) }));
-    const line = ({ o, el }: (typeof rows)[number]) => ({
-      id: o.id,
-      name: o.name,
-      url: o.officialUrl ?? "",
-      deadline: o.cycle.deadline ?? null,
-      closed: el.availability === "closed",
-      why: el.criteria.find((c) => c.status === "not_met")?.detail ?? el.criteria.find((c) => c.status === "unknown")?.detail ?? null,
-    });
-    const listOf = (v: string) => rows.filter((x) => x.el.verdict === v).map(line).sort((a, b) => Number(a.closed) - Number(b.closed) || (a.deadline ?? "9").localeCompare(b.deadline ?? "9"));
+    const rows = loadOpportunities().items.map((o) => ({ o, el: evaluate(o, profile, at, req.lang) }));
     const count = (v: string) => rows.filter((x) => x.el.verdict === v).length;
     const body: LockCheck = {
       total: rows.length,
       pass: count("meets_published"),
       unpublished: count("cannot_verify"),
       locked: count("not_eligible"),
-      passList: listOf("meets_published"),
-      unclearList: listOf("cannot_verify"),
-      lockedList: listOf("not_eligible"),
+      open: rows
+        .filter((x) => x.el.verdict === "meets_published" && x.el.availability === "open")
+        .sort((a, b) => (a.o.cycle.deadline ?? "9").localeCompare(b.o.cycle.deadline ?? "9"))
+        .map(({ o }) => ({ id: o.id, short: o.name.match(/\(([A-Z][A-Za-z]{1,9})\)/)?.[1] ?? o.name.replace(/ 20\d\d.*$/, ""), url: o.officialUrl ?? "", deadline: o.cycle.deadline ?? null })),
     };
     res.json(body);
   });
@@ -523,7 +510,7 @@ export function buildRouter(): Router {
     if (availabilityOf(opp, now()) === "closed") {
       throw new HttpError(409, "This cycle is closed; it cannot be added to your plan. Save it and re-check the official page for the next cycle.", "closed");
     }
-    const { application, created } = addToPlan(u.id, opp, req.lang, now());
+    const { application, created } = addToPlan(u.id, opp, req.lang);
     res.status(created ? 201 : 200).json({ application, created });
   });
   r.patch("/applications/:id", (req, res) => {

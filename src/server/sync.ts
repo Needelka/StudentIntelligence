@@ -6,15 +6,13 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { config } from "./config";
 import { catalog } from "./catalog";
-import { broken, checkLinks } from "./links";
 import { opportunitySchema, type Field, type Interest, type Opportunity } from "../shared/schema";
 
-const curatedLinks = () => (JSON.parse(readFileSync(config.dataFile, "utf8")).opportunities as { officialUrl: string | null }[]).flatMap((o) => (o.officialUrl ? [o.officialUrl] : []));
 const cacheFile = () => path.join(path.dirname(config.dbPath), "live.json");
 const EVERY = 6 * 60 * 60_000;
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
-type Cache = { sources: Record<string, Opportunity[]>; fails: Record<string, number>; linksAt: string; at: string };
+type Cache = { sources: Record<string, Opportunity[]>; dead: string[]; at: string };
 let cache: Cache | null = null;
 
 function load(): Cache {
@@ -24,15 +22,11 @@ function load(): Cache {
   } catch {
     /* a broken cache is simply rebuilt */
   }
-  cache ??= { sources: {}, fails: {}, linksAt: "", at: "" };
-  cache.fails ??= {};
-  cache.linksAt ??= "";
-  return cache;
+  return (cache ??= { sources: {}, dead: [], at: "" });
 }
 
 export const liveItems = () => Object.values(load().sources).flat();
-export const deadLinks = () => new Set(broken(load().fails));
-export const linkReport = () => ({ checkedAt: load().linksAt || null, broken: broken(load().fails), failing: load().fails });
+export const deadLinks = () => new Set(load().dead);
 
 const json = async (url: string) => {
   const res = await fetch(url, { headers: { accept: "application/json", "user-agent": "StudentRise/1.0 (student opportunity finder)" }, signal: AbortSignal.timeout(15_000) });
@@ -224,14 +218,24 @@ async function lichess(): Promise<Opportunity[]> {
     .filter(Boolean) as Opportunity[];
 }
 
-/** Once a day: every official link, curated records included. */
-async function dailyLinks(c: Cache) {
-  if (c.linksAt && Date.now() - Date.parse(c.linksAt) < 23 * 60 * 60_000) return;
-  const urls = [...catalog().map((o) => o.officialUrl!), ...curatedLinks()];
-  c.fails = await checkLinks(urls, c.fails);
-  c.linksAt = new Date().toISOString();
-  const bad = broken(c.fails);
-  if (bad.length) console.warn(`[links] needs manual review (${bad.length}):\n  ${bad.join("\n  ")}`);
+/** Hide catalog links that the site itself reports as gone. Other errors (bot walls, timeouts) keep the link. */
+async function checkLinks(): Promise<string[]> {
+  const urls = catalog().map((o) => o.officialUrl!);
+  const dead: string[] = [];
+  for (let i = 0; i < urls.length; i += 6) {
+    await Promise.all(
+      urls.slice(i, i + 6).map(async (u) => {
+        try {
+          const res = await fetch(u, { redirect: "follow", signal: AbortSignal.timeout(10_000) });
+          await res.body?.cancel();
+          if (res.status === 404 || res.status === 410) dead.push(u);
+        } catch {
+          /* unreachable right now is not proof the link is wrong */
+        }
+      }),
+    );
+  }
+  return dead;
 }
 
 export async function syncNow() {
@@ -245,7 +249,7 @@ export async function syncNow() {
       console.warn(`[sync] ${name} failed: ${(e as Error).message}`);
     }
   }
-  await dailyLinks(c);
+  c.dead = await checkLinks();
   c.at = new Date().toISOString();
   try {
     writeFileSync(cacheFile(), JSON.stringify(c));

@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import type { ApplicationRecord, OpportunityListItem } from "../../shared/schema";
 import { Avail, ErrorNote, Icon, LoadingBlock, Section, Spinner, Stamp, StarButton, Verdict, VerdictGlyph, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
 import { ApiError, del, get, post, put, useAsync } from "../lib";
-import { todo } from "../x/facts";
 
 export function OpportunityDetail() {
   const { id = "" } = useParams();
@@ -13,11 +12,6 @@ export function OpportunityDetail() {
   const toast = useToast();
   const res = useAsync(() => get<{ item: OpportunityListItem }>(`/opportunities/${id}`), [id]);
   const [busy, setBusy] = useState<string | null>(null);
-
-  const title = res.data?.item.opportunity.name;
-  useEffect(() => {
-    if (title) document.title = `${title} — StudentRise`;
-  }, [title]);
 
   if (res.loading && !res.data) {
     return (
@@ -41,6 +35,7 @@ export function OpportunityDetail() {
 
   const it = res.data.item;
   const o = it.opportunity;
+  document.title = `${o.name} — StudentRise`;
   const el = it.eligibility;
   const closed = el.availability === "closed";
   const linkOnly = o.verification.status === "listed" || o.verification.status === "auto";
@@ -87,13 +82,13 @@ export function OpportunityDetail() {
           <h1 className="h1" style={{ marginTop: 14, fontSize: "clamp(32px, 5.2vw, 68px)" }}>
             {o.name}
           </h1>
+          <p>{{ en: "Grades in the rules may follow another school system. US grade 11 is the second-to-last year: check your graduation year.", ru: "Классы в правилах могут быть по другой системе. 11 класс в США предпоследний: сверь год окончания школы.", uz: "Qoidalardagi sinflar boshqa tizimda bo‘lishi mumkin. AQShda 11-sinf oxirgidan oldingi yil: bitirish yilingni solishtir." }[lang]}</p>
           <p className="lede" style={{ marginTop: 18 }}>
             {L(o.summary)}
           </p>
           <div className="row" style={{ marginTop: 22, gap: 18 }}>
             {el.availability !== "unknown" && <Avail a={el.availability} />}
-            {!linkOnly && (el.verdict === "meets_published" && el.confirm.length ? <span className="verdict cannot">{t("x.pre", { n: el.confirm.length })}</span> : <Verdict v={el.verdict} />)}
-            {o.cost.kind !== "unknown" && <span className="x-costtag">{t(`cost.${o.cost.kind}`)}</span>}
+            {!linkOnly && <Verdict v={el.verdict} />}
             <Stamp status={o.verification.status} date={o.verification.lastVerified} />
           </div>
         </div>
@@ -130,14 +125,10 @@ export function OpportunityDetail() {
       )}
 
       {linkOnly && <p className="sr-note">{t("sr.check")}</p>}
-      {o.linkDown && <p className="sr-note x-warn">{t("x.linkDown")}</p>}
-      <p className="sr-note">
-        <b>{t("x.todo")}:</b> {todo(o, t, lang).replace(/\.$/, "")}. {!linkOnly && t("x.noGuarantee")}
-      </p>
 
       {!linkOnly && <Section n="01" label={t("det.eligibility")}>
         <div className="row" style={{ marginBottom: 18 }}>
-          {el.verdict === "meets_published" && el.confirm.length ? <span className="verdict cannot">{t("x.pre", { n: el.confirm.length })}</span> : <Verdict v={el.verdict} />}
+          <Verdict v={el.verdict} />
         </div>
         {el.caveats.length > 0 && (
           <ul className="lines" style={{ marginBottom: 20 }}>
@@ -181,10 +172,10 @@ export function OpportunityDetail() {
         <summary>{t("det.dates")}</summary>
         <dl className="kv">
           <dt>{t("det.cycle")}</dt>
-          <dd>{o.cycle.labelText ? L(o.cycle.labelText) : o.cycle.label}</dd>
+          <dd>{o.cycle.label}</dd>
           <dt>{t("d.deadline")}</dt>
           <dd>
-            {o.cycle.deadlineTextL ? L(o.cycle.deadlineTextL) : (o.cycle.deadlineText ?? t("det.noDeadline"))}
+            {o.cycle.deadlineText ?? t("det.noDeadline")}
             {o.cycle.deadline && <span className="muted small"> ({orgTime(o.cycle.deadline)})</span>}
           </dd>
           {(o.cycle.eventStart || o.cycle.eventEnd) && (

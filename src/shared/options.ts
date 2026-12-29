@@ -28,8 +28,7 @@ export const SKILL_OPTIONS: readonly Option[] = [
   // study
   ["Mathematics", "Математика", "Matematika"], ["Physics", "Физика", "Fizika"], ["Chemistry", "Химия", "Kimyo"],
   ["Biology", "Биология", "Biologiya"], ["Astronomy", "Астрономия", "Astronomiya"], ["Economics", "Экономика", "Iqtisodiyot"],
-  ["History", "История", "Tarix"], ["Research", "Исследования", "Tadqiqot"], ["Lab work", "Лабораторные опыты", "Laboratoriya ishlari"],
-  ["Essay writing", "Эссе", "Esse yozish"],
+  ["History", "История", "Tarix"], ["Research", "Исследования", "Tadqiqot"],
   // creative
   ["Drawing", "Рисование", "Rasm chizish"], ["Graphic design", "Графический дизайн", "Grafik dizayn"], ["UI/UX design", "UI/UX-дизайн", "UI/UX dizayn"],
   ["Figma", "Figma", "Figma"], ["Photography", "Фотография", "Fotografiya"], ["Video editing", "Видеомонтаж", "Video montaj"],

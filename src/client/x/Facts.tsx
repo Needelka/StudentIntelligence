@@ -23,15 +23,13 @@ export function Facts({ item }: { item: OpportunityListItem }) {
   // "todo" falls back to the summary; only a real instruction belongs in this cell
   const summary = o.summary[lang] ?? o.summary.en;
   const action = todo(o, t, lang);
-  const cost = o.cost.kind === "unknown" ? null : t(`cost.${o.cost.kind}`);
 
   return (
     <div className="x-facts">
       <p className="x-about">{summary}</p>
-      {o.linkDown && <p className="x-warn">{t("x.linkDown")}</p>}
       {known ? (
         <dl>
-          {([["x.when", when], ["x.where", where], ["x.prize", prize], ["x.cost", cost], ["x.todo", action === summary ? null : action]] as const).map(
+          {([["x.when", when], ["x.where", where], ["x.prize", prize], ["x.todo", action === summary ? null : action]] as const).map(
             ([k, v]) =>
               v && (
                 <div key={k} className={k === "x.prize" ? "gold" : undefined}>

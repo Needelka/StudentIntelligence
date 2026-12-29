@@ -1,4 +1,3 @@
-import { isRegular } from "../shared/activity";
 import type { OpportunityListItem } from "../shared/schema";
 import { useToast } from "./components/ui";
 import { ApiError, del, get, put, useAsync } from "./lib";
@@ -21,13 +20,6 @@ export function useEvents() {
 }
 
 export const usable = (i: OpportunityListItem) => i.eligibility.availability !== "closed" && i.eligibility.verdict !== "not_eligible";
-/** "Soon" means this many days everywhere: the dashboard number, the tab it opens and the label. */
-export const SOON_DAYS = 14;
-export const regular = (i: OpportunityListItem) => isRegular(i.opportunity);
-export const dueIn = (i: OpportunityListItem, days: number) => i.daysLeft != null && i.daysLeft >= 0 && i.daysLeft <= days;
-/** The student's own list: one definition for the dashboard and the event list. */
-export const forMe = (i: OpportunityListItem) => i.fits && usable(i) && !regular(i);
-
 export const deadlineTime = (i: OpportunityListItem) => (i.opportunity.cycle.deadline ? new Date(i.opportunity.cycle.deadline).getTime() : Infinity);
 
 export function matches(i: OpportunityListItem, q: string, fieldName: string) {

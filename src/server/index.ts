@@ -29,11 +29,8 @@ async function mountFrontend() {
       process.exit(1);
     }
     app.use(express.static(dist, { index: false, redirect: false, maxAge: "1h" }));
-    // unknown addresses still get the app (it draws the "not found" page), with an honest status code
-    const PAGE = /^(\/(signin|signup|forgot|reset|verify|3d|privacy|onboarding|ustoz|advice|advisor|growth|plan|profile|roadmap)|\/opportunities(\/[a-z0-9-]+)?)?\/?$/;
-    const code = (rest: string) => (PAGE.test(rest) ? 200 : 404);
-    app.get(/^\/(en|ru|uz)(\/.*)?$/, (req, res) => res.status(code(req.path.slice(3))).sendFile(path.join(dist, req.path.split("/")[1], "index.html")));
-    app.get(/^(?!\/api\/).*/, (req, res) => res.status(code(req.path)).sendFile(path.join(dist, "index.html")));
+    app.get(/^\/(en|ru|uz)(\/.*)?$/, (req, res) => res.sendFile(path.join(dist, req.path.split("/")[1], "index.html")));
+    app.get(/^(?!\/api\/).*/, (_req, res) => res.sendFile(path.join(dist, "index.html")));
   } else {
     const { createServer } = await import("vite");
     const vite = await createServer({

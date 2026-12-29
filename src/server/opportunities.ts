@@ -84,14 +84,13 @@ function withFacts(o: Opportunity): Opportunity {
 export function allOpportunities(): Opportunity[] {
   const seen = new Set<string>();
   const out: Opportunity[] = [];
-  const down = deadLinks();
   const curated = loadOpportunities().items.map((o) => (o.field ? o : { ...o, field: fieldOf(o) }));
-  const extra = process.env.CATALOG === "0" ? [] : [...catalog().filter((o) => !down.has(o.officialUrl!)), ...liveItems()];
+  const extra = process.env.CATALOG === "0" ? [] : [...catalog().filter((o) => !deadLinks().has(o.officialUrl!)), ...liveItems()];
   for (const o of [...curated, ...extra]) {
     const k = nameKey(o.name) || o.id;
     if (seen.has(k) || seen.has(o.id)) continue;
     seen.add(k).add(o.id);
-    out.push(o.officialUrl && down.has(o.officialUrl) ? { ...withFacts(o), linkDown: true } : withFacts(o));
+    out.push(withFacts(o));
   }
   return out;
 }

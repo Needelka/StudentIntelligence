@@ -344,12 +344,6 @@ export function Auth({ mode }: { mode: AuthMode }) {
                 </p>
               )}
 
-              {(mode === "up" || mode === "in") && (
-                <p className="au-policy">
-                  <Link to="/privacy">{t("x.privacy.read")}</Link>
-                </p>
-              )}
-
               <button className="au-primary" type="submit" disabled={busy || (mode === "reset" && !token)}>
                 {busy ? <Spinner /> : { in: t("au.49"), up: t("au.50"), forgot: t("au.51"), reset: t("au.52"), verify: "" }[mode]}
               </button>
@@ -402,6 +396,7 @@ function ResendForm({ onSend }: { onSend: (email: string) => Promise<void> }) {
       </Field>
       {err && <p className="au-err" role="alert">{err}</p>}
       <button className="au-primary" disabled={busy}>{busy ? <Spinner /> : t("au.58")}</button>
+    {mode === "up" && <a href="/privacy" target="_blank" rel="noreferrer">{t("p.link")}</a>}
     </form>
   );
 }

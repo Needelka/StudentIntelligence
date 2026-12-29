@@ -73,7 +73,7 @@ function ageCriterion(opp: Opportunity, p: Profile | null, now: Date, lang: Lang
       id: "age",
       label,
       status: "unknown",
-      detail: t(lang, `Rule: ${range}. Add your date of birth to check it.`, `Правило: ${range}. Укажи дату рождения, чтобы проверить.`, `Qoida: ${range}. Tekshirish uchun tug‘ilgan sanangizni kiriting.`),
+      detail: t(lang, `Rule: ${range}. Add your date of birth to check it.`, `Правило: ${range}. Укажите дату рождения, чтобы проверить.`, `Qoida: ${range}. Tekshirish uchun tug‘ilgan sanangizni kiriting.`),
     };
   }
 
@@ -97,7 +97,7 @@ function ageCriterion(opp: Opportunity, p: Profile | null, now: Date, lang: Lang
       detail: t(
         lang,
         `${(rule.note?.en ?? `Rule: ${range}`).replace(/\.$/, "")}. ${okMin && okMax ? "You satisfy both dates." : "You do not satisfy this rule for the published dates."}`,
-        `${(rule.note?.ru ?? `Правило: ${range}`).replace(/\.$/, "")}. ${okMin && okMax ? "Ты подходишь по обеим датам." : "По опубликованным датам ты не подходишь."}`, `${(rule.note?.uz ?? `Qoida: ${range}`).replace(/\.$/, "")}. ${okMin && okMax ? "Siz ikkala sana bo‘yicha ham mossiz." : "E’lon qilingan sanalar bo‘yicha siz mos emassiz."}`,
+        `${(rule.note?.ru ?? `Правило: ${range}`).replace(/\.$/, "")}. ${okMin && okMax ? "Вы подходите по обеим датам." : "По опубликованным датам вы не подходите."}`, `${(rule.note?.uz ?? `Qoida: ${range}`).replace(/\.$/, "")}. ${okMin && okMax ? "Siz ikkala sana bo‘yicha ham mossiz." : "E’lon qilingan sanalar bo‘yicha siz mos emassiz."}`,
       ),
     };
   }
@@ -107,15 +107,15 @@ function ageCriterion(opp: Opportunity, p: Profile | null, now: Date, lang: Lang
   if (at) {
     const age = ageOn(p.birthDate, at);
     const ok = (rule.min == null || age >= rule.min) && (rule.max == null || age <= rule.max);
-    const atText = new Intl.DateTimeFormat(lang === "ru" ? "ru-RU" : lang === "uz" ? "uz-Latn-UZ" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(at).replace(/\s*г\.$/, "");
+    const atText = at.toISOString().slice(0, 10);
     return {
       id: "age",
       label,
       status: ok ? "met" : "not_met",
       detail: t(
         lang,
-        `${note} On ${atText} you will be ${age}.`,
-        `${note} ${atText} года тебе будет ${age}.`, `${note} ${atText} sanasida yoshing ${age} bo‘ladi.`,
+        `${note} You will be ${age} on ${atText}.`,
+        `${note} На ${atText} тебе будет ${age}.`, `${note} ${atText} sanasida yoshingiz ${age} bo‘ladi.`,
       ),
     };
   }
@@ -132,10 +132,10 @@ function ageCriterion(opp: Opportunity, p: Profile | null, now: Date, lang: Lang
   else status = "unknown";
   const suffix =
     status === "met"
-      ? t(lang, `You are ${age}; the cut-off date is not published, but you are clearly inside the range.`, `Тебе ${age}; дата отсечения не опубликована, но ты уверенно попадаешь в диапазон.`, `Yoshingiz ${age}; hisoblash sanasi e’lon qilinmagan, lekin siz oraliqqa aniq tushasiz.`)
+      ? t(lang, `You are ${age}; the cut-off date is not published, but you are clearly inside the range.`, `Вам ${age}; дата отсечения не опубликована, но вы уверенно попадаете в диапазон.`, `Yoshingiz ${age}; hisoblash sanasi e’lon qilinmagan, lekin siz oraliqqa aniq tushasiz.`)
       : status === "not_met"
-        ? t(lang, `You are ${age}, outside the range.`, `Тебе ${age}, это вне диапазона.`, `Yoshingiz ${age}, bu oraliqdan tashqarida.`)
-        : t(lang, `You are ${age}; the cut-off date is not published and you are near the edge of the range.`, `Тебе ${age}; дата отсечения не опубликована, а ты на границе диапазона.`, `Yoshingiz ${age}; hisoblash sanasi e’lon qilinmagan, siz esa oraliq chegarasidasiz.`);
+        ? t(lang, `You are ${age}, outside the range.`, `Вам ${age}, это вне диапазона.`, `Yoshingiz ${age}, bu oraliqdan tashqarida.`)
+        : t(lang, `You are ${age}; the cut-off date is not published and you are near the edge of the range.`, `Вам ${age}; дата отсечения не опубликована, а вы на границе диапазона.`, `Yoshingiz ${age}; hisoblash sanasi e’lon qilinmagan, siz esa oraliq chegarasidasiz.`);
   return { id: "age", label, status, detail: `${note} ${suffix}` };
 }
 
@@ -149,7 +149,7 @@ function gradeCriterion(opp: Opportunity, p: Profile | null, lang: Lang): Criter
       id: "grade",
       label,
       status: "unknown",
-      detail: t(lang, `Rule: grades ${range}. Add your grade to check it.`, `Правило: классы ${range}. Укажи свой класс, чтобы проверить.`, `Qoida: ${range}-sinflar. Tekshirish uchun sinfingizni kiriting.`),
+      detail: t(lang, `Rule: grades ${range}. Add your grade to check it.`, `Правило: классы ${range}. Укажите свой класс, чтобы проверить.`, `Qoida: ${range}-sinflar. Tekshirish uchun sinfingizni kiriting.`),
     };
   }
   const ok = p.grade >= rule.min && p.grade <= rule.max;
@@ -160,33 +160,8 @@ function gradeCriterion(opp: Opportunity, p: Profile | null, lang: Lang): Criter
     detail: t(
       lang,
       `Rule: grades ${range}. You are in grade ${p.grade}.`,
-      `Правило: классы ${range}. Ты учишься в ${p.grade}-м классе.`, `Qoida: ${range}-sinflar. Siz ${p.grade}-sinfdasiz.`,
+      `Правило: классы ${range}. Вы учитесь в ${p.grade}-м классе.`, `Qoida: ${range}-sinflar. Siz ${p.grade}-sinfdasiz.`,
     ),
-  };
-}
-
-/** Years of school differ by country, so sources that name a leaving year are checked against the year, not the grade. */
-function graduationCriterion(opp: Opportunity, p: Profile | null, lang: Lang): Criterion | null {
-  const years = opp.eligibility.graduationYears;
-  if (!years?.length) return null;
-  const label = t(lang, "School leaving year", "Год выпуска", "Bitiruv yili");
-  const list = years.join(t(lang, " or ", " или ", " yoki "));
-  const us = p?.country === "UZ"
-    ? t(lang, " School in Uzbekistan has 11 years and US school has 12, so go by the leaving year, not the grade number.", " В Узбекистане учатся 11 лет, а в США 12, поэтому ориентируйтесь на год выпуска, а не на номер класса.", " O‘zbekistonda maktab 11 yillik, AQShda 12 yillik, shuning uchun sinf raqamiga emas, bitiruv yiliga qarang.")
-    : "";
-  if (p?.graduationYear == null) {
-    return {
-      id: "graduation",
-      label,
-      status: "unknown",
-      detail: t(lang, `Rule: you finish school in ${list}. Add your leaving year to check.`, `Правило: выпуск из школы в ${list}. Укажи год выпуска, чтобы проверить.`, `Qoida: maktabni ${list}-yilda bitirish. Tekshirish uchun bitiruv yilingizni kiriting.`) + us,
-    };
-  }
-  return {
-    id: "graduation",
-    label,
-    status: years.includes(p.graduationYear) ? "met" : "not_met",
-    detail: t(lang, `Rule: you finish school in ${list}. You finish in ${p.graduationYear}.`, `Правило: выпуск из школы в ${list}. Твой выпуск: ${p.graduationYear}.`, `Qoida: maktabni ${list}-yilda bitirish. Siz ${p.graduationYear}-yilda bitirasiz.`) + us,
   };
 }
 
@@ -228,7 +203,7 @@ function placeCriterion(
       detail: t(
         lang,
         `Limited to: ${list.join(", ")}. Add your ${kind === "country" ? "country" : "citizenship"} to check.`,
-        `Ограничено: ${list.join(", ")}. Укажи ${kind === "country" ? "страну" : "гражданство"}, чтобы проверить.`, `Faqat: ${list.join(", ")}. Tekshirish uchun ${kind === "country" ? "davlatingizni" : "fuqaroligingizni"} kiriting.`,
+        `Ограничено: ${list.join(", ")}. Укажите ${kind === "country" ? "страну" : "гражданство"}, чтобы проверить.`, `Faqat: ${list.join(", ")}. Tekshirish uchun ${kind === "country" ? "davlatingizni" : "fuqaroligingizni"} kiriting.`,
       ),
     };
   }
@@ -240,7 +215,7 @@ function placeCriterion(
     detail: t(
       lang,
       `Limited to: ${list.join(", ")}. Yours: ${value}.`,
-      `Ограничено: ${list.join(", ")}. У тебя: ${value}.`, `Faqat: ${list.join(", ")}. Sizniki: ${value}.`,
+      `Ограничено: ${list.join(", ")}. У вас: ${value}.`, `Faqat: ${list.join(", ")}. Sizniki: ${value}.`,
     ),
   };
 }
@@ -253,7 +228,6 @@ export function evaluate(opp: Opportunity, profile: Profile | null, now: Date, l
   const criteria = [
     ageCriterion(opp, profile, now, lang),
     gradeCriterion(opp, profile, lang),
-    graduationCriterion(opp, profile, lang),
     placeCriterion("country", opp, profile, lang),
     placeCriterion("citizenship", opp, profile, lang),
   ].filter((c): c is Criterion => c !== null);
@@ -273,7 +247,7 @@ export function evaluate(opp: Opportunity, profile: Profile | null, now: Date, l
       t(
         lang,
         "This record comes from a non-official source only, so eligibility cannot be confirmed. Check the organizer's own page.",
-        "Эта запись основана только на неофициальном источнике, поэтому соответствие подтвердить нельзя. Проверь страницу организатора.", "Bu yozuv faqat norasmiy manbaga asoslangan, shuning uchun moslikni tasdiqlab bo‘lmaydi. Tashkilotchining o‘z sahifasini tekshiring.",
+        "Эта запись основана только на неофициальном источнике, поэтому соответствие подтвердить нельзя. Проверьте страницу организатора.", "Bu yozuv faqat norasmiy manbaga asoslangan, shuning uchun moslikni tasdiqlab bo‘lmaydi. Tashkilotchining o‘z sahifasini tekshiring.",
       ),
     );
   }
@@ -296,7 +270,7 @@ export function evaluate(opp: Opportunity, profile: Profile | null, now: Date, l
     );
   }
   if (!profile) {
-    caveats.push(t(lang, "Create a profile to check this against your details.", "Создай профиль, чтобы проверить по своим данным.", "O‘z ma’lumotlaringiz bilan tekshirish uchun profil yarating."));
+    caveats.push(t(lang, "Create a profile to check this against your details.", "Создайте профиль, чтобы проверить по вашим данным.", "O‘z ma’lumotlaringiz bilan tekshirish uchun profil yarating."));
   }
 
   return { verdict, availability, criteria, confirm, caveats };
@@ -304,7 +278,7 @@ export function evaluate(opp: Opportunity, profile: Profile | null, now: Date, l
 
 /** Should this appear under "For you"? Interests, age and country, using only what is known. */
 export function fitsProfile(opp: Opportunity, profile: Profile | null, now: Date, el: EligibilityResult): boolean {
-  if (!profile || opp.linkDown || el.availability === "closed" || el.verdict === "not_eligible") return false;
+  if (!profile || el.availability === "closed" || el.verdict === "not_eligible") return false;
   if (!opp.tags.some((tag) => profile.interests.includes(tag))) return false;
   // the category shown on the card must itself be one the student chose
   if (opp.field && !TAGS[opp.field].some((i) => profile.interests.includes(i))) return false;

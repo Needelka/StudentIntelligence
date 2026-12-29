@@ -160,8 +160,6 @@ const lastId = (r: { lastInsertRowid: number | bigint }) => Number(r.lastInsertR
 /* accounts: optional email + password on top of the anonymous session token */
 {
   const cols = (db.prepare("PRAGMA table_info(users)").all() as { name: string }[]).map((c) => c.name);
-  const taskCols = (db.prepare("PRAGMA table_info(app_tasks)").all() as { name: string }[]).map((c) => c.name);
-  if (!taskCols.includes("kind")) db.exec("ALTER TABLE app_tasks ADD COLUMN kind TEXT NOT NULL DEFAULT 'apply'");
   if (!cols.includes("email")) db.exec("ALTER TABLE users ADD COLUMN email TEXT");
   if (!cols.includes("password_hash")) db.exec("ALTER TABLE users ADD COLUMN password_hash TEXT");
   db.exec("CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email) WHERE email IS NOT NULL");
@@ -172,7 +170,6 @@ const lastId = (r: { lastInsertRowid: number | bigint }) => Number(r.lastInsertR
   }
   if (!cols.includes("google_sub")) db.exec("ALTER TABLE users ADD COLUMN google_sub TEXT");
   if (!cols.includes("picture")) db.exec("ALTER TABLE users ADD COLUMN picture TEXT");
-  if (!cols.includes("graduation_year")) db.exec("ALTER TABLE users ADD COLUMN graduation_year INTEGER");
   db.exec("CREATE UNIQUE INDEX IF NOT EXISTS users_google ON users(google_sub) WHERE google_sub IS NOT NULL");
   db.exec(`CREATE TABLE IF NOT EXISTS auth_tokens (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -208,7 +205,6 @@ function toProfile(r: Row): Profile {
     country: r.country ?? null,
     citizenship: r.citizenship ?? null,
     grade: r.grade ?? null,
-    graduationYear: r.graduation_year ?? null,
     languages: knownOnly(LANGUAGE_OPTIONS, json(r.languages, [])),
     interests: json<Interest[]>(r.interests, []),
     skills: knownOnly(SKILL_OPTIONS, json(r.skills, [])),
@@ -251,14 +247,13 @@ export function updateProfile(userId: string, patch: Partial<ProfileInput>): Pro
   if (!cur) throw new Error("User not found");
   const next = { ...cur, ...Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined)) } as Profile;
   run(
-    `UPDATE users SET display_name=?, birth_date=?, country=?, citizenship=?, grade=?, graduation_year=?, languages=?, interests=?,
+    `UPDATE users SET display_name=?, birth_date=?, country=?, citizenship=?, grade=?, languages=?, interests=?,
        skills=?, goals=?, current_projects=?, onboarded=? WHERE id=?`,
     next.displayName,
     next.birthDate ?? null,
     next.country ?? null,
     next.citizenship ?? null,
     next.grade ?? null,
-    next.graduationYear ?? null,
     JSON.stringify(next.languages),
     JSON.stringify(next.interests),
     JSON.stringify(next.skills),
@@ -475,7 +470,6 @@ function hydrateApplication(r: Row): ApplicationRecord {
     id: t.id,
     title: t.title,
     due: t.due ?? null,
-    kind: t.kind === "prep" ? "prep" : "apply",
     done: !!t.done,
   }));
   const docs: DocItem[] = all("SELECT * FROM app_docs WHERE application_id = ? ORDER BY id", r.id).map((d) => ({
@@ -512,7 +506,7 @@ export function createApplication(
   userId: string,
   oppId: string,
   deadline: string | null,
-  tasks: { title: string; due?: string | null; kind?: "prep" | "apply" }[],
+  tasks: { title: string; due?: string | null }[],
   docs: string[],
 ): ApplicationRecord {
   return tx(() => {
@@ -526,7 +520,7 @@ export function createApplication(
         iso(),
       ),
     );
-    for (const t of tasks) run("INSERT INTO app_tasks (application_id, title, due, kind) VALUES (?,?,?,?)", id, t.title, t.due ?? null, t.kind ?? "apply");
+    for (const t of tasks) run("INSERT INTO app_tasks (application_id, title, due) VALUES (?,?,?)", id, t.title, t.due ?? null);
     for (const d of docs) run("INSERT INTO app_docs (application_id, name) VALUES (?,?)", id, d);
     return getApplication(userId, id)!;
   });

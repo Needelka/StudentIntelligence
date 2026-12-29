@@ -210,7 +210,7 @@ function PlainTalk({ later }: { later: () => void }) {
       ];
     }),
     { key: "example", q: t("x.iv.example"), options: [], multi: false },
-    { key: "goal", q: t("iv.goal"), options: [1, 2, 3, 4].map((n) => t(`iv.goal${n}`)), multi: false },
+    { key: "goal", q: t("iv.goal"), options: [], multi: false },
   ];
   const [turns, setTurns] = useState<Turn[]>(() => [{ from: "bot", text: `${t("iv.hi", { name: profile.displayName })} ${steps[0]!.q}` }]);
   const [answers, setAnswers] = useState<string[]>([]);

@@ -94,7 +94,7 @@ async function phaseA() {
 
     const bad = await c.req("PUT", "/profile", { grade: 99 });
     ok(bad.status === 400, "invalid grade rejected", bad.status);
-    const upd = await c.req("PUT", "/profile", { displayName: "Test", birthDate: "2010-03-14", country: "UZ", citizenship: "UZ", graduationYear: 2028, grade: 10, interests: ["space", "tech"], languages: ["Uzbek", "English"], onboarded: true });
+    const upd = await c.req("PUT", "/profile", { displayName: "Test", birthDate: "2010-03-14", country: "UZ", citizenship: "UZ", grade: 10, interests: ["space", "tech"], languages: ["Uzbek", "English"], onboarded: true });
     ok(upd.status === 200 && upd.json.profile.grade === 10, "profile update");
 
     const all = await c.req("GET", "/opportunities?status=all");

@@ -3,7 +3,6 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
 import { LangSwitch } from "./LangSwitch";
-import { BrandMark, Icon } from "./ui";
 import { CommandPalette } from "./CommandPalette";
 import { Avatar } from "./Avatar";
 
@@ -38,41 +37,21 @@ export function Layout() {
   }, []);
 
   return (
-    <div className="shell dz x x-app">
-      <aside className="x-side">
-        <Link to="/" className="x-brand" aria-label="StudentRise">
-          <BrandMark />
-          <span>
-            Student<i>Rise</i>
-          </span>
-        </Link>
-        <nav aria-label={t("x.aria.main")}>
-          {NAV.map(([to, k, d]) => (
-            <Link key={to} to={to} className={here(to) ? "on" : ""} aria-current={here(to) ? "page" : undefined}>
-              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden>
-                <path d={d} />
-              </svg>
-              <span>{t(k)}</span>
-            </Link>
+    <div className="shell dz x w-app">
+      <header className="w-nav">
+        <Link to="/" className="w-logo">StudentRise</Link>
+        <nav aria-label={t("p.nav")}>
+          {NAV.map(([to, k]) => (
+            <Link key={to} to={to} className={here(to) ? "on" : ""} aria-current={here(to) ? "page" : undefined}>{t(k)}</Link>
           ))}
         </nav>
-      </aside>
-      <div className="x-body">
-        <header className="x-topbar">
-          <button type="button" className="x-search" onClick={() => setCmd(true)} aria-label={t("cmd.open")}>
-            <Icon name="search" size={17} />
-            <span>{t("common.search")}</span>
-          </button>
-          <LangSwitch />
-          <Link to="/profile" className={here("/profile") ? "x-me on" : "x-me"}>
-            <span>{profile?.displayName || t("sr.me")}</span>
-            <Avatar />
-          </Link>
-        </header>
-        <main className="main x-main" key={loc.pathname} data-page={loc.pathname.split("/")[1] || "home"}>
-          <Outlet />
-        </main>
-      </div>
+        <button type="button" onClick={() => setCmd(true)} aria-label={t("cmd.open")}>{t("common.search")}</button>
+        <LangSwitch />
+        <Link to="/profile" className="w-me">{profile?.displayName || t("sr.me")}</Link>
+      </header>
+      <main className="main x-main" key={loc.pathname} data-page={loc.pathname.split("/")[1] || "home"}>
+        <Outlet />
+      </main>
       {cmd && <CommandPalette onClose={() => setCmd(false)} />}
     </div>
   );

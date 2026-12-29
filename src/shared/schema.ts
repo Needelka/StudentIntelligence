@@ -104,8 +104,6 @@ export const opportunitySchema = z.object({
   format: z.enum(["online", "in_person", "hybrid", "unknown"]),
   summary: localized,
   officialUrl: z.string().url().nullable(),
-  /** set when the official link stopped opening: the record is not recommended until someone reviews it */
-  linkDown: z.boolean().optional(),
   /** prize as published by the organiser or its platform; absent when not published */
   prize: z.string().max(80).optional(),
   /** when, where and prize as read from the source named here; shown on the event card itself */
@@ -116,8 +114,6 @@ export const opportunitySchema = z.object({
   }),
   cycle: z.object({
     label: z.string(),
-    labelText: localized.optional(),
-    deadlineTextL: localized.optional(),
     status: z.enum(["open", "closed", "upcoming", "unknown"]),
     deadline: isoDateTime.nullable(),
     deadlineText: z.string().nullable(),
@@ -129,8 +125,6 @@ export const opportunitySchema = z.object({
   eligibility: z.object({
     age: ageRule.nullable(),
     grades: gradeRule.nullable(),
-    /** school leaving years the source accepts (school systems differ, so this beats a US grade number) */
-    graduationYears: z.array(z.number().int()).optional(),
     countries: placeRule,
     citizenship: placeRule,
     checks: z.array(z.object({ id: z.string(), text: localized })),
@@ -199,7 +193,6 @@ export const profileInputSchema = z.object({
   country: z.string().length(2).nullable().optional(),
   citizenship: z.string().length(2).nullable().optional(),
   grade: z.number().int().min(1).max(12).nullable().optional(),
-  graduationYear: z.number().int().min(2025).max(2045).nullable().optional(),
   languages: z.array(fromList(LANGUAGE_OPTIONS)).max(10).optional(),
   interests: z.array(z.enum(INTERESTS)).max(14).optional(),
   skills: z.array(fromList(SKILL_OPTIONS)).max(30).optional(),
@@ -218,7 +211,6 @@ export interface Profile {
   country: string | null;
   citizenship: string | null;
   grade: number | null;
-  graduationYear: number | null;
   languages: string[];
   interests: Interest[];
   skills: string[];
@@ -266,8 +258,6 @@ export interface TaskItem {
   title: string;
   due: string | null;
   done: boolean;
-  /** prep = getting ready (general advice); apply = the application itself */
-  kind?: "prep" | "apply";
 }
 export interface DocItem {
   id: number;
@@ -396,22 +386,13 @@ export interface GrowthInsights {
 }
 
 /** Anonymous first-screen check: published age, grade and country rules only. */
-export interface LockLine {
-  id: string;
-  name: string;
-  url: string;
-  deadline: string | null;
-  closed: boolean;
-  why: string | null;
-}
 export interface LockCheck {
   total: number;
   pass: number;
   unpublished: number;
   locked: number;
-  passList: LockLine[];
-  unclearList: LockLine[];
-  lockedList: LockLine[];}
+  open: { id: string; short: string; url: string; deadline: string | null }[];
+}
 
 /** What the student thought of a suggestion; used to reorder the next ones. */
 export const REASONS = ["interesting", "level", "prize", "hard", "boring", "dates", "far"] as const;

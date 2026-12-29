@@ -170,44 +170,6 @@ function Frame({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** One worked example of the whole idea: who, what, what is missing, what to do for four weeks. */
-function Chain() {
-  const { t } = useI18n();
-  return (
-    <section className="ch z-wrap" aria-labelledby="ch-h">
-      <h2 id="ch-h">{t("ch.h")}</h2>
-      <p className="ch-sub">{t("ch.sub")}</p>
-      <ol className="ch-row">
-        {[1, 2, 3].map((n) => (
-          <li key={n}>
-            <span>{t(`ch.${n}k`)}</span>
-            <b>{t(`ch.${n}h`)}</b>
-            <p>{t(`ch.${n}p`)}</p>
-          </li>
-        ))}
-      </ol>
-      <ol className="ch-weeks">
-        {[1, 2, 3, 4].map((n) => (
-          <li key={n}>
-            <span>{t("ch.week", { n })}</span>
-            <p>{t(`ch.w${n}`)}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="ch-two">
-        <p>
-          <b>{t("x.part.prep")}</b>
-          {t("ch.prep")}
-        </p>
-        <p>
-          <b>{t("x.part.apply")}</b>
-          {t("ch.apply")}
-        </p>
-      </div>
-    </section>
-  );
-}
-
 /** Who we want to work with. Names go here only after an organisation agrees. */
 function Partners() {
   const { t } = useI18n();
@@ -489,7 +451,6 @@ export function Welcome() {
           </ul>
         </section>
 
-        <Chain />
         <Partners />
       <Steps />
         <Tagline />
@@ -500,7 +461,7 @@ export function Welcome() {
         <section className="z-wrap fin" id="check">
           <h2>{t("z.fin.h")}</h2>
           <p className="fin-sub">{t("z.fin.sub")}</p>
-          <Lock records={(all.data?.items ?? []).filter((i) => !i.opportunity.linkDown && i.eligibility.availability !== "closed" && (i.opportunity.verification.status === "verified" || i.opportunity.verification.status === "partial"))} />
+          <Lock records={(all.data?.items ?? []).filter((i) => i.opportunity.verification.status === "verified" || i.opportunity.verification.status === "partial")} />
           <p className="fin-after">{t("z.fin.after")}</p>
           <Link to="/signup" className="btn z-go btn-lg">
             {t("z.cta")}
@@ -509,7 +470,7 @@ export function Welcome() {
       </main>
 
       <footer className="z-foot">
-        <nav aria-label={t("x.aria.foot")}>
+        <nav aria-label="Footer">
           <a href="#how" onClick={(e) => (e.preventDefault(), goTo("how"))}>
             {t("z.nav.how")}
           </a>
@@ -521,7 +482,6 @@ export function Welcome() {
           </a>
           <Link to="/signin">{t("z.nav.login")}</Link>
           <Link to="/signup">{t("z.nav.start")}</Link>
-          <Link to="/privacy">{t("x.privacy")}</Link>
         </nav>
         <p className="z-copy">{t("z.foot.copy")}</p>
         <div className="z-fog" aria-hidden>

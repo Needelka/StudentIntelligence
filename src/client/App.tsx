@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { NotFound, Privacy } from "./pages/Privacy";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { ToastProvider } from "./components/ui";
@@ -18,14 +19,7 @@ import { Roadmap } from "./pages/Roadmap";
 import { Welcome } from "./pages/Welcome";
 import { Landing } from "./pages/Landing";
 import { Auth } from "./pages/Auth";
-import { Privacy } from "./x/Privacy";
-import { NotFound } from "./x/NotFound";
-
-const TITLES: Record<string, string> = {
-  "": "", signin: "au.17", signup: "au.18", forgot: "au.19", reset: "au.20", verify: "au.21", "3d": "",
-  privacy: "x.privacy", onboarding: "x.t.onb", ustoz: "x.t.ustoz", advice: "u.advice", advisor: "u.chat",
-  opportunities: "sr.allTab", growth: "db.grow", plan: "sr.mine", profile: "x.t.profile", roadmap: "sr.mine",
-};
+import { ASKED, LangGate } from "./x/LangGate";
 
 function Gate() {
   return <Pages />;
@@ -35,14 +29,24 @@ function Pages() {
   const { profile, loading } = useSession();
   const { lang } = useI18n();
   const loc = useLocation();
-  const { t } = useI18n();
-  // every page has its own tab name; an event page sets its own name once loaded
+  const [asked, setAsked] = useState(() => {
+    try {
+      return sessionStorage.getItem(ASKED) === "1";
+    } catch {
+      return false;
+    }
+  });
   useEffect(() => {
-    const first = loc.pathname.split("/")[1] ?? "";
-    if (loc.pathname.startsWith("/opportunities/")) return;
-    const key = TITLES[first];
-    document.title = key === "" ? "StudentRise" : `${t(key ?? "x.nf.h")} — StudentRise`;
-  }, [loc.pathname, t]);
+    // signed out: ask again after the next sign-in
+    if (!loading && !profile) {
+      try {
+        sessionStorage.removeItem(ASKED);
+      } catch {
+        /* storage blocked */
+      }
+      setAsked(false);
+    }
+  }, [loading, profile]);
   if (loading) return null;
   if (!profile)
     return (
@@ -55,24 +59,22 @@ function Pages() {
         {/* the 3D version is kept, so it can be brought back */}
         <Route path="/3d" element={<Landing />} />
         <Route path="/privacy" element={<Privacy />} />
-        <Route index element={<Welcome />} />
+        {["/", "/opportunities/*", "/advice", "/advisor", "/plan", "/profile", "/growth", "/roadmap", "/onboarding", "/ustoz"].map((p) => <Route key={p} path={p} element={<Welcome />} />)}
         <Route path="*" element={<NotFound />} />
       </Routes>
     );
+  if (!asked && !["/verify", "/reset"].includes(loc.pathname)) return <LangGate onDone={() => setAsked(true)} />;
   // nobody gets past the questionnaire with required answers missing
-  const incomplete = !profile.onboarded || !profile.birthDate || !profile.country || !profile.interests.length;
-  if (incomplete && !profile.isDemo && !["/onboarding", "/verify", "/reset", "/privacy"].includes(loc.pathname)) return <Navigate to="/onboarding" replace />;
+  const incomplete = !profile.onboarded || !profile.birthDate || !profile.country || !profile.interests.length || !profile.languages.length;
+  if (incomplete && !profile.isDemo && !["/onboarding", "/verify", "/reset"].includes(loc.pathname)) return <Navigate to="/onboarding" replace />;
   return (
     // remount on language change so server-localised strings (eligibility, next move) are re-fetched
     <Routes key={lang}>
+      <Route path="/privacy" element={<Privacy />} />
       <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/ustoz" element={<Ustoz />} />
       <Route path="/verify" element={<Auth mode="verify" />} />
       <Route path="/reset" element={<Auth mode="reset" />} />
-      <Route path="/privacy" element={<Privacy />} />
-      <Route path="/signin" element={<Navigate to="/" replace />} />
-      <Route path="/signup" element={<Navigate to="/" replace />} />
-      <Route path="*" element={<NotFound />} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="advice" element={<Advice />} />
@@ -83,6 +85,7 @@ function Pages() {
         <Route path="plan" element={<Plan />} />
         <Route path="profile" element={<Profile />} />
         <Route path="roadmap" element={<Roadmap />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );

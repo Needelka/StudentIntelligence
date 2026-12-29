@@ -147,7 +147,6 @@ function runTool(name: string, input: unknown, ctx: ToolCtx): unknown {
           country: profile.country,
           citizenship: profile.citizenship,
           grade: profile.grade,
-          school_leaving_year: profile.graduationYear,
           languages: profile.languages,
           interests: profile.interests,
           skills: profile.skills,

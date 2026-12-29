@@ -109,18 +109,10 @@ export function Advice() {
               </div>
             </div>
             <dl>
-              {prizeOf(item, lang) && (
-                <div>
-                  <dt>{t("u.prizeH")}</dt>
-                  <dd>{prizeOf(item, lang)}</dd>
-                </div>
-              )}
-              {item.opportunity.cost.kind !== "unknown" && (
-                <div>
-                  <dt>{t("x.cost")}</dt>
-                  <dd>{t(`cost.${item.opportunity.cost.kind}`)}</dd>
-                </div>
-              )}
+              <div>
+                <dt>{t("u.prizeH")}</dt>
+                <dd>{prizeOf(item, lang) ?? t("u.onSite")}</dd>
+              </div>
               <div>
                 <dt>{t("iv2.deadline")}</dt>
                 <dd>{item.opportunity.cycle.deadline ? date(item.opportunity.cycle.deadline.slice(0, 10), { day: "numeric", month: "short" }) : t("u.onSite")}</dd>
