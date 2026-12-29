@@ -1,11 +1,37 @@
-/* dashboard, onboarding, profile and chat in the landing page palette */
-.shell.dz, .shell.dz.x { --bg: #f5f7fc; --paper: #fff; --panel: #fff; --ink: #0a1030; --ink-2: #3b4468; --mut: #5a6486; --mute: #5a6486; --line: #dde3f3; --line-strong: #b9c3e2; --acc: #3d63e0; --acc-2: #2a49b8; --acc-soft: #e8edff; background: var(--bg); color: var(--ink); color-scheme: light; }
-.shell.dz :is(h1,h2,h3) { font-family: var(--display); letter-spacing: -.035em; }
-.shell.dz :is(.x-btn,.btn-accent,.x-go) { background: var(--acc); color: #fff; border-color: var(--acc); }
-.shell.dz :is(.x-btn,.btn-accent,.x-go):hover:not(:disabled) { background: var(--acc-2); }
-.shell.dz :is(.x-btn,.btn-accent,.x-go) :is(span,b) { color: #fff; }
-.shell.dz .gp-path { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; grid-column: 1 / -1; }
-.gp-path > div { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; }
-.gp-path li { margin-bottom: 8px; }
-.gp-path .x-btn { display: inline-block; padding: 10px 18px; border-radius: 12px; text-decoration: none; }
-@media (max-width: 800px) { .gp-path > div { grid-template-columns: 1fr; } }
+/* navy base from the landing, its blue and lemon as accents */
+.shell.dz.x { --bg: #0a1236; --panel: #121d4d; --line: #2a3878; --line-strong: #3f51a0; --ink: #f5f7fc; --mute: #b9c3e2; --acc: #3d63e0; background: var(--bg); color: var(--ink); font-family: "Geist Variable", sans-serif; }
+.shell.dz.x.w-app { padding: 0 0 64px; }
+.w-nav { position: sticky; top: 12px; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; max-width: 1000px; margin: 12px auto 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 16px; background: rgba(18, 29, 77, .92); backdrop-filter: blur(12px); }
+.w-nav nav { display: flex; flex: 1; gap: 4px; overflow-x: auto; }
+.w-nav a, .w-nav button { padding: 8px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.w-nav a.on { background: var(--acc); }
+.shell.dz.x.w-app .x-main { max-width: 1000px; margin: 0 auto; padding: 48px 16px; }
+.w-home h1 { max-width: 20ch; margin: 16px 0; font-size: 48px; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.w-home h2 { margin: 64px 0 16px; font-size: 24px; }
+.w-home p { color: var(--mute); text-wrap: pretty; }
+.w-home b { color: #f1d27c; }
+.w-route, .w-ledger { margin: 0; padding: 0; list-style: none; }
+.w-route li { position: relative; display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 0 0 32px; font-size: 20px; }
+.w-route li::before { content: ""; position: absolute; left: 120px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #f1d27c; }
+.w-route li:not(:last-child)::after { content: ""; position: absolute; left: 125px; top: 18px; bottom: -6px; width: 2px; background: var(--line); }
+.w-route span { color: var(--mute); font-size: 14px; }
+.w-ledger li { display: flex; justify-content: space-between; gap: 16px; padding: 16px; border-radius: 12px; }
+.w-ledger li:nth-child(odd) { background: var(--panel); }
+.w-ledger a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.shell.dz .x-btn, .shell.dz .btn-accent { display: inline-block; padding: 8px 16px; border-radius: 12px; background: var(--acc); color: #fff; text-decoration: none; }
+/* onboarding: steps beside the question; chat: full height column without the framed box */
+@media (min-width: 900px) {
+  .shell.dz.x.x-onb .x-frame { display: grid; grid-template-columns: 200px 1fr; column-gap: 48px; max-width: 1000px; margin: 48px auto; text-align: left; }
+  .shell.dz.x.x-onb .x-frame > * { grid-column: 2; }
+  .shell.dz.x.x-onb .x-frame > .x-progress { grid-column: 1; grid-row: 1 / span 6; }
+}
+.shell.dz.x.x-talk .iv { max-width: 1000px; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.shell.dz.x .iv-foot { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: var(--panel); }
+@media (max-width: 700px) {
+  .w-nav { top: 0; margin: 0; border-radius: 0; }
+  .w-nav nav { order: 5; flex-basis: 100%; }
+  .w-home h1 { font-size: 36px; }
+  .w-route li { grid-template-columns: 1fr; padding-left: 24px; }
+  .w-route li::before { left: 0; }
+  .w-route li:not(:last-child)::after { left: 5px; }
+}
