@@ -1,0 +1,228 @@
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { APPLICATION_STATUSES, type ApplicationRecord, type ApplicationStatus, type OpportunityListItem } from "../../shared/schema";
+import { ConfirmModal, Empty, ErrorNote, Icon, LoadingBlock, Spinner, Stamp, useToast } from "../components/ui";
+import { Pick } from "../x/Pick";
+import { DateField } from "../x/Dates";
+import { useI18n } from "../i18n";
+import { ApiError, cx, del, get, patch, post, useAsync } from "../lib";
+import { useProfile } from "../session";
+import { activityOf } from "../../shared/activity";
+import { gapsOf, SHORT_DAYS } from "../../shared/prep";
+import { optionLabel, SKILL_OPTIONS } from "../../shared/options";
+
+const FINAL: ApplicationStatus[] = ["submitted", "interview", "accepted", "rejected", "withdrawn"];
+
+export function Plan() {
+  const { t, date } = useI18n();
+  const toast = useToast();
+  const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), [], "apps");
+  const opps = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?status=all"), [], "opps");
+  const [removeId, setRemoveId] = useState<number | null>(null);
+
+  const byId = useMemo(() => Object.fromEntries((opps.data?.items ?? []).map((i) => [i.opportunity.id, i])), [opps.data]);
+  const list = apps.data?.applications ?? [];
+  const run = async (fn: () => Promise<unknown>) => {
+    try {
+      await fn();
+      apps.reload();
+    } catch (e) {
+      toast((e as ApiError).message, true);
+    }
+  };
+
+  return (
+    <div className="page">
+      <div className="page-head">
+        <p className="eyebrow">{t("nav.plan")}</p>
+        <h1 className="h1">{t("pl.h")}</h1>
+      </div>
+
+      {apps.loading && !apps.data && <LoadingBlock rows={4} />}
+      {apps.error && <ErrorNote error={apps.error} retry={apps.reload} />}
+
+      {apps.data && (
+        <>
+          <div>
+            {list.length === 0 && (
+              <Empty title={t("pl.empty.t")} action={<Link className="btn" to="/opportunities">{t("nav.opportunities")}</Link>}>
+                {t("pl.empty.b")}
+              </Empty>
+            )}
+            {list.map((a) => (
+              <AppItem key={a.id} a={a} item={byId[a.opportunityId]} run={run} onRemove={() => setRemoveId(a.id)} />
+            ))}
+          </div>
+
+        </>
+      )}
+
+      {removeId != null && (
+        <ConfirmModal
+          title={t("pl.remove.t")}
+          body={t("pl.remove.b")}
+          confirmLabel={t("common.delete")}
+          danger
+          onConfirm={async () => {
+            await run(() => del(`/applications/${removeId}`));
+            setRemoveId(null);
+          }}
+          onCancel={() => setRemoveId(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+function AppItem({ a, item, run, onRemove }: { a: ApplicationRecord; item?: OpportunityListItem; run: (fn: () => Promise<unknown>) => Promise<void>; onRemove: () => void }) {
+  const { t, lang, date } = useI18n();
+  const o = item?.opportunity;
+  const profile = useProfile();
+  const gaps = o
+    ? gapsOf(activityOf(o), profile.skills).map((id) => {
+        const s = SKILL_OPTIONS.find((x) => x[0] === id);
+        return s ? optionLabel(s, lang) : id;
+      })
+    : [];
+  const left = item?.daysLeft ?? null;
+  const [task, setTask] = useState("");
+  const [taskDue, setTaskDue] = useState("");
+  const [doc, setDoc] = useState("");
+  const [notes, setNotes] = useState(a.notes);
+
+  const doneTasks = a.tasks.filter((x) => x.done).length;
+  const haveDocs = a.docs.filter((x) => x.have).length;
+  const total = a.tasks.length + a.docs.length;
+  const pct = total ? Math.round(((doneTasks + haveDocs) / total) * 100) : 0;
+
+  return (
+    <article className="app-item">
+      <div className="app-head">
+        <div>
+          <Link to={`/opportunities/${a.opportunityId}`} className="ix-name" style={{ textDecoration: "none" }}>
+            {o?.name ?? a.opportunityId}
+          </Link>
+          <div className="row small muted" style={{ marginTop: 6, gap: 14 }}>
+            <span>{o?.organization}</span>
+            {o && <Stamp status={o.verification.status} date={o.verification.lastVerified} />}
+            {o?.officialUrl && (
+              <a className="link" href={o.officialUrl} target="_blank" rel="noreferrer noopener">
+                {t("common.official")} <Icon name="external" size={12} />
+              </a>
+            )}
+          </div>
+        </div>
+        <div className="row">
+          <Pick value={a.status} label={t("pl.status")} options={APPLICATION_STATUSES.map((s) => ({ v: s, label: t(`status.${s}`) }))} onChange={(v) => run(() => patch(`/applications/${a.id}`, { status: v }))} />
+          <button className="btn btn-icon btn-ghost" aria-label={t("common.delete")} onClick={onRemove}>
+            <Icon name="trash" size={15} />
+          </button>
+        </div>
+      </div>
+
+      <div style={{ marginBottom: 18 }}>
+        <div className="row small muted" style={{ justifyContent: "space-between", marginBottom: 6 }}>
+          <span className="mono">{t("pl.progress")}</span>
+          <span className="mono">{total ? `${doneTasks + haveDocs}/${total}` : t("pl.progress.none")}</span>
+        </div>
+        <div className="progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+          <i style={{ width: `${pct}%` }} />
+        </div>
+      </div>
+
+      {o && !!gaps.length && <p className="x-gap">{t("x.gap", { v: gaps.join(", ") })}</p>}
+      {left != null && left >= 0 && left <= SHORT_DAYS && <p className="x-warn">{t("x.short", { n: left })}</p>}
+
+      <details className="fold" open>
+        <summary>{t("dz.checklist")}</summary>
+      <div className="app-body">
+        <div>
+          {(["prep", "apply"] as const).map((kind) => {
+            // the application keeps its natural order: open the page first, submit last
+            const part = a.tasks.filter((k) => (k.kind ?? "apply") === kind);
+            if (kind === "apply") part.sort((x, y) => Number(x.done) - Number(y.done) || x.id - y.id);
+            if (!part.length) return null;
+            return (
+          <div key={kind} className={"x-part " + kind}>
+          <p className="eyebrow" style={{ marginBottom: 8 }}>{t(`x.part.${kind}`)}</p>
+          {kind === "prep" && <p className="x-advicenote">{t("x.prepNote")}</p>}
+          <ul className="lines">
+            {part.map((k) => (
+              <li key={k.id} style={{ alignItems: "center" }}>
+                <label className={cx("check", k.done && "done")} style={{ flex: 1 }}>
+                  <input type="checkbox" checked={k.done} onChange={() => run(() => patch(`/applications/${a.id}/tasks/${k.id}`, { done: !k.done }))} />
+                  <span>
+                    {k.title}
+                    {k.due && <span className="muted small"> {date(k.due, { day: "numeric", month: "short" })}</span>}
+                  </span>
+                </label>
+                <button className="btn btn-icon btn-ghost" aria-label={t("common.delete")} onClick={() => run(() => del(`/applications/${a.id}/tasks/${k.id}`))}>
+                  <Icon name="x" size={13} />
+                </button>
+              </li>
+            ))}
+          </ul>
+          </div>
+            );
+          })}
+          <form
+            className="addrow"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!task.trim()) return;
+              void run(() => post(`/applications/${a.id}/tasks`, { title: task.trim(), due: taskDue || null })).then(() => {
+                setTask("");
+                setTaskDue("");
+              });
+            }}
+          >
+            <input className="input" value={task} maxLength={160} placeholder={t("pl.task.ph")} aria-label={t("pl.task.ph")} onChange={(e) => setTask(e.target.value)} />
+            <DateField value={taskDue} onChange={setTaskDue} label={t("g.goals.date")} />
+            <button className="btn btn-sm" disabled={!task.trim()}>{t("common.add")}</button>
+          </form>
+        </div>
+
+        <div>
+          <p className="eyebrow" style={{ marginBottom: 8 }}>{t("pl.docs")}</p>
+          <ul className="lines">
+            {a.docs.map((d) => (
+              <li key={d.id} style={{ alignItems: "center" }}>
+                <label className={cx("check", d.have && "done")} style={{ flex: 1 }}>
+                  <input type="checkbox" checked={d.have} onChange={() => run(() => patch(`/applications/${a.id}/docs/${d.id}`, { have: !d.have }))} />
+                  <span>{d.name}</span>
+                </label>
+                <button className="btn btn-icon btn-ghost" aria-label={t("common.delete")} onClick={() => run(() => del(`/applications/${a.id}/docs/${d.id}`))}>
+                  <Icon name="x" size={13} />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <form
+            className="addrow"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!doc.trim()) return;
+              void run(() => post(`/applications/${a.id}/docs`, { name: doc.trim() })).then(() => setDoc(""));
+            }}
+          >
+            <input className="input" value={doc} maxLength={120} placeholder={t("pl.doc.ph")} aria-label={t("pl.doc.ph")} onChange={(e) => setDoc(e.target.value)} />
+            <button className="btn btn-sm" disabled={!doc.trim()}>{t("common.add")}</button>
+          </form>
+
+          <div className="stack" style={{ marginTop: 22 }}>
+            <div className="field">
+              <span className="label">{t("d.deadline")}</span>
+              <DateField value={a.deadline ?? ""} label={t("d.deadline")} onChange={(v) => run(() => patch(`/applications/${a.id}`, { deadline: v || null }))} />
+              <span className="hint">{o?.cycle.deadlineText ? `${t("pl.official")}: ${o.cycle.deadlineTextL?.[lang] ?? o.cycle.deadlineText}` : t("pl.noOfficial")}</span>
+            </div>
+            <label className="field">
+              <span className="label">{t("pl.notes")}</span>
+              <textarea className="textarea" rows={3} maxLength={2000} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== a.notes && run(() => patch(`/applications/${a.id}`, { notes }))} />
+            </label>
+          </div>
+        </div>
+      </div>
+      </details>
+    </article>
+  );
+}
