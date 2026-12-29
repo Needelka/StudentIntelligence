@@ -1,3 +1,4 @@
+import { Path } from "../x/Path";
 import { Link, useNavigate } from "react-router-dom";
 import type { ApplicationRecord, OpportunityListItem } from "../../shared/schema";
 import { ErrorNote, LoadingBlock } from "../components/ui";
@@ -43,6 +44,8 @@ export function Home() {
       <h1 className="x-hello">
         {t("u.hello")} <span>{profile?.displayName}</span>
       </h1>
+
+      <Path name={top?.opportunity.name} daysLeft={top?.daysLeft} />
 
       <aside className="x-card x-level">
         <div className="x-ring" style={{ ["--p" as string]: `${(level / goals.length) * 100}%` }}>
