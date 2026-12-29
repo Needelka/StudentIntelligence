@@ -1,3 +1,4 @@
+import { NotFound, Privacy } from "./pages/Privacy";
 import { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Layout } from "./components/Layout";
@@ -57,7 +58,9 @@ function Pages() {
         <Route path="/verify" element={<Auth mode="verify" />} />
         {/* the 3D version is kept, so it can be brought back */}
         <Route path="/3d" element={<Landing />} />
-        <Route path="*" element={<Welcome />} />
+        <Route path="/privacy" element={<Privacy />} />
+        {["/", "/opportunities/*", "/advice", "/advisor", "/plan", "/profile", "/growth", "/roadmap", "/onboarding", "/ustoz"].map((p) => <Route key={p} path={p} element={<Welcome />} />)}
+        <Route path="*" element={<NotFound />} />
       </Routes>
     );
   if (!asked && !["/verify", "/reset"].includes(loc.pathname)) return <LangGate onDone={() => setAsked(true)} />;
@@ -67,6 +70,7 @@ function Pages() {
   return (
     // remount on language change so server-localised strings (eligibility, next move) are re-fetched
     <Routes key={lang}>
+      <Route path="/privacy" element={<Privacy />} />
       <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/ustoz" element={<Ustoz />} />
       <Route path="/verify" element={<Auth mode="verify" />} />
@@ -81,7 +85,7 @@ function Pages() {
         <Route path="plan" element={<Plan />} />
         <Route path="profile" element={<Profile />} />
         <Route path="roadmap" element={<Roadmap />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );

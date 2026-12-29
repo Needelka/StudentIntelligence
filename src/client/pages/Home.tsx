@@ -66,8 +66,8 @@ export function Home() {
       <div className="x-stats">
         {(
           [
-            ["u.s1", fits.length, "/opportunities"],
-            ["u.s2", dated.filter((i) => i.daysLeft! <= 7).length, "/opportunities?tab=soon"],
+            ["u.s1", fits.length, "/opportunities?match=1"],
+            ["u.s2", dated.filter((i) => i.daysLeft! <= 7).length, "/opportunities?tab=soon&days=7&match=1"],
             ["u.s3", mine.length, "/plan"],
           ] as const
         ).map(([k, n, to]) => (

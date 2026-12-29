@@ -115,7 +115,7 @@ function ageCriterion(opp: Opportunity, p: Profile | null, now: Date, lang: Lang
       detail: t(
         lang,
         `${note} You will be ${age} on ${atText}.`,
-        `${note} Вам будет ${age} на ${atText}.`, `${note} ${atText} sanasida yoshingiz ${age} bo‘ladi.`,
+        `${note} На ${atText} тебе будет ${age}.`, `${note} ${atText} sanasida yoshingiz ${age} bo‘ladi.`,
       ),
     };
   }
