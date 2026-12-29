@@ -8,6 +8,9 @@ export function todo(o: Opportunity, t: (k: string) => string, lang: Lang): stri
   if (o.id.startsWith("codeforces-")) return t("u.do.round");
   if (o.id.startsWith("ctf-")) return t("u.do.ctf");
   if (o.category === "hackathon") return t("u.do.hack");
+  if (/isef/i.test(o.id + o.name)) return t("u.do.research");
+  if (/breakthrough-junior/.test(o.id)) return t("u.do.video");
+  if (/\b(iypt|icys)\b/i.test(o.id + " " + o.name)) return t("u.do.team");
   if (o.category === "competition") return t("u.do.compete");
   if (o.category === "scholarship" || o.category === "summer_school" || o.category === "exchange") return t("u.do.apply");
   return o.summary[lang] ?? o.summary.en;

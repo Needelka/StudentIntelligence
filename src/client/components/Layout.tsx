@@ -46,7 +46,7 @@ export function Layout() {
             Student<i>Rise</i>
           </span>
         </Link>
-        <nav aria-label="Main">
+        <nav aria-label={t("p.nav")}>
           {NAV.map(([to, k, d]) => (
             <Link key={to} to={to} className={here(to) ? "on" : ""} aria-current={here(to) ? "page" : undefined}>
               <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden>

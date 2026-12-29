@@ -470,7 +470,7 @@ export function Welcome() {
       </main>
 
       <footer className="z-foot">
-        <nav aria-label="Footer">
+        <nav aria-label={t("p.nav")}>
           <a href="#how" onClick={(e) => (e.preventDefault(), goTo("how"))}>
             {t("z.nav.how")}
           </a>
@@ -482,6 +482,7 @@ export function Welcome() {
           </a>
           <Link to="/signin">{t("z.nav.login")}</Link>
           <Link to="/signup">{t("z.nav.start")}</Link>
+          <Link to="/privacy">{t("p.link")}</Link>
         </nav>
         <p className="z-copy">{t("z.foot.copy")}</p>
         <div className="z-fog" aria-hidden>

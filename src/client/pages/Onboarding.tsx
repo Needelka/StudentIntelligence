@@ -141,6 +141,7 @@ export function Onboarding() {
           <LangSwitch />
         </div>
       </header>
+      <a href="/privacy" target="_blank" rel="noreferrer">{t("p.link")}</a>
       <form
         noValidate
         onSubmit={(e) => {

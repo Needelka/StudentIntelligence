@@ -35,6 +35,7 @@ export function OpportunityDetail() {
 
   const it = res.data.item;
   const o = it.opportunity;
+  document.title = `${o.name} — StudentRise`;
   const el = it.eligibility;
   const closed = el.availability === "closed";
   const linkOnly = o.verification.status === "listed" || o.verification.status === "auto";

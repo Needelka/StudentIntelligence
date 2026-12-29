@@ -415,3 +415,6 @@
 .shell.dz.x .composer .composer-box textarea { flex: 1; min-width: 0; width: auto; }
 .shell.dz.x .composer .composer-box > .btn { flex: none; width: auto; margin: 0; }
 .shell.dz.x .iv-quick button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 999px; }
+
+.shell.dz.x .composer .composer-box textarea { border: 0; background: transparent; }
+.shell.dz.x .composer .composer-box > .btn { align-self: center; }

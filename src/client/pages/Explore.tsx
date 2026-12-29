@@ -24,7 +24,8 @@ export function Explore() {
   const [tab, setTab] = useState<Tab>(sp.get("tab") === "soon" || sp.get("tab") === "saved" ? (sp.get("tab") as Tab) : "main");
   const [field, setFieldRaw] = useState(sp.get("field") ?? "");
   const [format, setFormatRaw] = useState("");
-  const [when, setWhenRaw] = useState("");
+  const [when, setWhenRaw] = useState(sp.get("days") ?? "");
+  const [mine, setMine] = useState(sp.get("match") !== "0");
   const [q, setQRaw] = useState(sp.get("q") ?? "");
   const [page, setPage] = useState(0);
   const first = <T,>(set: (v: T) => void) => (v: T) => {
@@ -38,7 +39,7 @@ export function Explore() {
 
   if (!list.data) return <div>{list.error ? <ErrorNote error={list.error} retry={list.reload} /> : <LoadingBlock rows={5} />}</div>;
 
-  const base = all.filter(usable);
+  const base = all.filter((i) => usable(i) && (!mine || i.fits));
   const available = FIELDS.filter((f) => base.some((i) => fieldOf(i) === f));
   const saved = all.filter((i) => i.saved);
   const dated = base.filter(soon).sort((a, b) => deadlineTime(a) - deadlineTime(b));
@@ -67,6 +68,9 @@ export function Explore() {
 
         <div className="x-bar">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("common.search")} aria-label={t("common.search")} />
+          <label>
+            <input type="checkbox" checked={mine} onChange={(e) => (setMine(e.target.checked), setPage(0))} /> {t("x.match")}
+          </label>
           <Pick value={field} onChange={setField} label={t("sr.fields")} options={[{ v: "", label: t("sr.fields") }, ...available.map((f) => ({ v: f, label: t(`field.${f}`), note: <em>{base.filter((i) => fieldOf(i) === f).length}</em> }))]} />
           <Pick value={format} onChange={setFormat} label={t("iv2.format")} options={[{ v: "", label: t("iv2.format") }, ...["online", "in_person", "hybrid"].map((f) => ({ v: f, label: t(`iv2.f.${f}`) }))]} />
           <Pick value={when} onChange={setWhen} label={t("iv2.when")} options={[{ v: "", label: t("iv2.when") }, ...[7, 30, 90].map((n) => ({ v: String(n), label: t("iv2.within", { n }) }))]} />

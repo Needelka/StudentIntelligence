@@ -396,6 +396,7 @@ function ResendForm({ onSend }: { onSend: (email: string) => Promise<void> }) {
       </Field>
       {err && <p className="au-err" role="alert">{err}</p>}
       <button className="au-primary" disabled={busy}>{busy ? <Spinner /> : t("au.58")}</button>
+    {mode === "up" && <a href="/privacy" target="_blank" rel="noreferrer">{t("p.link")}</a>}
     </form>
   );
 }

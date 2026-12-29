@@ -55,7 +55,7 @@ export function Lock({ records }: { records: OpportunityListItem[] }) {
   const names = [t("z.lk.grade"), t("z.lk.age"), t("z.lk.country")];
   const d = res.data;
   // who publishes the records: one link per organisation, straight to its official page
-  const sources = records.flatMap((r) => (r.opportunity.officialUrl ? [{ id: r.opportunity.id, name: r.opportunity.organization.split(",")[0], url: r.opportunity.officialUrl }] : []));
+  const sources = records.flatMap((r) => (r.opportunity.officialUrl && r.opportunity.cycle.status !== "closed" ? [{ id: r.opportunity.id, name: r.opportunity.organization.split(",")[0], url: r.opportunity.officialUrl }] : []));
 
   return (
     <div className="lk">
@@ -84,6 +84,14 @@ export function Lock({ records }: { records: OpportunityListItem[] }) {
             <p className="lk-n">
               <b>{d.pass}</b> {t("z.lk.pass", { n: d.total })}
             </p>
+            <ul>
+              {d.open.map((o) => (
+                <li key={o.id}>
+                  <a href={o.url} target="_blank" rel="noreferrer">{o.short}</a> {o.deadline?.slice(0, 10)}
+                </li>
+              ))}
+            </ul>
+            {Math.abs(AGES[pos[1]] - GRADES[pos[0]] - 6) > 2 && <p className="lk-more">{t("z.lk.odd")}</p>}
           </>
         ) : (
           <p className="lk-more">{t("z.lk.wait")}</p>
