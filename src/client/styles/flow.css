@@ -1,0 +1,54 @@
+/* stage: particles fill the screen, the question sits low on the left */
+.flow { position: relative; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: #060a1f; color: #f5f7fc; font-family: var(--display); text-align: left; }
+.f-stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flow header { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 48px; }
+.flow header i { font-style: normal; color: #aab2ff; }
+.flow ol { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.flow ol li { width: 48px; height: 2px; background: #2a3878; }
+.flow ol li.on { background: #e8ebff; }
+.flow form { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; min-height: 0; max-width: 620px; margin-top: auto; padding: 0 48px 64px; animation: f-in .6s cubic-bezier(.22,1,.36,1); }
+@keyframes f-in { from { opacity: 0; transform: translateY(32px); } }
+.flow h1 { margin: 0; font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+.flow button, .flow select { color: inherit; font: inherit; cursor: pointer; }
+.f-date { display: flex; gap: 24px; }
+.f-date label { display: grid; gap: 4px; color: #b9c3e2; font-size: 14px; }
+.f-date input { width: 2.4em; border: 0; border-bottom: 2px solid #3f51a0; background: none; color: #fff; font: 700 48px var(--display); }
+.f-date label:last-child input { width: 3.2em; }
+.f-date input:focus { outline: none; border-color: #e8ebff; }
+.f-date input::placeholder { color: #3f51a0; }
+.f-grid { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.f-grid > button, .f-grid select { padding: 4px 0; border: 0; border-bottom: 3px solid transparent; background: none; font-size: 30px; font-weight: 700; color: #b9c3e2; transition: color .3s; }
+.f-grid > button:hover { color: #fff; }
+.flow .f-grid > button[aria-pressed="true"] { color: #e8ebff; border-color: #e8ebff; }
+.f-grid select { background: #060a1f; font-size: 18px; }
+.f-list { min-height: 0; max-height: 40dvh; overflow-y: auto; margin: 0; padding: 0; list-style: none; font-size: 18px; line-height: 1.8; }
+.f-list li.out { opacity: .35; text-decoration: line-through; }
+.f-nav { display: flex; gap: 16px; }
+.f-nav button { padding: 16px 40px; border: 0; border-radius: 32px; background: none; font-weight: 700; }
+.flow .f-nav .f-go { background: #f5f7fc; color: #060a1f; }
+.flow .f-go:disabled { opacity: .3; cursor: default; }
+.f-privacy { position: absolute; right: 48px; bottom: 24px; color: #b9c3e2; font-size: 12px; }
+@media (max-width: 600px) { .flow header, .flow form { padding-inline: 16px; } .flow ol li { width: 24px; } .f-privacy { right: 16px; bottom: 8px; } }
+@media (prefers-reduced-motion: reduce) { .flow form { animation: none; } }
+.flow form { max-width: 760px; }
+.flow h1 { font-size: clamp(32px, 4.4vw, 64px); }
+@media (min-width: 900px) { .flow h1 { white-space: nowrap; } }
+.f-tiles { display: flex; flex-wrap: wrap; gap: 12px; max-width: 700px; }
+.f-tiles.five { display: grid; grid-template-columns: repeat(5, 96px); }
+.f-tiles.four { display: grid; grid-template-columns: repeat(3, minmax(0, 200px)); width: 100%; }
+.flow .f-tiles button, .flow .f-search button { padding: 16px 20px; border: 1px solid #2a3878; border-radius: 16px; background: rgba(27,40,96,.72); backdrop-filter: blur(8px); font-weight: 700; transition: transform .2s, background-color .2s; }
+.flow .f-tiles button:hover { transform: translateY(-3px); background: #2a3878; }
+.flow .f-tiles button[aria-pressed="true"], .flow .f-search button[aria-pressed="true"] { background: #e8ebff; border-color: #e8ebff; color: #0a1236; }
+.flow .f-tiles .f-more { border-style: dashed; }
+.f-search { position: relative; width: min(624px, 100%); }
+.f-search input { box-sizing: border-box; width: 100%; padding: 16px; border: 1px solid #3f51a0; border-radius: 16px; background: #111a45; color: #fff; font: inherit; }
+.f-search > div { display: flex; flex-wrap: wrap; gap: 8px; max-height: 22dvh; overflow-y: auto; margin-top: 8px; }
+.flow .f-search button { padding: 8px 12px; font-size: 14px; }
+@media (max-width: 600px) { .f-tiles.five { grid-template-columns: repeat(3, 1fr); width: 100%; } .f-tiles.four { grid-template-columns: repeat(2, 1fr); } .flow { overflow-y: auto; } }
+@media (max-height: 800px) { .flow .f-tiles button { padding-block: 10px; } .flow { overflow-y: auto; } }
+/* question block centred by height, same left position */
+.flow form { margin-block: auto; padding-bottom: 24px; }
+.f-search input { padding-left: 52px; border-radius: 32px; background: #111a45 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23b9c3e2' stroke-width='2'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E") 20px center no-repeat; }
+.f-search input:focus { outline: none; border-color: #e8ebff; }
+.flow form { gap: 20px; }
+.flow form > * { margin-block: 0; }
