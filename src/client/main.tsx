@@ -14,8 +14,6 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { loadDict, pathLang, preferredLang } from "./i18n";
-import "./styles/peek.css";
-import "./styles/theme.css";
 
 const lang = pathLang();
 if (!lang) {

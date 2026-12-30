@@ -40,8 +40,6 @@ export function availabilityOf(opp: Opportunity, now: Date): Availability {
   if (cycle.status === "closed") return "closed";
   if (cycle.deadline && now.getTime() > new Date(cycle.deadline).getTime()) return "closed";
   if (cycle.eventEnd && now.getTime() > dateOnly(cycle.eventEnd).getTime() + 86_400_000) return "closed";
-  // a contest without a known application deadline stops being "upcoming" once it has started
-  if (cycle.status === "upcoming" && !cycle.deadline && cycle.eventStart && now.getTime() > dateOnly(cycle.eventStart).getTime() + 86_400_000) return "closed";
   return cycle.status;
 }
 
@@ -208,7 +206,7 @@ function placeCriterion(
     return {
       id: kind,
       label,
-      status: "unknown",
+      status: "met",
       basis: "not_published",
       detail: t(lang, "No country restriction is published.", "Ограничений по странам не опубликовано.", "Davlat bo‘yicha cheklov e’lon qilinmagan."),
     };
@@ -313,6 +311,8 @@ export function fitsProfile(opp: Opportunity, profile: Profile | null, now: Date
   if (!opp.tags.some((tag) => profile.interests.includes(tag))) return false;
   // the category shown on the card must itself be one the student chose
   if (opp.field && !TAGS[opp.field].some((i) => profile.interests.includes(i))) return false;
+  // gender is never asked, so girls-only programmes are not suggested; they stay under "All events"
+  if (/\bgirls\b/i.test(opp.name)) return false;
   const a = opp.audience;
   if (!a) return true;
   if (profile.birthDate) {

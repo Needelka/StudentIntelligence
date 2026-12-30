@@ -86,10 +86,7 @@ export function useDebounced<T>(value: T, ms: number) {
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 
-export const todayIso = () => {
-  const d = new Date(); // the student's own calendar day, not UTC
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
+export const todayIso = () => new Date().toISOString().slice(0, 10);
 
 /** Word count that works for Latin and Cyrillic text. */
 export const wordCount = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0);
