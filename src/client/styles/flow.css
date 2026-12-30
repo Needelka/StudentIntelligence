@@ -1,0 +1,32 @@
+/* stage: particles fill the screen, the question sits low on the left */
+.flow { position: relative; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: #060a1f; color: #f5f7fc; font-family: var(--display); text-align: left; }
+.f-stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flow header { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 48px; }
+.flow header i { font-style: normal; color: #7d9bff; }
+.flow ol { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.flow ol li { width: 48px; height: 2px; background: #2a3878; }
+.flow ol li.on { background: #f1d27c; }
+.flow form { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; min-height: 0; max-width: 620px; margin-top: auto; padding: 0 48px 64px; animation: f-in .6s cubic-bezier(.22,1,.36,1); }
+@keyframes f-in { from { opacity: 0; transform: translateY(32px); } }
+.flow h1 { margin: 0; font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+.flow button, .flow select { color: inherit; font: inherit; cursor: pointer; }
+.f-date { display: flex; gap: 24px; }
+.f-date label { display: grid; gap: 4px; color: #b9c3e2; font-size: 14px; }
+.f-date input { width: 2.4em; border: 0; border-bottom: 2px solid #3f51a0; background: none; color: #fff; font: 700 48px var(--display); }
+.f-date label:last-child input { width: 3.2em; }
+.f-date input:focus { outline: none; border-color: #f1d27c; }
+.f-date input::placeholder { color: #3f51a0; }
+.f-grid { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.f-grid > button, .f-grid select { padding: 4px 0; border: 0; border-bottom: 3px solid transparent; background: none; font-size: 30px; font-weight: 700; color: #b9c3e2; transition: color .3s; }
+.f-grid > button:hover { color: #fff; }
+.flow .f-grid > button[aria-pressed="true"] { color: #f1d27c; border-color: #f1d27c; }
+.f-grid select { background: #060a1f; font-size: 18px; }
+.f-list { min-height: 0; max-height: 40dvh; overflow-y: auto; margin: 0; padding: 0; list-style: none; font-size: 18px; line-height: 1.8; }
+.f-list li.out { opacity: .35; text-decoration: line-through; }
+.f-nav { display: flex; gap: 16px; }
+.f-nav button { padding: 16px 40px; border: 0; border-radius: 32px; background: none; font-weight: 700; }
+.flow .f-nav .f-go { background: #f5f7fc; color: #060a1f; }
+.flow .f-go:disabled { opacity: .3; cursor: default; }
+.f-privacy { position: absolute; right: 48px; bottom: 24px; color: #b9c3e2; font-size: 12px; }
+@media (max-width: 600px) { .flow header, .flow form { padding-inline: 16px; } .flow ol li { width: 24px; } .f-privacy { right: 16px; bottom: 8px; } }
+@media (prefers-reduced-motion: reduce) { .flow form { animation: none; } }
