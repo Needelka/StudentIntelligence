@@ -24,11 +24,11 @@ export function Stage({ text, extra = 0 }: { text: string; extra?: number }) {
       off.height = h;
       const o = off.getContext("2d")!;
       const wide = w > 800;
-      const size = Math.min(h * 0.42, (w * (wide ? 0.36 : 0.7)) / Math.max(1, word.current.length * (word.current[0] === "★" ? 1.1 : 0.62)));
+      const size = Math.min(h * (wide ? 0.6 : 0.2), (w * (wide ? 0.44 : 0.6)) / Math.max(1, word.current.length * (word.current[0] === "★" ? 1.1 : 0.62)));
       o.font = `800 ${size}px sans-serif`;
       o.textAlign = "center";
       o.textBaseline = "middle";
-      o.fillText(word.current, w * (wide ? 0.75 : 0.5), h * (wide ? 0.5 : 0.18));
+      if (wide || word.current[0] !== "★") o.fillText(word.current, w * (wide ? 0.75 : 0.5), h * (wide ? 0.5 : 0.18));
       const data = o.getImageData(0, 0, w, h).data;
       const pts: [number, number][] = [];
       for (let y = 0; y < h; y += 5) for (let x = 0; x < w; x += 5) if (data[(y * w + x) * 4 + 3] > 128) pts.push([x, y]);
@@ -55,10 +55,10 @@ export function Stage({ text, extra = 0 }: { text: string; extra?: number }) {
         g.fill();
       }
       const w = cv.width, h = cv.height, wide = w > 800;
-      for (let n = 0; n < more.current; n++) {
+      for (let n = 0; n < (wide ? more.current : 0); n++) {
         const x = w * (wide ? 0.6 + (n % 5) * 0.075 : 0.1 + (n % 5) * 0.2);
         const y = h * (wide ? 0.28 - Math.sin((n % 5) * 0.78) * 0.07 - Math.floor(n / 5) * 0.08 : 0.07 + Math.floor(n / 5) * 0.04);
-        const k = 11 * (still ? 1 : 0.85 + 0.15 * Math.sin(now / 350 + n * 2));
+        const k = Math.max(11, Math.min(w, h * 1.6) / 52) * (still ? 1 : 0.85 + 0.15 * Math.sin(now / 350 + n * 2));
         g.globalAlpha = 1;
         for (let a = -k * 2; a <= k * 2; a += 4) for (let b = -k * 2; b <= k * 2; b += 4) {
           const ang = (Math.atan2(a, -b) + 6.283) % 1.2566;

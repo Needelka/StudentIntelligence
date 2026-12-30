@@ -37,27 +37,27 @@ export function Layout() {
   }, []);
 
   return (
-    <div className="fr">
-      <div className="fr-win">
-        <header className="fr-top">
-          <Link to="/" className="fr-logo">Student<i>Rise</i></Link>
-          <button type="button" className="fr-find" onClick={() => setCmd(true)}>{t("common.search")} <kbd>Ctrl K</kbd></button>
+    <div className="cx">
+      <aside className="cx-side">
+        <Link to="/" className="cx-logo"><BrandMark /><span>Student<i>Rise</i></span></Link>
+        <nav aria-label={t("x.aria.main")}>
+          {NAV.map(([to, k, d]) => (
+            <Link key={to} to={to} aria-current={here(to) ? "page" : undefined}>
+              <svg viewBox="0 0 24 24" aria-hidden><path d={d} /></svg><span>{t(k)}</span>
+            </Link>
+          ))}
+        </nav>
+        <Link to="/profile" className="cx-me">{profile?.displayName || t("sr.me")}</Link>
+        <button type="button" className="cx-out" onClick={() => void logout().then(() => (sessionStorage.removeItem("sr.langAsked"), location.assign("/signin")))}>
+          {{ uz: "Chiqish", ru: "Выйти", en: "Log out" }[lang]}
+        </button>
+      </aside>
+      <div className="cx-body">
+        <header className="cx-top">
+          <button type="button" onClick={() => setCmd(true)}>{t("common.search")} <kbd>Ctrl K</kbd></button>
           <LangSwitch />
-          <Link to="/profile" className="fr-me">{profile?.displayName || t("sr.me")}</Link>
         </header>
-        <aside className="fr-side">
-          <nav aria-label={t("x.aria.main")}>
-            {NAV.map(([to, k, d]) => (
-              <Link key={to} to={to} aria-current={here(to) ? "page" : undefined}>
-                <svg viewBox="0 0 24 24" aria-hidden><path d={d} /></svg><span>{t(k)}</span>
-              </Link>
-            ))}
-          </nav>
-          <button type="button" onClick={() => void logout().then(() => (sessionStorage.removeItem("sr.langAsked"), location.assign("/signin")))}>
-            {{ uz: "Chiqish", ru: "Выйти", en: "Log out" }[lang]}
-          </button>
-        </aside>
-        <div className="fr-main">
+        <div className="cx-main">
           {loc.pathname === "/" ? (
             <Outlet />
           ) : (

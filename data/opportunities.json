@@ -650,7 +650,10 @@
       "name": "Future Leaders Exchange (FLEX) — Uzbekistan",
       "organization": "U.S. Department of State, implemented by American Councils for International Education",
       "category": "exchange",
-      "audience": { "min": 14, "max": 18 },
+      "audience": {
+        "min": 14,
+        "max": 18
+      },
       "tags": [
         "study_abroad",
         "leadership"
@@ -688,8 +691,24 @@
         }
       },
       "eligibility": {
-        "age": null,
-        "grades": null,
+        "age": {
+          "bornFrom": "2010-07-15",
+          "bornTo": "2011-12-31",
+          "note": {
+            "en": "2027–28 recruitment rule for Uzbekistan: born 15 July 2010 – 31 December 2011. Dates for the next cycle are not published yet.",
+            "ru": "Правило набора 2027–28 для Узбекистана: дата рождения с 15.07.2010 по 31.12.2011. Даты для следующего набора ещё не опубликованы.",
+            "uz": "O‘zbekiston uchun 2027–28 qabul qoidasi: 15.07.2010 – 31.12.2011 oralig‘ida tug‘ilganlar. Keyingi qabul sanalari hali e’lon qilinmagan."
+          }
+        },
+        "grades": {
+          "min": 9,
+          "max": 10,
+          "note": {
+            "en": "9th or 10th grade, or 1st year of a lyceum or college (2027–28 rule).",
+            "ru": "9-й или 10-й класс, либо 1-й курс лицея или колледжа (правило 2027–28).",
+            "uz": "9 yoki 10-sinf, yoki litsey/kollejning 1-kursi (2027–28 qoidasi)."
+          }
+        },
         "countries": {
           "mode": "list",
           "list": [
@@ -708,14 +727,6 @@
           ]
         },
         "checks": [
-          {
-            "id": "age_class",
-            "text": {
-              "en": "Meet the age criteria and class of study (exact birth-date range and grades are not stated on the official page)",
-              "ru": "Соответствовать возрастным критериям и классу обучения (точный диапазон дат рождения и классы на официальной странице не указаны)",
-              "uz": "Yosh va sinf talablariga mos bo‘lish (aniq tug‘ilgan sana oralig‘i va sinflar rasmiy sahifada aytilmagan)"
-            }
-          },
           {
             "id": "grades",
             "text": {
@@ -761,7 +772,7 @@
       ],
       "verification": {
         "status": "partial",
-        "lastVerified": "2026-12-04",
+        "lastVerified": "2026-12-28",
         "gaps": [
           {
             "en": "No current cycle dates for Uzbekistan on the official page.",
@@ -769,19 +780,25 @@
             "uz": "Rasmiy sahifada O‘zbekiston uchun joriy mavsum sanalari yo‘q."
           },
           {
-            "en": "Age and grade requirements are not stated, so age and grade eligibility cannot be checked.",
-            "ru": "Требования по возрасту и классу не указаны, поэтому проверить соответствие нельзя.",
-            "uz": "Yosh va sinf talablari aytilmagan, shuning uchun ularga moslikni tekshirib bo‘lmaydi."
-          },
-          {
             "en": "Cost to the student is not stated.",
             "ru": "Стоимость для ученика не указана.",
             "uz": "O‘quvchi uchun xarajat aytilmagan."
+          },
+          {
+            "en": "Age and grade rules come from the 2027–28 brochure; they may change for the next cycle.",
+            "ru": "Возраст и класс взяты из брошюры набора 2027–28; в следующем наборе они могут измениться.",
+            "uz": "Yosh va sinf talablari 2027–28 bukletidan olingan; keyingi qabulda o‘zgarishi mumkin."
           }
         ],
         "conflicts": []
       },
       "sources": [
+        {
+          "url": "https://aisforms.s3.amazonaws.com/ais/FLEX_Global/2027/FLEX_Global_Recruitment_Brochure_2027-28.pdf",
+          "title": "American Councils — FLEX Global Recruitment Brochure 2027–28",
+          "type": "official",
+          "used": "birth date range and grades for Uzbekistan"
+        },
         {
           "url": "https://uzbekistan.americancouncils.org/flex-en",
           "title": "American Councils Uzbekistan — FLEX",

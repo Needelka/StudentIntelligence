@@ -133,8 +133,7 @@ export function Onboarding() {
     const next = dmy.map((old, k) => (k === n ? v.replace(/\D/g, "") : old));
     let [dd, mm, yy] = next;
     if (mm.length && (+mm > 12 || mm === "00")) mm = +mm > 12 ? "12" : "01";
-    if (yy.length === 4) yy = String(Math.min(2014, Math.max(2005, +yy)));
-    else if (yy.length && !"20".startsWith(yy.slice(0, 2))) yy = "20";
+    if (yy.length && !"20".startsWith(yy.slice(0, 2))) yy = "20";
     const max = mm ? new Date(yy.length === 4 ? +yy : 2012, +mm, 0).getDate() : 31;
     if (dd && +dd > max) dd = String(max);
     if (dd === "00") dd = "01";
@@ -156,6 +155,7 @@ export function Onboarding() {
       if (years < 14 && min == null && !gr) ok = false;
     }
     if (g != null && gr && ((gr.min != null && g < gr.min) || (gr.max != null && g > gr.max))) ok = false;
+    if (birth && ((a?.bornFrom && birth < a.bornFrom) || (a?.bornTo && birth > a.bornTo))) ok = false;
     if (country && o.audience?.countries && !o.audience.countries.includes(country)) ok = false;
     return { id: o.id, name: o.name, ok };
   });
@@ -165,7 +165,7 @@ export function Onboarding() {
       <Orb />
       <Stage extra={step === 3 ? Math.max(0, interests.length - 3) : 0} text={[years != null ? String(years) : "?", g ? String(g) : "?", country || "?", interests.length ? "★".repeat(Math.min(interests.length, 3)) : "?", String(wall.filter((o) => o.ok).length)][step]} />
       <header>
-        <b>Student<i>Rise</i></b>
+        <b><BrandMark />Student<i>Rise</i></b>
         <ol aria-label={`${step + 1} / 5`}>{[0, 1, 2, 3, 4].map((n) => <li key={n} className={n <= step ? "on" : ""} />)}</ol>
         <LangSwitch />
       </header>
@@ -175,7 +175,13 @@ export function Onboarding() {
           <div className="f-date">
             {x.dmy.map((label, n) => (
               <label key={label}>
-                <input inputMode="numeric" autoFocus={n === 0} maxLength={n === 2 ? 4 : 2} value={dmy[n]} placeholder={["14", "05", "2010"][n]} onChange={(e) => part(n, e.target.value)} />
+                <input inputMode="numeric" enterKeyHint={n < 2 ? "next" : "done"} autoFocus={n === 0} maxLength={n === 2 ? 4 : 2} value={dmy[n]} placeholder={["14", "05", "2010"][n]} onChange={(e) => part(n, e.target.value)}
+                  onKeyDown={(e) => {
+                    // Enter walks day → month → year; on the year it submits the form
+                    if (e.key !== "Enter" || n === 2) return;
+                    e.preventDefault();
+                    if (dmy[n]) e.currentTarget.closest(".f-date")?.querySelectorAll("input")[n + 1]?.focus();
+                  }} />
                 <span>{label}</span>
               </label>
             ))}
@@ -203,14 +209,14 @@ export function Onboarding() {
           </div>
         )}
         {step === 3 && <div className="f-tiles">{INTERESTS.map((k) => chip(interests.includes(k), interestLabel(k, lang), () => setInterests(interests.includes(k) ? interests.filter((y) => y !== k) : interests.length < 10 ? [...interests, k] : interests), k))}</div>}
-        {step === 4 && <ul className="f-list">{wall.map((o) => <li key={o.id} className={o.ok ? "" : "out"}>{o.name}</li>)}</ul>}
+        {step === 4 && <ul className="f-list">{wall.filter((o) => o.ok).map((o) => <li key={o.id}>{o.name}</li>)}</ul>}
         {error && <p role="alert">{error.message}</p>}
         <div className="f-nav">
           {step > 0 && <button type="button" onClick={() => setStep(step - 1)}>{x.back}</button>}
           <button type="submit" className="f-go" disabled={!okStep || busy}>{step < 4 ? x.next : w.go}</button>
         </div>
       </form>
-      <a className="f-privacy" href="/privacy" target="_blank" rel="noreferrer">{t("p.link")}</a>
+      <a className="f-privacy" href="/privacy" target="_blank" rel="noreferrer">{t("x.privacy")}</a>
     </div>
   );
 }

@@ -76,6 +76,9 @@ const ageRule = z.object({
   at: z.union([isoDate, z.literal("deadline"), z.null()]).optional(),
   minAt: isoDate.optional(),
   maxAt: isoDate.optional(),
+  /** birth dates the source accepts, when it publishes dates instead of ages */
+  bornFrom: isoDate.optional(),
+  bornTo: isoDate.optional(),
   note: localized.optional(),
 });
 

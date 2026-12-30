@@ -437,7 +437,7 @@ function Faq() {
 }
 
 export function Welcome() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const all = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?status=all"), []);
   const started = useContext(Booted);
 
@@ -448,11 +448,11 @@ export function Welcome() {
         <section className="hx" id="top">
           <HeroLines target="#tour" />
           <div className="hr">
-            <p className="g-pill">★★★★★ <span>{t("hr.pill")}</span></p>
+            <p className="g-pill"><span className="g-av">{["lichess", "devpost", "codeforces", "python", "nasa"].map((id) => <i key={id}><Logo id={id} size={20} /></i>)}</span> <span>{t("hr.pill")}</span></p>
             <h1>
-              <span>{t("hr.1")}</span> <span className="b">{t("hr.2")}</span> <span className="b">{t("hr.3")}</span>
+              <span>{t("z.h1a")}</span> <span className="b">{t("z.h1b")}</span>
             </h1>
-            <p className="g-sub">{t("hr.sub")}</p>
+            <p className="g-sub">{t("z.sub")}</p>
             <div className="hr-cta">
               <Link to="/signup" className="hr-main">
                 {t("z.cta")} <i aria-hidden>→</i>
@@ -476,6 +476,13 @@ export function Welcome() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="ow" aria-labelledby="ow-h">
+          <p id="ow-h">{{ en: "Trusted by", ru: "Нам доверяют", uz: "Bizga ishonishadi" }[lang]}</p>
+          <div>
+            <span role="img" aria-label="Open Web Academy" />
+          </div>
         </section>
 
         <Chain />
