@@ -1,0 +1,31 @@
+.d { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; width: 100%; color: #f5f7fc; text-align: left; }
+.d h1, .d h2, .d p { margin: 0; }
+.d a { color: inherit; }
+.d-hero { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 260px; gap: 32px; align-items: center; padding: 32px; border-radius: 24px; background: #3d63e0; }
+.d-hero h1 { margin: 8px 0 16px; font-size: 36px; line-height: 40px; letter-spacing: -.03em; text-wrap: balance; }
+.d-count { text-align: right; }
+.d-count b { display: block; font-size: 96px; line-height: 1; color: #f1d27c; font-variant-numeric: tabular-nums; }
+.d-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 24px; }
+.d-main { padding: 12px 24px; border: 0; border-radius: 12px; background: #f1d27c; color: #0a1236; font: inherit; font-weight: 700; cursor: pointer; transition: transform .2s; }
+.d-main:hover { transform: translateY(-2px); }
+.d-box { padding: 24px; border: 1px solid #2a3878; border-radius: 16px; background: #111a45; align-self: start; }
+.d-box header { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 8px; font-size: 14px; }
+.d-box h2 { font-size: 18px; }
+.d-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 110px; gap: 16px; align-items: center; padding: 12px 8px; border-radius: 8px; text-decoration: none; font-size: 14px; transition: background-color .2s; }
+.d-row:hover { background: #1b2860; }
+.d-row time { text-align: right; color: #b9c3e2; }
+.d-tag { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; background: #0a1236; }
+.d-tag.ok { color: #7ee2a8; }
+.d-tag.warn { color: #f1d27c; }
+.d-tag.bad { color: #ff9d9d; }
+.d-task { display: flex; gap: 12px; padding: 12px 0; font-size: 14px; cursor: pointer; }
+.d-out { margin-top: auto; padding: 8px 12px; border: 1px solid #2a3878; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.shell.dz.x .x-main:has(.d) { max-width: 1280px; }
+@media (max-width: 800px) {
+  .d, .d-hero { grid-template-columns: minmax(0, 1fr); }
+  .d-hero { padding: 24px; }
+  .d-hero h1 { font-size: 24px; line-height: 32px; }
+  .d-count { text-align: left; }
+  .d-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .d-row .d-tag { grid-row: 2; justify-self: start; }
+}

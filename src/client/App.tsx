@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { LangGate, ASKED } from "./x/LangGate";
+import { ASKED, LangGate } from "./x/LangGate";
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Layout } from "./components/Layout";
@@ -46,10 +46,17 @@ function Pages() {
     const key = TITLES[first];
     document.title = key === "" ? "StudentRise" : `${t(key ?? "x.nf.h")} — StudentRise`;
   }, [loc.pathname, t]);
-  const [asked, setAsked] = useState(() => { try { return !!sessionStorage.getItem(ASKED); } catch { return false; } });
-  // signing out forgets the answer, so the next account is asked again
-  useEffect(() => { if (!loading && !profile) { try { sessionStorage.removeItem(ASKED); } catch { /* ignore */ } setAsked(false); } }, [loading, profile]);
+  const [, asked] = useState(0);
   if (loading) return null;
+  if (profile && !profile.isDemo) {
+    let seen = true;
+    try {
+      seen = sessionStorage.getItem(ASKED) === "1";
+    } catch {
+      /* storage blocked: do not trap the user on this screen */
+    }
+    if (!seen) return <LangGate onDone={() => asked((n) => n + 1)} />;
+  }
   if (!profile)
     return (
       <Routes>
@@ -65,7 +72,6 @@ function Pages() {
         <Route path="*" element={<NotFound />} />
       </Routes>
     );
-  if (!asked && !profile.isDemo) return <LangGate onDone={() => setAsked(true)} />;
   // nobody gets past the questionnaire with required answers missing
   const incomplete = !profile.onboarded || !profile.birthDate || !profile.country || !profile.interests.length;
   if (incomplete && !profile.isDemo && !["/onboarding", "/verify", "/reset", "/privacy"].includes(loc.pathname)) return <Navigate to="/onboarding" replace />;

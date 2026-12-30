@@ -307,21 +307,9 @@ export function evaluate(opp: Opportunity, profile: Profile | null, now: Date, l
   return { verdict, availability, criteria, confirm, caveats };
 }
 
-/** Hard gate for every suggestion: a failed published rule or an audience mismatch removes the event. */
-export function allowed(opp: Opportunity, profile: Profile | null, now: Date, el: EligibilityResult): boolean {
-  if (el.verdict === "not_eligible") return false;
-  const a = opp.audience;
-  if (!a || !profile) return true;
-  if (profile.birthDate) {
-    const age = ageOn(profile.birthDate, now);
-    if ((a.min != null && age < a.min) || (a.max != null && age > a.max)) return false;
-  }
-  return !(a.countries && profile.country && !a.countries.includes(profile.country));
-}
-
 /** Should this appear under "For you"? Interests, age and country, using only what is known. */
 export function fitsProfile(opp: Opportunity, profile: Profile | null, now: Date, el: EligibilityResult): boolean {
-  if (!profile || opp.linkDown || el.availability === "closed" || el.verdict === "not_eligible") return false;
+  if (!profile || opp.linkDown || el.availability === "closed" || !suggestible(opp, profile, now, el)) return false;
   if (!opp.tags.some((tag) => profile.interests.includes(tag))) return false;
   // the category shown on the card must itself be one the student chose
   if (opp.field && !TAGS[opp.field].some((i) => profile.interests.includes(i))) return false;
@@ -338,4 +326,17 @@ export function fitsProfile(opp: Opportunity, profile: Profile | null, now: Date
     if (!home || !a.place.toLowerCase().includes(home.toLowerCase())) return false;
   }
   return true;
+}
+
+/** Hard gate for anything we suggest (feed, next move, advisor): age, country and published rules. No soft down-ranking. */
+export function suggestible(opp: Opportunity, profile: Profile | null, now: Date, el: EligibilityResult): boolean {
+  if (el.verdict === "not_eligible") return false;
+  if (!profile) return true;
+  if (opp.audience?.countries && profile.country && !opp.audience.countries.includes(profile.country)) return false;
+  if (!profile.birthDate) return true;
+  const age = ageOn(profile.birthDate, now);
+  const { min, max } = opp.audience ?? {};
+  if ((min != null && age < min) || (max != null && age > max)) return false;
+  // under 14 we only suggest what has a known age or grade range: "not published" is not "suitable for a child"
+  return age >= 14 || min != null || opp.eligibility.age?.min != null || opp.eligibility.grades != null;
 }
