@@ -1215,6 +1215,8 @@ export const en: Record<string, string> = {
   "hr.1": "See which programmes you fit,",
   "hr.2": "what you are missing",
   "hr.3": "and what to do in 30 days.",
+  "g.how": "See how it works",
+  "g.note": "For school students from Uzbekistan and other countries",
   "hr.sub": "StudentRise checks the published rules of olympiads, hackathons and programmes, shows your gaps and builds a preparation plan up to the deadline.",
   "hr.note": "For school students aged 13–18 from Uzbekistan and other countries",
   "x.q1": "What is your name?",

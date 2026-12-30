@@ -448,29 +448,18 @@ export function Welcome() {
         <section className="hx" id="top">
           <HeroLines target="#tour" />
           <div className="hr">
-            <p className="hr-pill">
-              <span aria-hidden>
-                {["lichess", "devpost", "codeforces", "python", "nasa"].map((l) => (
-                  <i key={l}>
-                    <Logo id={l} size={18} />
-                  </i>
-                ))}
-              </span>
-              {t("hr.pill")}
-            </p>
+            <p className="g-pill">★★★★★ <span>{t("hr.pill")}</span></p>
             <h1>
               <span>{t("hr.1")}</span> <span className="b">{t("hr.2")}</span> <span className="b">{t("hr.3")}</span>
             </h1>
-            <p className="hr-sub">{t("hr.sub")}</p>
+            <p className="g-sub">{t("hr.sub")}</p>
             <div className="hr-cta">
               <Link to="/signup" className="hr-main">
                 {t("z.cta")} <i aria-hidden>→</i>
               </Link>
-              <button type="button" onClick={() => document.getElementById("tour")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" })}>
-                {t("z.cta2")}
-              </button>
+              <a href="#tour" className="g-ghost">{t("g.how")}</a>
             </div>
-            <p className="hr-note">{t("hr.note")}</p>
+            <p className="g-note">{t("g.note")}</p>
           </div>
           <div className="hx-win" id="tour">
             <div className="hx-card z-demo">

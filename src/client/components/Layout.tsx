@@ -5,7 +5,6 @@ import { useSession } from "../session";
 import { LangSwitch } from "./LangSwitch";
 import { BrandMark, Icon } from "./ui";
 import { CommandPalette } from "./CommandPalette";
-import { Avatar } from "./Avatar";
 
 const NAV = [
   ["/", "u.home", "M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"],
@@ -38,30 +37,36 @@ export function Layout() {
   }, []);
 
   return (
-    <div className="app2">
-      <header className="a-bar">
-        <Link to="/" className="a-logo">Student<i>Rise</i></Link>
-        <nav aria-label={t("x.aria.main")}>
-          {NAV.map(([to, k]) => (
-            <Link key={to} to={to} className={here(to) ? "on" : ""} aria-current={here(to) ? "page" : undefined}>{t(k)}</Link>
-          ))}
-        </nav>
-        <button type="button" onClick={() => setCmd(true)}>{t("common.search")} <kbd>Ctrl K</kbd></button>
-        <LangSwitch />
-        <Link to="/profile">{profile?.displayName || t("sr.me")}</Link>
-        <button type="button" onClick={() => void logout().then(() => (sessionStorage.removeItem("sr.langAsked"), location.assign("/signin")))}>
-          {{ uz: "Chiqish", ru: "Выйти", en: "Log out" }[lang]}
-        </button>
-      </header>
-      {loc.pathname === "/" ? (
-        <main><Outlet /></main>
-      ) : (
-        <div className="shell dz x x-app a-old">
-          <main className="main x-main" key={loc.pathname} data-page={loc.pathname.split("/")[1]}>
+    <div className="fr">
+      <div className="fr-win">
+        <header className="fr-top">
+          <Link to="/" className="fr-logo">Student<i>Rise</i></Link>
+          <button type="button" className="fr-find" onClick={() => setCmd(true)}>{t("common.search")} <kbd>Ctrl K</kbd></button>
+          <LangSwitch />
+          <Link to="/profile" className="fr-me">{profile?.displayName || t("sr.me")}</Link>
+        </header>
+        <aside className="fr-side">
+          <nav aria-label={t("x.aria.main")}>
+            {NAV.map(([to, k, d]) => (
+              <Link key={to} to={to} aria-current={here(to) ? "page" : undefined}>
+                <svg viewBox="0 0 24 24" aria-hidden><path d={d} /></svg><span>{t(k)}</span>
+              </Link>
+            ))}
+          </nav>
+          <button type="button" onClick={() => void logout().then(() => (sessionStorage.removeItem("sr.langAsked"), location.assign("/signin")))}>
+            {{ uz: "Chiqish", ru: "Выйти", en: "Log out" }[lang]}
+          </button>
+        </aside>
+        <div className="fr-main">
+          {loc.pathname === "/" ? (
             <Outlet />
-          </main>
+          ) : (
+            <div className="shell dz x x-app a-old">
+              <main className="main x-main" key={loc.pathname} data-page={loc.pathname.split("/")[1]}><Outlet /></main>
+            </div>
+          )}
         </div>
-      )}
+      </div>
       {cmd && <CommandPalette onClose={() => setCmd(false)} />}
     </div>
   );

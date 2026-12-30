@@ -45,3 +45,8 @@
   .shell.dz.x .x-profile > * { grid-column: 1; }
   .shell.dz.x .x-profile > .x-hero { position: static; grid-row: auto; }
 }
+
+/* landing: the product window is visible on the first screen */
+.hx .hr { padding-top: 88px; padding-bottom: 24px; min-height: 0; }
+.hx .hr h1 { max-width: 920px; margin: 0 auto; font-size: clamp(30px, 3.8vw, 52px); line-height: 1.08; }
+.hx .hr-cta { margin-top: 20px; }

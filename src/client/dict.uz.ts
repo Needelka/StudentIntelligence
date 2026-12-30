@@ -790,6 +790,8 @@ export const uz: Record<string, string> = {
   "hr.1": "Qaysi dasturlarga mos ekaningizni,",
   "hr.2": "nima yetishmayotganini",
   "hr.3": "va 30 kunda nima qilishni biling.",
+  "g.how": "Qanday ishlaydi",
+  "g.note": "O‘zbekiston va boshqa davlatlar o‘quvchilari uchun",
   "hr.sub": "StudentRise olimpiada, xakaton va dasturlar qoidalarini profilingiz bilan solishtiradi, kamchiliklarni ko‘rsatadi va muddatgacha tayyorgarlik rejasini tuzadi.",
   "hr.note": "O‘zbekiston va boshqa davlatlardagi 13–18 yoshli o‘quvchilar uchun",
   "x.q1": "Ismingiz nima?",
