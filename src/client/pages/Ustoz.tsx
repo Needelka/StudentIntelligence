@@ -1,3 +1,7 @@
+import { Link as PickLink } from "react-router-dom";
+import type { OpportunityListItem } from "../../shared/schema";
+import { useAsync as usePicks, get as getPicks } from "../lib";
+import { useI18n as usePickLang } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { interestLabel } from "../../shared/labels";
@@ -26,7 +30,7 @@ export function Ustoz() {
 
   return (
     <div className="shell dz x x-talk">
-      <Lines />
+      <Picks />
       <h1 className="x-title">{t("iv.who")}</h1>
       {!ai && <p className="x-count">{t("x.iv.noai")}</p>}
       {ai ? <AiTalk onPlain={() => setPlain(true)} onDone={async () => setProfile((await get<{ profile: Profile }>("/profile")).profile)} later={() => nav("/")} /> : <PlainTalk later={() => nav("/")} />}
@@ -252,5 +256,23 @@ function PlainTalk({ later }: { later: () => void }) {
         <Answer key={n} options={steps[n]!.options} multi={steps[n]!.multi} busy={busy} send={send} />
       )}
     </Frame>
+  );
+}
+
+/** Left rail: only programmes that passed the server's age and country gate. */
+function Picks() {
+  const { lang } = usePickLang();
+  const advice = usePicks(() => getPicks<{ items: OpportunityListItem[] }>("/advice"), []);
+  return (
+    <aside className="n-rail">
+      <PickLink to="/">← StudentRise</PickLink>
+      <h2>Ustoz AI</h2>
+      <p>{{ uz: "Yoshingga mos dasturlar", ru: "Подходят по возрасту и стране", en: "Passing your age and country" }[lang]}</p>
+      {advice.data?.items.slice(0, 4).map((i) => (
+        <PickLink key={i.opportunity.id} to={`/opportunities/${i.opportunity.id}`} className="n-pick">
+          {i.opportunity.name}
+        </PickLink>
+      ))}
+    </aside>
   );
 }

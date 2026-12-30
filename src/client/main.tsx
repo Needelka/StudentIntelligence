@@ -9,12 +9,11 @@ import "./styles/app.css";
 import "./styles/dash.css";
 import "./styles/landing3d.css";
 import "./styles/x.css";
+import "./styles/skin.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { loadDict, pathLang, preferredLang } from "./i18n";
-import "./styles/dense.css";
-import "./styles/peek.css";
 
 const lang = pathLang();
 if (!lang) {
