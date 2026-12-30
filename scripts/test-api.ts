@@ -411,7 +411,7 @@ async function phaseCatalog() {
     ok(junk.status === 400, "made-up skills are rejected", junk);
     const real = await c.req("PUT", "/profile", { skills: ["Шахматы", "python"], languages: ["Ingliz tili"] });
     ok(real.status === 200 && real.json.profile.languages[0] === "English", "names in any language map to the list", real.json);
-    await c.req("PUT", "/profile", { displayName: "T", birthDate: "2011-03-10", country: "UZ", interests: ["chess"], languages: ["Uzbek"], onboarded: true });
+    await c.req("PUT", "/profile", { displayName: "T", birthDate: "2014-03-10", country: "UZ", interests: ["chess"], languages: ["Uzbek"], onboarded: true });
     const fit = (await c.req("GET", "/opportunities?status=all")).json.items.filter((i: any) => i.fits);
     ok(fit.length > 0 && fit.every((i: any) => i.opportunity.tags.includes("chess")), "For you holds only the chosen interest", fit.map((i: any) => i.opportunity.name));
     await c.req("PUT", "/profile", { interests: ["tech", "social_impact"] });

@@ -1,87 +1,253 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ErrorNote, LoadingBlock, useToast } from "../components/ui";
-import { useI18n } from "../i18n";
-import { ApiError, del, get, post, put, useAsync } from "../lib";
 import type { ApplicationRecord, OpportunityListItem } from "../../shared/schema";
-
-const L = {
-  en: { check: "needs checking", req: "Requirements", confirm: "Confirm these yourself", needs: "Application requirements", docs: "Documents", src: "Official sources", checked: "Checked", gaps: "Not verified", conf: "Sources disagree", save: "Save", saved: "Saved", add: "Add to plan", site: "Official page", note: "Meeting published rules does not guarantee selection.", none: "The rules have not been read yet. Check the official page." },
-  ru: { check: "нужно проверить", req: "Требования", confirm: "Подтверди самостоятельно", needs: "Что нужно для заявки", docs: "Документы", src: "Официальные источники", checked: "Проверено", gaps: "Не проверено", conf: "Источники расходятся", save: "Сохранить", saved: "Сохранено", add: "Добавить в план", site: "Официальная страница", note: "Соответствие правилам не гарантирует отбор.", none: "Правила ещё не прочитаны. Проверь на официальной странице." },
-  uz: { check: "tekshirish kerak", req: "Talablar", confirm: "O\u2018zing tasdiqla", needs: "Ariza talablari", docs: "Hujjatlar", src: "Rasmiy manbalar", checked: "Tekshirilgan", gaps: "Tekshirilmagan", conf: "Manbalar bir-biriga zid", save: "Saqlash", saved: "Saqlandi", add: "Rejaga qo\u2018shish", site: "Rasmiy sahifa", note: "Qoidalarga moslik tanlovdan o\u2018tishni kafolatlamaydi.", none: "Qoidalar hali o\u2018qilmagan. Rasmiy sahifadan tekshir." },
-};
+import { Avail, ErrorNote, Icon, LoadingBlock, Spinner, Stamp, StarButton, Verdict, useToast } from "../components/ui";
+import { useI18n } from "../i18n";
+import { Gaps } from "../x/Gaps";
+import { ApiError, del, get, post, put, useAsync } from "../lib";
+import { todo } from "../x/facts";
 
 export function OpportunityDetail() {
-  const { id } = useParams();
-  const { t, date, lang } = useI18n();
-  const toast = useToast();
+  const { id = "" } = useParams();
+  const { t, L, date, orgTime, lang } = useI18n();
   const nav = useNavigate();
-  const [busy, setBusy] = useState(false);
+  const toast = useToast();
   const res = useAsync(() => get<{ item: OpportunityListItem }>(`/opportunities/${id}`), [id]);
-  if (res.error) return <ErrorNote error={res.error} retry={res.reload} />;
-  if (!res.data || res.data.item.opportunity.id !== id) return <LoadingBlock rows={8} />;
+  const [busy, setBusy] = useState<string | null>(null);
+
+  const title = res.data?.item.opportunity.name;
+  useEffect(() => {
+    if (title) document.title = `${title} — StudentRise`;
+  }, [title]);
+
+  if (res.loading && !res.data) {
+    return (
+      <div className="page">
+        <LoadingBlock rows={5} />
+      </div>
+    );
+  }
+  if (res.error || !res.data) {
+    return (
+      <div className="page">
+        <Link to="/opportunities" className="link">
+          <Icon name="back" /> {t("nav.opportunities")}
+        </Link>
+        <div style={{ marginTop: 24 }}>
+          <ErrorNote error={res.error ?? "—"} retry={res.reload} />
+        </div>
+      </div>
+    );
+  }
+
   const it = res.data.item;
   const o = it.opportunity;
   const el = it.eligibility;
-  const l = L[lang];
-  const run = async (f: () => Promise<void>) => {
-    setBusy(true);
-    try { await f(); } catch (e) { toast((e as ApiError).message, true); } finally { setBusy(false); }
+  const closed = el.availability === "closed";
+  const linkOnly = o.verification.status === "listed" || o.verification.status === "auto";
+
+  const toggleSave = async () => {
+    setBusy("save");
+    try {
+      if (it.saved) await del(`/saved/${o.id}`);
+      else await put(`/saved/${o.id}`);
+      res.setData({ item: { ...it, saved: !it.saved } });
+    } catch (e) {
+      toast((e as ApiError).message, true);
+    } finally {
+      setBusy(null);
+    }
   };
-  const save = () => run(async () => {
-    await (it.saved ? del(`/saved/${o.id}`) : put(`/saved/${o.id}`));
-    res.setData({ item: { ...it, saved: !it.saved } });
-  });
-  const add = () => run(async () => {
-    const r = await post<{ application: ApplicationRecord; created: boolean }>("/applications", { opportunityId: o.id });
-    toast(r.created ? t("det.added") : t("det.already"));
-    nav("/plan");
-  });
-  const section = (title: string, items: string[]) =>
-    !!items.length && (
-      <section className="nx-panel"><h2>{title}</h2><ul>{items.map((x, n) => <li key={n}>{x}</li>)}</ul></section>
-    );
+
+  const addPlan = async () => {
+    setBusy("plan");
+    try {
+      const r = await post<{ application: ApplicationRecord; created: boolean }>("/applications", { opportunityId: o.id });
+      toast(r.created ? t("det.added") : t("det.already"));
+      nav("/plan");
+    } catch (e) {
+      toast((e as ApiError).message, true);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const ask = `${t("det.askPrefix")} ${o.name}`;
 
   return (
-    <div className="nx-page">
-      <Link to="/opportunities" className="nx-muted">← {t("sr.allTab")}</Link>
-      <h1>{o.name}</h1>
-      <p className="nx-muted">{o.organization} · {t(`avail.${el.availability}`)} · {t(`ver.${o.verification.status}`)}</p>
-      <p>{o.summary[lang]}</p>
-      <dl className="nx-facts">
-        <div><dt>{t("iv2.deadline")}</dt><dd>{o.cycle.deadline ? date(o.cycle.deadline.slice(0, 10), { day: "numeric", month: "long", year: "numeric" }) : (o.cycle.deadlineText ?? t("sr.datesOnSite"))}</dd></div>
-        <div><dt>{t(`cost.${o.cost.kind}`)}</dt><dd>{o.cost.note[lang]}</dd></div>
-        <div><dt>{t(`verdict.${el.verdict}`)}</dt><dd>{l.note}</dd></div>
-      </dl>
-      <div className="nx-actions">
-        {it.applicationId ? <Link to="/plan" className="nx-btn">{t("sr.mine")}</Link> : <button type="button" className="nx-btn" disabled={busy || el.availability === "closed"} onClick={add}>{l.add}</button>}
-        <button type="button" className="nx-ghost" disabled={busy} aria-pressed={it.saved} onClick={save}>{it.saved ? l.saved : l.save}</button>
-        <Link className="nx-ghost" to={`/advisor?ask=${encodeURIComponent(`${t("det.askPrefix")} ${o.name}`)}`}>{t("u.chat")}</Link>
-        {o.officialUrl && <a className="nx-ghost" href={o.officialUrl} target="_blank" rel="noreferrer">{l.site}</a>}
-      </div>
-      <section className="nx-panel">
-        <h2>{l.req}</h2>
-        {el.criteria.map((c) => (
-          <div key={c.id} className="nx-row">
-            <span><b>{c.label}</b><small>{c.detail}</small></span>
-            <em data-s={c.status}>{c.status === "unknown" && c.basis !== "not_published" ? l.check : t(`crit.${c.status}`)}</em>
+    <div className="page">
+      <Link to="/opportunities" className="link small">
+        <Icon name="back" /> {t("nav.opportunities")}
+      </Link>
+
+      <div className="detail-top">
+        <div>
+          <p className="eyebrow">
+            {o.organization}, {t(`field.${o.field ?? "social"}`)}
+          </p>
+          <h1 className="h1" style={{ marginTop: 14, fontSize: "clamp(32px, 5.2vw, 68px)" }}>
+            {o.name}
+          </h1>
+          <p className="lede" style={{ marginTop: 18 }}>
+            {L(o.summary)}
+          </p>
+          <div className="row" style={{ marginTop: 22, gap: 18 }}>
+            {el.availability !== "unknown" && <Avail a={el.availability} />}
+            {!linkOnly && (el.verdict === "meets_published" && el.confirm.length ? <span className="verdict cannot">{t("x.pre", { n: el.confirm.length })}</span> : <Verdict v={el.verdict} />)}
+            {o.cost.kind !== "unknown" && <span className="x-costtag">{t(`cost.${o.cost.kind}`)}</span>}
+            <Stamp status={o.verification.status} date={o.verification.lastVerified} />
           </div>
-        ))}
-        {!el.criteria.length && <p>{l.none}</p>}
-      </section>
-      {section(l.confirm, el.confirm)}
-      {section(l.needs, o.requirements.map((x) => x[lang] ?? x.en))}
-      {section(l.docs, o.documents.map((x) => x[lang] ?? x.en))}
-      {section(l.gaps, o.verification.gaps.map((x) => (typeof x === "string" ? x : (x as Record<string, string>)[lang])))}
-      {section(l.conf, o.verification.conflicts.map((x) => (typeof x === "string" ? x : (x as Record<string, string>)[lang])))}
-      {section("⚠", el.caveats)}
-      <section className="nx-panel">
-        <h2>{l.src}</h2>
-        {o.sources.map((s) => (
-          <p key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.title} ↗</a></p>
-        ))}
-        <p className="nx-muted">{l.checked}: {date(o.verification.lastVerified, { day: "numeric", month: "long", year: "numeric" })}</p>
-      </section>
+        </div>
+        <div className="stack" style={{ alignItems: "stretch", minWidth: 220 }}>
+          {o.officialUrl ? (
+            <a className="btn btn-accent" href={o.officialUrl} target="_blank" rel="noreferrer noopener">
+              {t("common.official")} <Icon name="external" size={14} />
+            </a>
+          ) : (
+            <p className="hint">{t("det.noOfficial")}</p>
+          )}
+          <button className="btn" disabled={busy === "plan" || closed} onClick={addPlan} title={closed ? t("det.closedPlan") : undefined}>
+            {busy === "plan" ? <Spinner /> : <Icon name="plus" />} {t("det.addPlan")}
+          </button>
+          <Link className="btn btn-quiet" to={`/advisor?ask=${encodeURIComponent(ask)}`}>
+            {t("det.ask")}
+          </Link>
+          <div className="row" style={{ justifyContent: "space-between" }}>
+            <span className="small muted">{it.saved ? t("opp.unsave") : t("opp.save")}</span>
+            <StarButton on={it.saved} onClick={toggleSave} label={it.saved ? t("opp.unsave") : t("opp.save")} />
+          </div>
+        </div>
+      </div>
+
+      {!linkOnly && (o.verification.status !== "verified" || o.verification.conflicts.length > 0) && (
+        <div className="banner warn" style={{ marginTop: 28 }}>
+          <div className="stack" style={{ gap: 6 }}>
+            <b>{t(`ver.${o.verification.status}.hint`)}</b>
+            {o.verification.conflicts.map((c, i) => (
+              <span key={i}>{L(c)}</span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {linkOnly && <p className="sr-note">{t("sr.check")}</p>}
+      {o.linkDown && <p className="sr-note x-warn">{t("x.linkDown")}</p>}
+      <p className="sr-note">
+        <b>{t("x.todo")}:</b> {todo(o, t, lang).replace(/\.$/, "")}. {!linkOnly && t("x.noGuarantee")}
+      </p>
+
+      <Gaps item={it} />
+
+      <details className="fold">
+        <summary>{t("det.dates")}</summary>
+        <dl className="kv">
+          <dt>{t("det.cycle")}</dt>
+          <dd>{o.cycle.labelText ? L(o.cycle.labelText) : o.cycle.label}</dd>
+          <dt>{t("d.deadline")}</dt>
+          <dd>
+            {o.cycle.deadlineTextL ? L(o.cycle.deadlineTextL) : (o.cycle.deadlineText ?? t("det.noDeadline"))}
+            {o.cycle.deadline && <span className="muted small"> ({orgTime(o.cycle.deadline)})</span>}
+          </dd>
+          {(o.cycle.eventStart || o.cycle.eventEnd) && (
+            <>
+              <dt>{t("det.event")}</dt>
+              <dd>
+                {o.cycle.eventStart ? date(o.cycle.eventStart) : "—"}
+                {o.cycle.eventEnd && o.cycle.eventEnd !== o.cycle.eventStart ? ` – ${date(o.cycle.eventEnd)}` : ""}
+              </dd>
+            </>
+          )}
+          {o.cycle.milestones.map((m, i) => (
+            <div key={i} style={{ display: "contents" }}>
+              <dt>{L(m.label)}</dt>
+              <dd>{orgTime(m.date)}</dd>
+            </div>
+          ))}
+          {o.cycle.note && (
+            <>
+              <dt>{t("det.note")}</dt>
+              <dd>{L(o.cycle.note)}</dd>
+            </>
+          )}
+          <dt>{t("det.cost")}</dt>
+          <dd>
+            {t(`cost.${o.cost.kind}`)} — {L(o.cost.note)}
+          </dd>
+          <dt>{t("det.format")}</dt>
+          <dd>{t(`format.${o.format}`)}</dd>
+        </dl>
+      </details>
+
+      {!linkOnly && <details className="fold">
+        <summary>{t("det.requirements")}</summary>
+        {o.requirements.length ? (
+          <ol className="lines">
+            {o.requirements.map((r, i) => (
+              <li key={i}>
+                <span className="tick" aria-hidden />
+                <span>{L(r)}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="muted">{t("det.req.none")}</p>
+        )}
+        {o.documents.length > 0 && (
+          <div style={{ marginTop: 26 }}>
+            <p className="eyebrow" style={{ marginBottom: 10 }}>
+              {t("det.documents")}
+            </p>
+            <ul className="lines">
+              {o.documents.map((d, i) => (
+                <li key={i}>
+                  <span className="tick">
+                    <Icon name="doc" size={14} />
+                  </span>
+                  <span>{L(d)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </details>}
+
+      <details className="fold">
+        <summary>{t("det.provenance")}</summary>
+        <dl className="kv" style={{ marginBottom: 22 }}>
+          <dt>{t("det.status")}</dt>
+          <dd>
+            <Stamp status={o.verification.status} date={o.verification.lastVerified} />
+          </dd>
+          <dt>{t("d.gaps")}</dt>
+          <dd>
+            {o.verification.gaps.length ? (
+              <ul className="lines">
+                {o.verification.gaps.map((g, i) => (
+                  <li key={i} style={{ padding: "4px 0", border: 0 }}>
+                    <span className="tick">?</span>
+                    <span>{L(g)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <span className="muted">{t("det.noGaps")}</span>
+            )}
+          </dd>
+        </dl>
+        <ul className="sources">
+          {o.sources.map((s) => (
+            <li key={s.url}>
+              <span>
+                <span className={`stamp ${s.type === "official" ? "verified" : "unverified"}`}>{t(`src.${s.type}`)}</span>{" "}
+                <a href={s.url} target="_blank" rel="noreferrer noopener" className="link">
+                  {s.title} <Icon name="external" size={12} />
+                </a>
+              </span>
+              <span className="muted small">{s.used}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }
