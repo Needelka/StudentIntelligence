@@ -60,6 +60,17 @@ function ageCriterion(opp: Opportunity, p: Profile | null, now: Date, lang: Lang
     };
   }
   const range = `${rule.min ?? "…"}–${rule.max ?? "…"}`;
+  if (rule.bornFrom || rule.bornTo) {
+    const note = rule.note ? L(lang, rule.note) : "";
+    if (!p?.birthDate) return { id: "age", label, status: "unknown", detail: note };
+    const ok = (!rule.bornFrom || p.birthDate >= rule.bornFrom) && (!rule.bornTo || p.birthDate <= rule.bornTo);
+    return {
+      id: "age",
+      label,
+      status: ok ? "met" : "not_met",
+      detail: `${note} ${ok ? t(lang, "Your birth date is inside it.", "Твоя дата рождения подходит.", "Tug‘ilgan sanangiz mos keladi.") : t(lang, "Your birth date is outside it.", "Твоя дата рождения не подходит.", "Tug‘ilgan sanangiz mos kelmaydi.")}`,
+    };
+  }
   if (rule.min == null && rule.max == null) {
     return {
       id: "age",
@@ -108,7 +119,11 @@ function ageCriterion(opp: Opportunity, p: Profile | null, now: Date, lang: Lang
   if (at) {
     const age = ageOn(p.birthDate, at);
     const ok = (rule.min == null || age >= rule.min) && (rule.max == null || age <= rule.max);
-    const atText = new Intl.DateTimeFormat(lang === "ru" ? "ru-RU" : lang === "uz" ? "uz-Latn-UZ" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(at).replace(/\s*г\.$/, "");
+    // Uzbek month names are written out: runtime date data for uz is patchy
+    const atText =
+      lang === "uz"
+        ? `${at.getUTCDate()}-${["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"][at.getUTCMonth()]} ${at.getUTCFullYear()}`
+        : new Intl.DateTimeFormat(lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(at).replace(/\s*г\.$/, "");
     return {
       id: "age",
       label,

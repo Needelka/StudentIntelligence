@@ -100,7 +100,7 @@ async function phaseA() {
     const all = await c.req("GET", "/opportunities?status=all");
     const byId = Object.fromEntries(all.json.items.map((i: any) => [i.opportunity.id, i]));
     ok(byId["yygs-2027"].eligibility.verdict === "meets_published", "YYGS: student aged 17 on the cut-off date meets published rules", byId["yygs-2027"].eligibility);
-    ok(byId["flex-uzbekistan"].eligibility.verdict === "cannot_verify", "FLEX unpublished age rule → cannot_verify");
+    ok(byId["flex-uzbekistan"].eligibility.verdict === "not_eligible", "FLEX: born outside the published 2027-28 birth-date range → not_eligible");
     ok(byId["cosmo-hacks-2026"].opportunity.officialUrl === "https://www.cosmohacks.com/", "CosmoHack links to the official site");
     ok(byId["cosmo-hacks-2026"].opportunity.sources.every((s: any) => s.type === "official"), "CosmoHack facts come from the official source");
     ok(byId["conrad-challenge-2027"].eligibility.availability === "closed", "closed cycle detected");

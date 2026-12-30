@@ -11,6 +11,7 @@ import "./styles/landing3d.css";
 import "./styles/x.css";
 import "./styles/skin.css";
 import "./styles/gold.css";
+import "./styles/polish.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";

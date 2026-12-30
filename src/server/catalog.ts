@@ -25,7 +25,7 @@ const AUDIENCE: Record<string, Opportunity["audience"]> = {
   "FBLA": { countries: ["US"] }, "International Junior Science Olympiad": { max: 15 },
   "International Children's Art Exhibition": { min: 4, max: 16 }, "Peace Poster Contest": { min: 11, max: 13 },
   "UPU International Letter-Writing Competition": { min: 9, max: 15 }, "The Earth Prize": { min: 13, max: 19 },
-  "Adobe Certified Professional World Championship": { min: 13, max: 22 }, "FLEX Exchange Program": { min: 14, max: 18 },
+  "Adobe Certified Professional World Championship": { min: 13, max: 22 }, "FLEX Exchange Program": { min: 15, max: 18 },
 };
 const SCHOOL_ONLY = /olympiad|olimpiad|girls' mathematical/i;
 
