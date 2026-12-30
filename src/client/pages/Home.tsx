@@ -2,81 +2,102 @@ import { Link } from "react-router-dom";
 import type { ApplicationRecord, OpportunityListItem } from "../../shared/schema";
 import { ErrorNote, LoadingBlock } from "../components/ui";
 import { useI18n } from "../i18n";
-import { get, patch, useAsync } from "../lib";
+import { get, useAsync } from "../lib";
 import { useSession } from "../session";
+import { deadlineTime, dueIn, forMe, regular, SOON_DAYS, usable, useEvents } from "../useEvents";
+import { activityOf } from "../../shared/activity";
+import { gapsOf } from "../../shared/prep";
+import { optionLabel, SKILL_OPTIONS } from "../../shared/options";
+import { todo } from "../x/facts";
 import { usePlan } from "../x/usePlan";
-import "../styles/command.css";
 
-const T = {
-  en: { next: "Next move", days: "days left", nodate: "Date not published: check the official site", add: "Add to my plan", open: "Open requirements", fit: "Fits", gap: "Gap", check: "Check on site", list: "Programs open to you", tasks: "Tasks to do", notask: "Add a program to your plan and its tasks appear here.", none: "No program passes your age and country yet.", edit: "Update profile", all: "All events" },
-  ru: { next: "Следующий шаг", days: "дн. до дедлайна", nodate: "Дата не опубликована: проверь на официальном сайте", add: "Взять в план", open: "Открыть требования", fit: "Подходит", gap: "Пробел", check: "Нужно проверить", list: "Программы, открытые тебе", tasks: "Что сделать", notask: "Добавь программу в план, и здесь появятся задачи.", none: "Пока ни одна программа не проходит по возрасту и стране.", edit: "Обновить профиль", all: "Все события" },
-  uz: { next: "Keyingi qadam", days: "kun qoldi", nodate: "Sana e’lon qilinmagan: rasmiy saytda tekshir", add: "Rejaga qo‘shish", open: "Talablarni ochish", fit: "Mos", gap: "Kamchilik", check: "Saytda tekshir", list: "Senga ochiq dasturlar", tasks: "Bajarish kerak", notask: "Dasturni rejaga qo‘sh, vazifalar shu yerda chiqadi.", none: "Yosh va davlatga mos dastur hali yo‘q.", edit: "Profilni yangilash", all: "Barcha tadbirlar" },
+const L = {
+  en: { next: "Next step", tasks: "Open tasks", progress: "Plan progress", gaps: "Skills to build", advice: "General advice, not an official requirement.", none: "No tasks yet. Add a programme to your plan to get dated tasks.", why: "Part of your plan for", open: "Open plan", view: "Check requirements" },
+  ru: { next: "Следующий шаг", tasks: "Открытые задачи", progress: "Прогресс плана", gaps: "Навыки, которые стоит развить", advice: "Общий совет, а не официальное требование.", none: "Задач пока нет. Добавь программу в план, и появятся задачи со сроками.", why: "Часть твоего плана по программе", open: "Открыть план", view: "Проверить требования" },
+  uz: { next: "Keyingi qadam", tasks: "Ochiq vazifalar", progress: "Reja bajarilishi", gaps: "Rivojlantirish kerak bo‘lgan ko‘nikmalar", advice: "Umumiy maslahat, rasmiy talab emas.", none: "Hozircha vazifa yo‘q. Rejaga dastur qo‘shsang, muddatli vazifalar paydo bo‘ladi.", why: "Quyidagi dastur rejangdan", open: "Rejani ochish", view: "Talablarni tekshirish" },
 };
 
 export function Home() {
-  const { lang, date } = useI18n();
+  const { t, date, lang } = useI18n();
   const { profile } = useSession();
+  const { list, all } = useEvents();
   const advice = useAsync(() => get<{ items: OpportunityListItem[] }>("/advice"), []);
   const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), []);
-  const plan = usePlan();
-  const t = T[lang];
+  const failed = list.error ?? advice.error ?? apps.error;
+  if (failed) return <ErrorNote error={failed} retry={() => (list.reload(), advice.reload(), apps.reload())} />;
+  if (!list.data || !advice.data || !apps.data) return <LoadingBlock rows={6} />;
 
-  const failed = advice.error ?? apps.error;
-  if (failed) return <ErrorNote error={failed} retry={() => (advice.reload(), apps.reload())} />;
-  if (!advice.data || !apps.data) return <LoadingBlock rows={6} />;
-
-  const [top, ...rest] = advice.data.items;
-  const tasks = apps.data.applications.flatMap((a) => a.tasks.filter((k) => !k.done).map((k) => ({ a, k }))).slice(0, 6);
-  const badge = (i: OpportunityListItem) => {
-    const c = i.eligibility.criteria;
-    const miss = c.find((x) => x.status === "not_met");
-    const unknown = c.find((x) => x.status === "unknown");
-    if (miss) return <span className="d-tag bad">{t.gap}: {miss.label}</span>;
-    if (unknown || i.eligibility.verdict === "cannot_verify") return <span className="d-tag warn">{t.check}{unknown ? `: ${unknown.label}` : ""}</span>;
-    return <span className="d-tag ok">{t.fit}</span>;
-  };
-  const due = (i: OpportunityListItem) => (i.opportunity.cycle.deadline ? date(i.opportunity.cycle.deadline.slice(0, 10), { day: "numeric", month: "long" }) : "—");
+  const l = L[lang];
+  const short = (d: string) => date(d.slice(0, 10), { day: "numeric", month: "short" });
+  const mine = apps.data.applications;
+  const nameOf = (id: string) => all.find((i) => i.opportunity.id === id)?.opportunity.name ?? "";
+  const tasks = mine.flatMap((a) => a.tasks.map((x) => ({ ...x, opp: a.opportunityId })));
+  const open = tasks.filter((x) => !x.done).sort((a, b) => (a.due ?? "9999").localeCompare(b.due ?? "9999"));
+  const next = open[0];
+  const top = advice.data.items.find((i) => !regular(i));
+  const fits = all.filter(forMe);
+  const soon = fits.filter((i) => dueIn(i, SOON_DAYS)).sort((a, b) => deadlineTime(a) - deadlineTime(b));
+  const listed = (soon.length ? soon : fits).slice(0, 5);
+  const skill = (id: string) => { const o = SKILL_OPTIONS.find((x) => x[0] === id); return o ? optionLabel(o, lang) : id; };
+  const gaps = top ? gapsOf(activityOf(top.opportunity), profile?.skills ?? []).map(skill) : [];
 
   return (
-    <div className="d">
-      {top ? (
-        <section className="d-hero">
-          <div>
-            <p>{t.next} · {profile?.displayName}</p>
-            <h1>{top.opportunity.name}</h1>
-            {badge(top)}
-            <div className="d-actions">
-              {!plan.inPlan(top) && <button type="button" className="d-main" disabled={plan.busy} onClick={() => void plan.add(top).then((a) => a && apps.reload())}>{t.add}</button>}
-              <Link to={`/opportunities/${top.opportunity.id}`}>{t.open}</Link>
-            </div>
-          </div>
-          <div className="d-count">
-            {top.daysLeft != null && top.daysLeft >= 0 ? <><b>{top.daysLeft}</b><span>{t.days} · {due(top)}</span></> : <span>{t.nodate}</span>}
-          </div>
-        </section>
-      ) : (
-        <section className="d-hero"><div><h1>{t.none}</h1><Link to="/profile">{t.edit}</Link></div></section>
-      )}
-      <section className="d-box d-list">
-        <header><h2>{t.list}</h2><Link to="/opportunities">{t.all}</Link></header>
-        {rest.map((i) => (
-          <Link key={i.opportunity.id} to={`/opportunities/${i.opportunity.id}`} className="d-row">
-            <b>{i.opportunity.name}</b>
-            {badge(i)}
-            <time>{due(i)}</time>
+    <div className="nx-dash">
+      <h1>{t("u.hello").replace(/[,]\s*$/, "")}{profile?.displayName ? `, ${profile.displayName}` : ""}</h1>
+
+      <section className="nx-panel nx-next">
+        <small>{l.next}</small>
+        {next ? (
+          <>
+            <h2>{next.title}</h2>
+            <p>{l.why} «{nameOf(next.opp)}»{next.due ? ` · ${short(next.due)}` : ""}</p>
+            <Link to="/plan" className="nx-btn">{l.open}</Link>
+          </>
+        ) : top ? (
+          <>
+            <h2>{top.opportunity.name}</h2>
+            <p>{todo(top.opportunity, t, lang)}</p>
+            <Link to={`/opportunities/${top.opportunity.id}`} className="nx-btn">{l.view}</Link>
+          </>
+        ) : (
+          <>
+            <h2>{t("u.none")}</h2>
+            <Link to="/opportunities" className="nx-btn">{t("sr.allTab")}</Link>
+          </>
+        )}
+      </section>
+
+      <section className="nx-panel nx-events">
+        <h2>{soon.length ? t("u.s2", { n: SOON_DAYS }) : t("x.forYou")}</h2>
+        {listed.map((i) => (
+          <Link key={i.opportunity.id} to={`/opportunities/${i.opportunity.id}`} className="nx-row">
+            <span><b>{i.opportunity.name}</b><small>{i.opportunity.organization}</small></span>
+            <em data-v={i.eligibility.verdict}>{t(`verdict.${i.eligibility.verdict}`)}</em>
+            <time>{i.opportunity.cycle.deadline ? short(i.opportunity.cycle.deadline) : t("sr.datesOnSite")}</time>
           </Link>
         ))}
+        {!listed.length && <p>{t("u.none")}</p>}
       </section>
-      <section className="d-box">
-        <header><h2>{t.tasks}</h2></header>
-        {tasks.length === 0 && <p>{t.notask}</p>}
-        {tasks.map(({ a, k }) => (
-          <label key={k.id} className="d-task">
-            <input type="checkbox" checked={false} onChange={() => void patch(`/applications/${a.id}/tasks/${k.id}`, { done: true }).then(apps.reload)} />
-            <span>{k.title}</span>
-          </label>
-        ))}
-      </section>
+
+      <div className="nx-col">
+        <section className="nx-panel">
+          <h2>{l.tasks}</h2>
+          {tasks.length > 0 && (
+            <label className="nx-progress">{l.progress}: {tasks.length - open.length}/{tasks.length}<progress value={tasks.length - open.length} max={tasks.length} /></label>
+          )}
+          {open.slice(0, 4).map((x) => (
+            <Link key={`${x.opp}-${x.id}`} to="/plan" className="nx-row"><span>{x.title}</span><time>{x.due ? short(x.due) : ""}</time></Link>
+          ))}
+          {!tasks.length && <p>{l.none}</p>}
+        </section>
+        {!!gaps.length && (
+          <section className="nx-panel">
+            <h2>{l.gaps}</h2>
+            <ul>{gaps.map((g) => <li key={g}>{g}</li>)}</ul>
+            <p>{l.advice}</p>
+          </section>
+        )}
+      </div>
     </div>
   );
 }

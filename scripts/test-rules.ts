@@ -45,6 +45,9 @@ const of = (o: Opportunity, p: Profile | null, id: string) => evaluate(o, p, now
 const verdict = (o: Opportunity, p: Profile | null) => evaluate(o, p, now, "en").verdict;
 
 console.log("Eligibility edge cases");
+test("unpublished country rule is unknown, never met", () =>
+  assert.equal(of(rules({ countries: { mode: "none_stated" } }), student({}), "country")?.status, "unknown"));
+test("country open to any is met", () => assert.equal(of(rules({ countries: { mode: "any" } }), student({}), "country")?.status, "met"));
 test("turns 13 on the measurement date: met", () => assert.equal(of(base, student({ birthDate: "2014-01-01" }), "age")?.status, "met"));
 test("turns 13 one day later: not met", () => {
   assert.equal(of(base, student({ birthDate: "2014-01-02" }), "age")?.status, "not_met");
