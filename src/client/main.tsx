@@ -16,6 +16,7 @@ import { App } from "./App";
 import { loadDict, pathLang, preferredLang } from "./i18n";
 import "./styles/peek.css";
 import "./styles/theme.css";
+import "./styles/onboard.css";
 
 const lang = pathLang();
 if (!lang) {
