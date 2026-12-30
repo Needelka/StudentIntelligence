@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { allOpportunities, getOpportunity } from "../opportunities";
-import { availabilityOf, evaluate, allowed } from "../eligibility";
+import { availabilityOf, evaluate, suggestible } from "../eligibility";
 import { matchContext, scoreOpportunity } from "../nextmove";
 import { addToPlan } from "../plan";
 import * as db from "../db";
@@ -173,7 +173,7 @@ function runTool(name: string, input: unknown, ctx: ToolCtx): unknown {
           return { opp, el, score: scoreOpportunity(opp, mctx, el, ctx.now) };
         })
         .filter(({ opp, el }) => {
-          if (!allowed(opp, profile, ctx.now, el)) return false;
+          if (!suggestible(opp, profile, ctx.now, el)) return false;
           if (!a.include_closed && el.availability === "closed") return false;
           if (a.categories?.length && !a.categories.includes(opp.category)) return false;
           if (a.field && opp.field !== a.field) return false;
@@ -290,6 +290,7 @@ export function systemPrompt(lang: Lang, now: Date): string {
     `Today's date is ${now.toISOString().slice(0, 10)}. Reply in ${lang === "ru" ? "Russian" : lang === "uz" ? "Uzbek (Latin script)" : "English"} unless the student writes in another language.`,
     "",
     "TRUTH RULES (strict):",
+    "0. Never suggest a programme whose age, grade or country rule the student does not meet. If a tool reports not_eligible, say which rule fails and do not recommend it.",
     "1. Every opportunity, deadline, eligibility rule, cost or link you mention MUST come from a tool result in this conversation. Never recall them from memory. If the database has no match, say so plainly and do not invent alternatives.",
     "2. Eligibility is computed by the platform. Report the verdict the tools return: 'meets_published' means the student meets the criteria the source published (not a guarantee), 'cannot_verify' means something is unknown, 'not_eligible' means a published rule is not met. Name the exact criterion behind it. Never say someone 'is eligible' on your own.",
     "3. Respect availability: do not present a closed cycle as open. For closed ones say the cycle is closed and what the record says about the next cycle.",

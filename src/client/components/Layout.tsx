@@ -17,8 +17,8 @@ const NAV = [
 ] as const;
 
 export function Layout() {
-  const { t } = useI18n();
-  const { profile } = useSession();
+  const { t, lang } = useI18n();
+  const { profile, logout } = useSession();
   const [cmd, setCmd] = useState(false);
   const loc = useLocation();
   const here = (to: string) => (to === "/" ? loc.pathname === "/" : loc.pathname === to || loc.pathname.startsWith(to + "/"));
@@ -56,6 +56,9 @@ export function Layout() {
             </Link>
           ))}
         </nav>
+        <button type="button" className="d-out" onClick={() => void logout().then(() => (sessionStorage.removeItem("sr.langAsked"), location.assign("/signin")))}>
+          {{ uz: "Chiqish", ru: "Выйти", en: "Log out" }[lang]}
+        </button>
       </aside>
       <div className="x-body">
         <header className="x-topbar">

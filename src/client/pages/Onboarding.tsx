@@ -8,7 +8,7 @@ import { BirthPick } from "../x/Dates";
 import { Pick } from "../x/Pick";
 import { Lines } from "../x/Lines";
 import { useI18n } from "../i18n";
-import { put, cx } from "../lib";
+import { put, cx, get, useAsync } from "../lib";
 import { useSession } from "../session";
 
 const CENTRAL_ASIA = ["UZ", "KZ", "KG", "TJ", "TM"];
@@ -60,6 +60,9 @@ export function Onboarding() {
 
   const birthErr = validateBirth(birth, t);
   const young = !!birth && !birthErr && (Date.now() - new Date(birth).getTime()) / 31_557_600_000 < 16;
+  const age = birth && !birthErr ? Math.floor((Date.now() - new Date(birth).getTime()) / 31_557_600_000) : 0;
+  const ready = age >= 10 && age <= 25 && !!grade && !!country;
+  const live = useAsync(async () => (ready ? get<{ open: unknown[] }>(`/check?grade=${grade}&age=${age}&country=${country}`) : null), [ready, age, grade, country]);
   const { central } = useCountryOptions();
   const ok = [!!birth && !birthErr && (!young || consent), !!grade, !!country, !!interests.length][step];
   const last = STEPS.length - 1;
@@ -107,7 +110,11 @@ export function Onboarding() {
 
   return (
     <div className="shell dz x x-onb">
-      <Lines />
+      <aside className="n-rail">
+        <p>{{ uz: "Hozir ochiq dasturlar", ru: "Программ открыто сейчас", en: "Programs open right now" }[lang]}</p>
+        <b aria-live="polite">{ready && live.data ? live.data.open.length : "—"}</b>
+        <p>{{ uz: "Yosh, sinf va davlatni kiriting: son o‘zgaradi.", ru: "Укажи возраст, класс и страну, и число появится.", en: "Add age, grade and country to see the number." }[lang]}</p>
+      </aside>
       <header className="x-top">
         <span className="x-brand">
           <BrandMark />

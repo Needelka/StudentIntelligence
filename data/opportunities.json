@@ -650,6 +650,7 @@
       "name": "Future Leaders Exchange (FLEX) — Uzbekistan",
       "organization": "U.S. Department of State, implemented by American Councils for International Education",
       "category": "exchange",
+      "audience": { "min": 14, "max": 18 },
       "tags": [
         "study_abroad",
         "leadership"
@@ -686,7 +687,6 @@
           "uz": "O‘zbekistondagi keyingi tanlov"
         }
       },
-      "audience": { "min": 14, "max": 17, "countries": ["UZ"] },
       "eligibility": {
         "age": null,
         "grades": null,

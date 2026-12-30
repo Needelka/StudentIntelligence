@@ -39,7 +39,7 @@ export const en: Record<string, string> = {
   "common.loading": "Loading…",
 
   /* marks */
-  "verdict.meets_published": "Preliminary fit: confirm the conditions below",
+  "verdict.meets_published": "Meets published rules",
   "verdict.cannot_verify": "Cannot verify",
   "verdict.not_eligible": "Not eligible",
   "ver.verified": "Checked",
@@ -174,7 +174,7 @@ export const en: Record<string, string> = {
   "z.rh.n2": "You see why, not only yes or no.",
   "z.rh.n3": "We keep track. You apply.",
   "z.rh.save": "Save profile",
-  "z.rh.v1": "Preliminary fit: confirm the conditions below",
+  "z.rh.v1": "Meets published rules",
   "z.rh.v2": "Cannot verify: age not published",
   "z.rh.v3": "Not eligible: outside the age range",
   "z.rh.plan": "Your plan",
@@ -1215,7 +1215,7 @@ export const en: Record<string, string> = {
   "hr.1": "See which programmes you fit,",
   "hr.2": "what you are missing",
   "hr.3": "and what to do in 30 days.",
-  "hr.sub": "Official rules checked against your age, grade and country. Every gap becomes a task with a date.",
+  "hr.sub": "StudentRise checks the published rules of olympiads, hackathons and programmes, shows your gaps and builds a preparation plan up to the deadline.",
   "hr.note": "For school students aged 13–18 from Uzbekistan and other countries",
   "x.q1": "What is your name?",
   "x.q2": "When is your birthday?",
