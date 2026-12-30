@@ -3,105 +3,101 @@ import { Link } from "react-router-dom";
 import type { ApplicationRecord, OpportunityListItem } from "../../shared/schema";
 import { ErrorNote, LoadingBlock } from "../components/ui";
 import { useI18n } from "../i18n";
-import { get, patch, useAsync } from "../lib";
+import { get, useAsync } from "../lib";
+import { useSession } from "../session";
+import { deadlineTime, dueIn, forMe, regular, SOON_DAYS, usable, useEvents } from "../useEvents";
+import { activityOf } from "../../shared/activity";
+import { gapsOf } from "../../shared/prep";
+import { optionLabel, SKILL_OPTIONS } from "../../shared/options";
+import { todo } from "../x/facts";
 import { usePlan } from "../x/usePlan";
-import "../styles/command.css";
 
-const T = {
-  en: { met: "rules confirmed", soon: "Deadlines", next: "Next move", days: "days left", nodate: "Date not published: check the official site", add: "Add to my plan", open: "Open requirements", fit: "Fits", gap: "Gap", check: "Check on site", list: "Programs open to you", tasks: "Tasks to do", notask: "Add a program to your plan and its tasks appear here.", none: "No program passes your age and country yet.", edit: "Update profile", all: "All events" },
-  ru: { met: "условий подтверждено", soon: "Дедлайны", next: "Следующий шаг", days: "дн. до дедлайна", nodate: "Дата не опубликована: проверь на официальном сайте", add: "Взять в план", open: "Открыть требования", fit: "Подходит", gap: "Пробел", check: "Нужно проверить", list: "Программы, открытые тебе", tasks: "Что сделать", notask: "Добавь программу в план, и здесь появятся задачи.", none: "Пока ни одна программа не проходит по возрасту и стране.", edit: "Обновить профиль", all: "Все события" },
-  uz: { met: "shart tasdiqlangan", soon: "Muddatlar", next: "Keyingi qadam", days: "kun qoldi", nodate: "Sana e’lon qilinmagan: rasmiy saytda tekshir", add: "Rejaga qo‘shish", open: "Talablarni ochish", fit: "Mos", gap: "Kamchilik", check: "Saytda tekshir", list: "Senga ochiq dasturlar", tasks: "Bajarish kerak", notask: "Dasturni rejaga qo‘sh, vazifalar shu yerda chiqadi.", none: "Yosh va davlatga mos dastur hali yo‘q.", edit: "Profilni yangilash", all: "Barcha tadbirlar" },
+const L = {
+  en: { road: "Next 30 days", quiet: "No published deadlines or dated tasks in the next 30 days.", next: "Next step", tasks: "Open tasks", progress: "Plan progress", gaps: "Skills to build", advice: "General advice, not an official requirement.", none: "No tasks yet. Add a programme to your plan to get dated tasks.", why: "Part of your plan for", open: "Open plan", view: "Check requirements" },
+  ru: { road: "Ближайшие 30 дней", quiet: "В ближайшие 30 дней нет опубликованных дедлайнов и задач со сроком.", next: "Следующий шаг", tasks: "Открытые задачи", progress: "Прогресс плана", gaps: "Навыки, которые стоит развить", advice: "Общий совет, а не официальное требование.", none: "Задач пока нет. Добавь программу в план, и появятся задачи со сроками.", why: "Часть твоего плана по программе", open: "Открыть план", view: "Проверить требования" },
+  uz: { road: "Keyingi 30 kun", quiet: "Keyingi 30 kunda e\u2019lon qilingan muddat yoki sanali vazifa yo\u2018q.", next: "Keyingi qadam", tasks: "Ochiq vazifalar", progress: "Reja bajarilishi", gaps: "Rivojlantirish kerak bo‘lgan ko‘nikmalar", advice: "Umumiy maslahat, rasmiy talab emas.", none: "Hozircha vazifa yo‘q. Rejaga dastur qo‘shsang, muddatli vazifalar paydo bo‘ladi.", why: "Quyidagi dastur rejangdan", open: "Rejani ochish", view: "Talablarni tekshirish" },
 };
 
 export function Home() {
-  const { lang, date } = useI18n();
+  const { t, date, lang } = useI18n();
+  const { profile } = useSession();
+  const { list, all } = useEvents();
   const advice = useAsync(() => get<{ items: OpportunityListItem[] }>("/advice"), []);
   const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), []);
-  const plan = usePlan();
-  const t = T[lang];
-  const [sel, setSel] = useState("");
-  const [q, setQ] = useState("");
-  const [tab, setTab] = useState<"all" | "ok" | "warn" | "bad">("all");
+  const [pick, setPick] = useState("");
+  const failed = list.error ?? advice.error ?? apps.error;
+  if (failed) return <ErrorNote error={failed} retry={() => (list.reload(), advice.reload(), apps.reload())} />;
+  if (!list.data || !advice.data || !apps.data) return <LoadingBlock rows={6} />;
 
-  const failed = advice.error ?? apps.error;
-  if (failed) return <ErrorNote error={failed} retry={() => (advice.reload(), apps.reload())} />;
-  if (!advice.data || !apps.data) return <LoadingBlock rows={6} />;
+  const l = L[lang];
+  const short = (d: string) => date(d.slice(0, 10), { day: "numeric", month: "short" });
+  const mine = apps.data.applications;
+  const nameOf = (id: string) => all.find((i) => i.opportunity.id === id)?.opportunity.name ?? "";
+  const tasks = mine.flatMap((a) => a.tasks.map((x) => ({ ...x, opp: a.opportunityId })));
+  const open = tasks.filter((x) => !x.done).sort((a, b) => (a.due ?? "9999").localeCompare(b.due ?? "9999"));
+  const next = open[0];
+  const top = advice.data.items.find((i) => !regular(i));
+  const fits = all.filter(forMe);
+  const soon = fits.filter((i) => dueIn(i, SOON_DAYS)).sort((a, b) => deadlineTime(a) - deadlineTime(b));
+  const listed = (soon.length ? soon : fits).slice(0, 5);
+  const skill = (id: string) => { const o = SKILL_OPTIONS.find((x) => x[0] === id); return o ? optionLabel(o, lang) : id; };
+  const gaps = top ? gapsOf(activityOf(top.opportunity), profile?.skills ?? []).map(skill) : [];
 
-  const items = advice.data.items;
-  const kind = (i: OpportunityListItem) =>
-    i.eligibility.criteria.some((c) => c.status === "not_met") ? "bad" : i.eligibility.verdict === "cannot_verify" || i.eligibility.criteria.some((c) => c.status === "unknown") ? "warn" : "ok";
-  const label = { ok: t.fit, warn: t.check, bad: t.gap };
-  const shown = items.filter((i) => (tab === "all" || kind(i) === tab) && i.opportunity.name.toLowerCase().includes(q.toLowerCase()));
-  const cur = shown.find((i) => i.opportunity.id === sel) ?? shown[0];
-  const due = (i: OpportunityListItem) => (i.opportunity.cycle.deadline ? date(i.opportunity.cycle.deadline.slice(0, 10), { day: "numeric", month: "long" }) : "—");
-  const timeline = items.filter((i) => i.daysLeft != null && i.daysLeft >= 0).sort((a, b) => a.daysLeft! - b.daysLeft!).slice(0, 7);
-  const app = cur && apps.data.applications.find((a) => a.opportunity.id === cur.opportunity.id);
+  const sel = listed.find((x) => x.opportunity.id === pick) ?? listed[0];
+  const inDays = (d: string) => Math.ceil((new Date(d.slice(0, 10)).getTime() - Date.now()) / 86_400_000);
+  const marks = [
+    ...open.flatMap((x) => (x.due ? [{ key: `t${x.opp}${x.id}`, d: x.due, label: x.title, to: "/plan" }] : [])),
+    ...fits.flatMap((x) => (x.opportunity.cycle.deadline ? [{ key: x.opportunity.id, d: x.opportunity.cycle.deadline, label: x.opportunity.name, to: `/opportunities/${x.opportunity.id}` }] : [])),
+  ].filter((m) => inDays(m.d) >= 0 && inDays(m.d) <= 30).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 6);
 
   return (
-    <div className="w">
-      <section className="w-list" aria-label={t.list}>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.list} aria-label={t.list} />
-        <div className="w-tabs">
-          {(["all", "ok", "warn", "bad"] as const).map((k) => (
-            <button type="button" key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>
-              {k === "all" ? t.all : label[k]} {k === "all" ? items.length : items.filter((i) => kind(i) === k).length}
-            </button>
-          ))}
+    <div className="nx-dash">
+      <section className="nx-next">
+        <div>
+          <small>{l.next}{profile?.displayName ? ` · ${profile.displayName}` : ""}</small>
+          <h1>{next ? next.title : top ? top.opportunity.name : t("u.none")}</h1>
+          <p>{next ? `${l.why} «${nameOf(next.opp)}»` : top ? todo(top.opportunity, t, lang) : ""}</p>
+          <Link className="nx-btn" to={next ? "/plan" : top ? `/opportunities/${top.opportunity.id}` : "/opportunities"}>{next ? l.open : top ? l.view : t("sr.allTab")}</Link>
         </div>
-        {shown.length === 0 && <p>{t.none} <Link to="/profile">{t.edit}</Link></p>}
-        {shown.map((i) => (
-          <button type="button" key={i.opportunity.id} className="w-item" aria-current={cur === i} onClick={() => setSel(i.opportunity.id)}>
-            <i className={kind(i)} />
-            <b>{i.opportunity.name}</b>
-            <small>{due(i)}</small>
-          </button>
-        ))}
+        {tasks.length > 0 && <div className="nx-count">
+          <b>{tasks.length - open.length}/{tasks.length}</b>
+          <span>{l.progress}</span>
+        </div>}
       </section>
 
-      {cur && (
-        <article className="w-main">
-          <p className={"w-status " + kind(cur)}>{label[kind(cur)]}</p>
-          <h1>{cur.opportunity.name}</h1>
-          <div className="w-facts">
-            <div><b>{cur.daysLeft != null && cur.daysLeft >= 0 ? cur.daysLeft : "—"}</b><span>{cur.daysLeft != null && cur.daysLeft >= 0 ? t.days : t.nodate}</span></div>
-            <div><b>{cur.eligibility.criteria.filter((c) => c.status === "met").length}/{cur.eligibility.criteria.length}</b><span>{t.met}</span></div>
-          </div>
-          <table>
-            <tbody>
-              {cur.eligibility.criteria.map((c, n) => (
-                <tr key={n}>
-                  <th scope="row">{c.label}</th>
-                  <td className={c.status === "met" ? "ok" : c.status === "not_met" ? "bad" : "warn"}>{c.status === "met" ? t.fit : c.status === "not_met" ? t.gap : t.check}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="w-actions">
-            {!plan.inPlan(cur) && <button type="button" disabled={plan.busy} onClick={() => void plan.add(cur).then((a) => a && apps.reload())}>{t.add}</button>}
-            <Link to={`/opportunities/${cur.opportunity.id}`}>{t.open}</Link>
-          </div>
-          <h2>{t.tasks}</h2>
-          {!app && <p>{t.notask}</p>}
-          {app?.tasks.map((k) => (
-            <label key={k.id}>
-              <input type="checkbox" checked={k.done} onChange={() => void patch(`/applications/${app.id}/tasks/${k.id}`, { done: !k.done }).then(apps.reload)} />
-              <span>{k.title}</span>
-            </label>
-          ))}
-        </article>
-      )}
+      <section className="nx-road">
+        <h2>{l.road}</h2>
+        {marks.length ? (
+          <ol>{marks.map((m) => (
+            <li key={m.key}><Link to={m.to}><b>{short(m.d)}</b><span>{m.label}</span></Link></li>
+          ))}</ol>
+        ) : <p>{l.quiet}</p>}
+      </section>
 
-      <aside className="w-time">
-        <h2>{t.soon}</h2>
-        <ol>
-          {timeline.map((i) => (
-            <li key={i.opportunity.id}>
-              <time>{due(i)}</time>
-              <button type="button" onClick={() => (setTab("all"), setQ(""), setSel(i.opportunity.id))}>{i.opportunity.name}</button>
-            </li>
+      <section className="nx-work">
+        <div className="nx-pick">
+          <h2>{t("x.forYou")}</h2>
+          {listed.map((i) => (
+            <button key={i.opportunity.id} type="button" aria-pressed={sel === i} onClick={() => setPick(i.opportunity.id)}>
+              <b>{i.opportunity.name}</b>
+              <small>{i.opportunity.cycle.deadline ? short(i.opportunity.cycle.deadline) : t("sr.datesOnSite")}</small>
+            </button>
           ))}
-        </ol>
-      </aside>
+          {!listed.length && <p>{t("u.none")}</p>}
+        </div>
+        {sel && (
+          <article className="nx-view">
+            <em data-v={sel.eligibility.verdict}>{t(`verdict.${sel.eligibility.verdict}`)}</em>
+            <h2>{sel.opportunity.name}</h2>
+            <p>{sel.opportunity.summary[lang]}</p>
+            {sel.eligibility.criteria.map((c) => (
+              <div key={c.id} className="nx-crit" data-s={c.status}><b>{c.label}</b><span>{c.detail}</span></div>
+            ))}
+            {!!gaps.length && sel.opportunity.id === top?.opportunity.id && <p>{l.gaps}: {gaps.join(", ")}. {l.advice}</p>}
+            <Link className="nx-btn" to={`/opportunities/${sel.opportunity.id}`}>{l.view}</Link>
+          </article>
+        )}
+      </section>
     </div>
   );
 }

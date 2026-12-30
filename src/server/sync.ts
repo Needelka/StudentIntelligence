@@ -54,6 +54,7 @@ interface Raw {
   format: Opportunity["format"];
   deadline: Date | null;
   deadlineText: string | null;
+  start?: Date;
   status: "open" | "upcoming";
   platform: string;
   audience?: Opportunity["audience"];
@@ -77,7 +78,7 @@ function record(r: Raw): Opportunity | null {
     officialUrl: r.url,
     prize: r.prize,
     cost: { kind: "unknown", note: { en: "See the event page.", ru: "Смотрите на странице события.", uz: "Tadbir sahifasiga qarang." } },
-    cycle: { label: r.platform, status: r.status, deadline: r.deadline ? stamp(r.deadline) : null, deadlineText: r.deadlineText, milestones: [] },
+    cycle: { label: r.platform, status: r.status, deadline: r.deadline ? stamp(r.deadline) : null, deadlineText: r.deadlineText, eventStart: r.start ? day(r.start) : null, milestones: [] },
     eligibility: { age: null, grades: null, countries: { mode: "none_stated" }, citizenship: { mode: "none_stated" }, checks: [] },
     requirements: [],
     verification: { status: "auto", lastVerified: day(new Date()), gaps: [], conflicts: [] },
@@ -156,7 +157,8 @@ async function codeforces(): Promise<Opportunity[]> {
         tags: ["tech", "math"],
         category: "competition",
         format: "online",
-        deadline: new Date(c.startTimeSeconds * 1000),
+        deadline: null,
+        start: new Date(c.startTimeSeconds * 1000),
         deadlineText: `Starts ${day(new Date(c.startTimeSeconds * 1000))}`,
         status: "upcoming",
         platform: "Codeforces",
@@ -183,7 +185,8 @@ async function ctftime(): Promise<Opportunity[]> {
         category: "competition",
         format: e.onsite ? "in_person" : "online",
         audience: e.onsite ? { place: String(e.location ?? "") } : undefined,
-        deadline: new Date(e.start),
+        deadline: null,
+        start: new Date(e.start),
         deadlineText: `Starts ${String(e.start).slice(0, 10)}`,
         status: "upcoming",
         platform: "CTFtime",
@@ -212,7 +215,8 @@ async function lichess(): Promise<Opportunity[]> {
         tags: ["chess"],
         category: "competition",
         format: "online",
-        deadline: start,
+        deadline: null,
+        start: start,
         deadlineText: `Starts ${day(start)}`,
         status: "upcoming",
         platform: "Lichess",
