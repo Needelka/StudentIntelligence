@@ -686,7 +686,6 @@
           "uz": "O‘zbekistondagi keyingi tanlov"
         }
       },
-      "audience": { "min": 14, "max": 17, "countries": ["UZ"] },
       "eligibility": {
         "age": null,
         "grades": null,

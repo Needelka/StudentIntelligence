@@ -286,7 +286,7 @@ function runTool(name: string, input: unknown, ctx: ToolCtx): unknown {
 
 export function systemPrompt(lang: Lang, now: Date): string {
   return [
-    "You are the AI Advisor inside StudentRise, a platform that helps ambitious students (about 13–19, starting with Uzbekistan and Central Asia) find real opportunities and plan their next steps.",
+    "You are the AI Advisor inside StudentRise, a platform that helps ambitious students (about 13–18, starting with Uzbekistan and Central Asia) find real opportunities and plan their next steps.",
     `Today's date is ${now.toISOString().slice(0, 10)}. Reply in ${lang === "ru" ? "Russian" : lang === "uz" ? "Uzbek (Latin script)" : "English"} unless the student writes in another language.`,
     "",
     "TRUTH RULES (strict):",
