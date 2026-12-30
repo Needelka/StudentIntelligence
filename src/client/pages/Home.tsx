@@ -1,3 +1,4 @@
+import { Orb } from "../x/Orb";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import type { ApplicationRecord, OpportunityListItem } from "../../shared/schema";
@@ -20,8 +21,6 @@ export function Home() {
   const plan = usePlan();
   const t = T[lang];
   const [sel, setSel] = useState("");
-  const [q, setQ] = useState("");
-  const [tab, setTab] = useState<"all" | "ok" | "warn" | "bad">("all");
 
   const failed = advice.error ?? apps.error;
   if (failed) return <ErrorNote error={failed} retry={() => (advice.reload(), apps.reload())} />;
@@ -31,77 +30,72 @@ export function Home() {
   const kind = (i: OpportunityListItem) =>
     i.eligibility.criteria.some((c) => c.status === "not_met") ? "bad" : i.eligibility.verdict === "cannot_verify" || i.eligibility.criteria.some((c) => c.status === "unknown") ? "warn" : "ok";
   const label = { ok: t.fit, warn: t.check, bad: t.gap };
-  const shown = items.filter((i) => (tab === "all" || kind(i) === tab) && i.opportunity.name.toLowerCase().includes(q.toLowerCase()));
-  const cur = shown.find((i) => i.opportunity.id === sel) ?? shown[0];
+  const cur = items[0];
+  const tasks = apps.data.applications.flatMap((a) => a.tasks.filter((k) => !k.done).map((k) => ({ a, k }))).slice(0, 5);
   const due = (i: OpportunityListItem) => (i.opportunity.cycle.deadline ? date(i.opportunity.cycle.deadline.slice(0, 10), { day: "numeric", month: "long" }) : "—");
-  const timeline = items.filter((i) => i.daysLeft != null && i.daysLeft >= 0).sort((a, b) => a.daysLeft! - b.daysLeft!).slice(0, 7);
-  const app = cur && apps.data.applications.find((a) => a.opportunity.id === cur.opportunity.id);
+
+  const dated = items.filter((i) => i.daysLeft != null && i.daysLeft >= 0).sort((a, b) => a.daysLeft! - b.daysLeft!);
+  const span = Math.max(1, dated[dated.length - 1]?.daysLeft ?? 1);
+  const pt = (d: number, n: number) => [20 + (d / span) * 960, 200 - (n / Math.max(1, dated.length)) * 170] as const;
+  const line = [pt(0, 0), ...dated.map((i, n) => pt(i.daysLeft!, n + 1))].map((p) => p.join(",")).join(" ");
+  const focus = dated.find((i) => i.opportunity.id === sel) ?? dated[0] ?? cur;
 
   return (
-    <div className="w">
-      <section className="w-list" aria-label={t.list}>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.list} aria-label={t.list} />
-        <div className="w-tabs">
-          {(["all", "ok", "warn", "bad"] as const).map((k) => (
-            <button type="button" key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>
-              {k === "all" ? t.all : label[k]} {k === "all" ? items.length : items.filter((i) => kind(i) === k).length}
-            </button>
-          ))}
-        </div>
-        {shown.length === 0 && <p>{t.none} <Link to="/profile">{t.edit}</Link></p>}
-        {shown.map((i) => (
-          <button type="button" key={i.opportunity.id} className="w-item" aria-current={cur === i} onClick={() => setSel(i.opportunity.id)}>
-            <i className={kind(i)} />
-            <b>{i.opportunity.name}</b>
-            <small>{due(i)}</small>
-          </button>
-        ))}
-      </section>
-
-      {cur && (
-        <article className="w-main">
-          <p className={"w-status " + kind(cur)}>{label[kind(cur)]}</p>
-          <h1>{cur.opportunity.name}</h1>
-          <div className="w-facts">
-            <div><b>{cur.daysLeft != null && cur.daysLeft >= 0 ? cur.daysLeft : "—"}</b><span>{cur.daysLeft != null && cur.daysLeft >= 0 ? t.days : t.nodate}</span></div>
-            <div><b>{cur.eligibility.criteria.filter((c) => c.status === "met").length}/{cur.eligibility.criteria.length}</b><span>{t.met}</span></div>
+    <div className="g">
+      <Orb />
+      {focus && (
+        <section className="g-board">
+          <div>
+            <p>{t.next}</p>
+            <strong>{focus.daysLeft ?? "—"}</strong>
+            <p>{focus.daysLeft != null ? t.days : t.nodate}</p>
+            <h1>{focus.opportunity.name}</h1>
+            <div className="g-actions">
+              {!plan.inPlan(focus) && <button type="button" disabled={plan.busy} onClick={() => void plan.add(focus).then((a) => a && apps.reload())}>{t.add}</button>}
+              <Link to={`/opportunities/${focus.opportunity.id}`}>{t.open}</Link>
+            </div>
           </div>
-          <table>
-            <tbody>
-              {cur.eligibility.criteria.map((c, n) => (
-                <tr key={n}>
-                  <th scope="row">{c.label}</th>
-                  <td className={c.status === "met" ? "ok" : c.status === "not_met" ? "bad" : "warn"}>{c.status === "met" ? t.fit : c.status === "not_met" ? t.gap : t.check}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="w-actions">
-            {!plan.inPlan(cur) && <button type="button" disabled={plan.busy} onClick={() => void plan.add(cur).then((a) => a && apps.reload())}>{t.add}</button>}
-            <Link to={`/opportunities/${cur.opportunity.id}`}>{t.open}</Link>
-          </div>
+          <figure>
+            <figcaption>{t.soon}</figcaption>
+            <svg viewBox="0 0 1000 220">
+              <polygon points={`20,200 ${line} 980,200`} fill="rgba(255,255,255,.14)" />
+              <polyline points={line} fill="none" stroke="#fff" strokeWidth="3" />
+              {dated.map((i, n) => {
+                const [x, y] = pt(i.daysLeft!, n + 1);
+                return (
+                  <circle key={i.opportunity.id} cx={x} cy={y} r={i === focus ? 12 : 7} fill={i === focus ? "#f1d27c" : "#fff"} tabIndex={0} role="button" aria-label={i.opportunity.name} onPointerEnter={() => setSel(i.opportunity.id)} onFocus={() => setSel(i.opportunity.id)}>
+                    <title>{`${i.opportunity.name} · ${due(i)}`}</title>
+                  </circle>
+                );
+              })}
+            </svg>
+          </figure>
+        </section>
+      )}
+      {tasks.length > 0 && (
+        <section className="g-tasks">
           <h2>{t.tasks}</h2>
-          {!app && <p>{t.notask}</p>}
-          {app?.tasks.map((k) => (
+          {tasks.map(({ a, k }) => (
             <label key={k.id}>
-              <input type="checkbox" checked={k.done} onChange={() => void patch(`/applications/${app.id}/tasks/${k.id}`, { done: !k.done }).then(apps.reload)} />
+              <input type="checkbox" checked={false} onChange={() => void patch(`/applications/${a.id}/tasks/${k.id}`, { done: true }).then(apps.reload)} />
               <span>{k.title}</span>
             </label>
           ))}
-        </article>
+        </section>
       )}
-
-      <aside className="w-time">
-        <h2>{t.soon}</h2>
-        <ol>
-          {timeline.map((i) => (
-            <li key={i.opportunity.id}>
-              <time>{due(i)}</time>
-              <button type="button" onClick={() => (setTab("all"), setQ(""), setSel(i.opportunity.id))}>{i.opportunity.name}</button>
-            </li>
-          ))}
-        </ol>
-      </aside>
+      <h2>{t.list}</h2>
+      {items.length === 0 && <p>{t.none} <Link to="/profile">{t.edit}</Link></p>}
+      <ul className="g-wall">
+        {items.map((i, n) => (
+          <li key={i.opportunity.id}>
+            <Link to={`/opportunities/${i.opportunity.id}`}>
+              <div className={"g-poster c" + (n % 4)}>{i.opportunity.name}</div>
+              <span>{due(i)}</span>
+              <em className={kind(i)}>{label[kind(i)]}</em>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

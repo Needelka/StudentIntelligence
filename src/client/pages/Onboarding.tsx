@@ -1,3 +1,4 @@
+import { Orb } from "../x/Orb";
 import { Stage } from "../x/Stage";
 import "../styles/flow.css";
 import { useMemo, useState } from "react";
@@ -60,6 +61,7 @@ export function Onboarding() {
   const [interests, setInterests] = useState<Interest[]>(p.interests);
   const [consent, setConsent] = useState(false);
   const all = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities"), []);
+  const [find, setFind] = useState<string | null>(null);
   const [dmy, setDmy] = useState(() => (p.birthDate ? p.birthDate.split("-").reverse() : ["", "", ""]));
 
   const birthErr = validateBirth(birth, t);
@@ -129,8 +131,14 @@ export function Onboarding() {
   const okStep = [!!birth && !birthErr && (!young || consent), !!grade, !!country, interests.length > 0, true][step];
   const part = (n: number, v: string) => {
     const next = dmy.map((old, k) => (k === n ? v.replace(/\D/g, "") : old));
-    setDmy(next);
-    const [dd, mm, yy] = next;
+    let [dd, mm, yy] = next;
+    if (mm.length && (+mm > 12 || mm === "00")) mm = +mm > 12 ? "12" : "01";
+    if (yy.length === 4) yy = String(Math.min(2014, Math.max(2005, +yy)));
+    else if (yy.length && !"20".startsWith(yy.slice(0, 2))) yy = "20";
+    const max = mm ? new Date(yy.length === 4 ? +yy : 2012, +mm, 0).getDate() : 31;
+    if (dd && +dd > max) dd = String(max);
+    if (dd === "00") dd = "01";
+    setDmy([dd, mm, yy]);
     setBirth(dd && mm && yy.length === 4 ? `${yy}-${mm.padStart(2, "0")}-${dd.padStart(2, "0")}` : "");
   };
 
@@ -154,7 +162,8 @@ export function Onboarding() {
 
   return (
     <div className="flow">
-      <Stage text={[years != null ? String(years) : "?", g ? String(g) : "?", country || "?", interests.length ? "★".repeat(Math.min(interests.length, 3)) : "?", String(wall.filter((o) => o.ok).length)][step]} />
+      <Orb />
+      <Stage extra={step === 3 ? Math.max(0, interests.length - 3) : 0} text={[years != null ? String(years) : "?", g ? String(g) : "?", country || "?", interests.length ? "★".repeat(Math.min(interests.length, 3)) : "?", String(wall.filter((o) => o.ok).length)][step]} />
       <header>
         <b>Student<i>Rise</i></b>
         <ol aria-label={`${step + 1} / 5`}>{[0, 1, 2, 3, 4].map((n) => <li key={n} className={n <= step ? "on" : ""} />)}</ol>
@@ -174,14 +183,26 @@ export function Onboarding() {
         )}
         {step === 0 && birth && birthErr && <p role="alert">{birthErr}</p>}
         {step === 0 && young && <label className="f-consent"><input type="checkbox" checked={consent} onChange={() => setConsent(!consent)} /> {w.consent}</label>}
-        {step === 1 && <div className="f-grid">{["5", "6", "7", "8", "9", "10", "11", "12", "none"].map((g) => chip(grade === g, g === "none" ? w.no : g, () => setGrade(g), g))}</div>}
+        {step === 1 && <div className="f-tiles five">{["5", "6", "7", "8", "9", "10", "11", "12", "none"].map((g) => chip(grade === g, g === "none" ? w.no : g, () => setGrade(g), g))}</div>}
         {step === 2 && (
-          <div className="f-grid wide">
-            {central.map((c) => chip(country === c, countryName(c, lang), () => setCountry(c), c))}
-            <CountrySelect value={central.includes(country) ? "" : country} onChange={setCountry} allowEmpty emptyLabel={t("country.other")} />
+          <div className="f-tiles four">
+            {["UZ", "KZ", "KG", "TJ", "TM", "TR", "AZ", "RU"].map((c) => chip(country === c, countryName(c, lang), () => setCountry(c), c))}
           </div>
         )}
-        {step === 3 && <div className="f-grid wide">{INTERESTS.map((k) => chip(interests.includes(k), interestLabel(k, lang), () => setInterests(interests.includes(k) ? interests.filter((y) => y !== k) : interests.length < 10 ? [...interests, k] : interests), k))}</div>}
+        {step === 2 && (
+          <div className="f-search">
+            <input type="search" value={find ?? ""} onFocus={() => setFind(find ?? "")} onChange={(e) => setFind(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setFind(null)}
+              placeholder={country && !["UZ", "KZ", "KG", "TJ", "TM", "TR", "AZ", "RU"].includes(country) ? countryName(country, lang) : t("country.other")} aria-label={t("country.other")} />
+            {find !== null && (
+              <div>
+                {ISO_COUNTRIES.filter((c) => countryName(c, lang).toLowerCase().includes(find.toLowerCase()))
+                  .sort((a, b) => countryName(a, lang).localeCompare(countryName(b, lang), lang))
+                  .map((c) => chip(country === c, countryName(c, lang), () => (setCountry(c), setFind(null)), c))}
+              </div>
+            )}
+          </div>
+        )}
+        {step === 3 && <div className="f-tiles">{INTERESTS.map((k) => chip(interests.includes(k), interestLabel(k, lang), () => setInterests(interests.includes(k) ? interests.filter((y) => y !== k) : interests.length < 10 ? [...interests, k] : interests), k))}</div>}
         {step === 4 && <ul className="f-list">{wall.map((o) => <li key={o.id} className={o.ok ? "" : "out"}>{o.name}</li>)}</ul>}
         {error && <p role="alert">{error.message}</p>}
         <div className="f-nav">

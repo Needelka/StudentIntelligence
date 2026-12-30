@@ -5,7 +5,7 @@ import { ErrorNote, LoadingBlock, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
 import { ApiError, cx, del, get, put, useAsync } from "../lib";
 import { Mark } from "../x/brand";
-import { prizeOf, todo } from "../x/facts";
+import { prizeOf, todo } from "../x/factText";
 import { usePlan } from "../x/usePlan";
 import { Why } from "../x/Why";
 

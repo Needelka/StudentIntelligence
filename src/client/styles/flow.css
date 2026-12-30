@@ -30,3 +30,25 @@
 .f-privacy { position: absolute; right: 48px; bottom: 24px; color: #b9c3e2; font-size: 12px; }
 @media (max-width: 600px) { .flow header, .flow form { padding-inline: 16px; } .flow ol li { width: 24px; } .f-privacy { right: 16px; bottom: 8px; } }
 @media (prefers-reduced-motion: reduce) { .flow form { animation: none; } }
+.flow form { max-width: 760px; }
+.flow h1 { font-size: clamp(32px, 4.4vw, 64px); }
+@media (min-width: 900px) { .flow h1 { white-space: nowrap; } }
+.f-tiles { display: flex; flex-wrap: wrap; gap: 12px; max-width: 700px; }
+.f-tiles.five { display: grid; grid-template-columns: repeat(5, 96px); }
+.f-tiles.four { display: grid; grid-template-columns: repeat(3, minmax(0, 200px)); width: 100%; }
+.flow .f-tiles button, .flow .f-search button { padding: 16px 20px; border: 1px solid #2a3878; border-radius: 16px; background: rgba(27,40,96,.72); backdrop-filter: blur(8px); font-weight: 700; transition: transform .2s, background-color .2s; }
+.flow .f-tiles button:hover { transform: translateY(-3px); background: #2a3878; }
+.flow .f-tiles button[aria-pressed="true"], .flow .f-search button[aria-pressed="true"] { background: #f1d27c; border-color: #f1d27c; color: #0a1236; }
+.flow .f-tiles .f-more { border-style: dashed; }
+.f-search { position: relative; width: min(624px, 100%); }
+.f-search input { box-sizing: border-box; width: 100%; padding: 16px; border: 1px solid #3f51a0; border-radius: 16px; background: #111a45; color: #fff; font: inherit; }
+.f-search > div { display: flex; flex-wrap: wrap; gap: 8px; max-height: 22dvh; overflow-y: auto; margin-top: 8px; }
+.flow .f-search button { padding: 8px 12px; font-size: 14px; }
+@media (max-width: 600px) { .f-tiles.five { grid-template-columns: repeat(3, 1fr); width: 100%; } .f-tiles.four { grid-template-columns: repeat(2, 1fr); } .flow { overflow-y: auto; } }
+@media (max-height: 800px) { .flow .f-tiles button { padding-block: 10px; } .flow { overflow-y: auto; } }
+/* question block centred by height, same left position */
+.flow form { margin-block: auto; padding-bottom: 24px; }
+.f-search input { padding-left: 52px; border-radius: 32px; background: #111a45 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23b9c3e2' stroke-width='2'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E") 20px center no-repeat; }
+.f-search input:focus { outline: none; border-color: #f1d27c; }
+.flow form { gap: 20px; }
+.flow form > * { margin-block: 0; }

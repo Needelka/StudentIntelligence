@@ -1,6 +1,6 @@
 import type { Localized, OpportunityListItem } from "../../shared/schema";
 import { useI18n } from "../i18n";
-import { prizeOf, todo } from "./facts";
+import { prizeOf, todo } from "./factText";
 import { Why } from "./Why";
 import { Stamp } from "../components/ui";
 

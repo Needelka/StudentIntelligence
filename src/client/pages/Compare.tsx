@@ -4,7 +4,7 @@ import { ErrorNote, LoadingBlock, Stamp } from "../components/ui";
 import { useI18n } from "../i18n";
 import { useEvents } from "../useEvents";
 import { stateOf } from "../x/Gaps";
-import { prizeOf } from "../x/facts";
+import { prizeOf } from "../x/factText";
 import { usePlan } from "../x/usePlan";
 
 /** Two or three programmes side by side, on the conditions that decide whether to apply. */

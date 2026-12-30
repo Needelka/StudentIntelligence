@@ -5,7 +5,7 @@ import { Avail, ErrorNote, Icon, LoadingBlock, Spinner, Stamp, StarButton, Verdi
 import { useI18n } from "../i18n";
 import { Gaps } from "../x/Gaps";
 import { ApiError, del, get, post, put, useAsync } from "../lib";
-import { todo } from "../x/facts";
+import { todo } from "../x/factText";
 
 export function OpportunityDetail() {
   const { id = "" } = useParams();

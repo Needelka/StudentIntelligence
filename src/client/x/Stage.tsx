@@ -1,12 +1,14 @@
 import { useEffect, useRef } from "react";
 
 /** A full-screen particle field. The particles fly into whatever `text` says. */
-export function Stage({ text }: { text: string }) {
+export function Stage({ text, extra = 0 }: { text: string; extra?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const word = useRef(text);
   const aim = useRef<() => void>(() => {});
   word.current = text;
-  useEffect(() => aim.current(), [text]);
+  const more = useRef(extra);
+  more.current = extra;
+  useEffect(() => aim.current(), [text, extra]);
   useEffect(() => {
     const cv = ref.current;
     const g = cv?.getContext("2d");
@@ -22,11 +24,13 @@ export function Stage({ text }: { text: string }) {
       off.height = h;
       const o = off.getContext("2d")!;
       const wide = w > 800;
-      const size = Math.min(h * 0.62, (w * (wide ? 0.55 : 0.9)) / Math.max(1, word.current.length * (word.current[0] === "★" ? 1.1 : 0.62)));
+      const size = Math.min(h * 0.42, (w * (wide ? 0.36 : 0.7)) / Math.max(1, word.current.length * (word.current[0] === "★" ? 1.1 : 0.62)));
       o.font = `800 ${size}px sans-serif`;
       o.textAlign = "center";
       o.textBaseline = "middle";
-      o.fillText(word.current, w * (wide ? 0.68 : 0.5), h * (wide ? 0.48 : 0.26));
+      o.fillText(word.current, w * (wide ? 0.75 : 0.5), h * (wide ? 0.5 : 0.18));
+      o.font = `800 ${size * 0.22}px sans-serif`;
+      for (let n = 0; n < more.current; n++) o.fillText("★", w * (wide ? 0.58 + (n % 7) * 0.055 : 0.1 + (n % 7) * 0.13), h * (wide ? 0.14 + Math.floor(n / 7) * 0.09 + (n % 2) * 0.03 : 0.1));
       const data = o.getImageData(0, 0, w, h).data;
       const pts: [number, number][] = [];
       for (let y = 0; y < h; y += 5) for (let x = 0; x < w; x += 5) if (data[(y * w + x) * 4 + 3] > 128) pts.push([x, y]);
