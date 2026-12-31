@@ -1,46 +1,70 @@
-import type { OpportunityListItem } from "../../shared/schema";
+import type { Localized, OpportunityListItem } from "../../shared/schema";
 import { useI18n } from "../i18n";
-import { todo } from "./factText";
+import { prizeOf, todo } from "./factText";
+import { Why } from "./Why";
+import { Stamp } from "../components/ui";
 
-export const ASK = {
-  en: { what: "What to do", format: "Format", where: "Where", due: "Deadline", age: "Age", site: "See official site", online: "Online", in_person: "Offline", hybrid: "Online + offline" },
-  ru: { what: "Что делать", format: "Формат", where: "Где", due: "Дедлайн", age: "Возраст", site: "Смотри на сайте", online: "Онлайн", in_person: "Офлайн", hybrid: "Онлайн + офлайн" },
-  uz: { what: "Nima qilish", format: "Format", where: "Qayerda", due: "Muddat", age: "Yosh", site: "Rasmiy saytda", online: "Onlayn", in_person: "Oflayn", hybrid: "Onlayn + oflayn" },
-};
-
-/** The answers a student looks for first. A missing one says where to find it instead of guessing. */
-export function useAnswers() {
-  const { t, date, lang } = useI18n();
-  const l = ASK[lang];
-  return (item: OpportunityListItem) => {
-    const o = item.opportunity;
-    const rule = o.eligibility.age ?? o.audience;
-    const min = rule?.min, max = rule?.max;
-    return {
-      l,
-      what: todo(o, t, lang) || l.site,
-      format: o.format === "unknown" ? l.site : l[o.format],
-      where: o.info?.where?.[lang] ?? o.info?.where?.en ?? o.audience?.place ?? (o.format === "online" ? l.online : l.site),
-      due: o.cycle.deadline ? date(o.cycle.deadline.slice(0, 10), { day: "numeric", month: "long", year: "numeric" }) : l.site,
-      age: min != null && max != null ? `${min}–${max}` : min != null ? `${min}+` : max != null ? `≤ ${max}` : l.site,
-    };
-  };
-}
-
+/** Everything a student needs about an event, on the card itself. Nothing is filled in that no source states. */
 export function Facts({ item }: { item: OpportunityListItem }) {
-  const { t } = useI18n();
-  const a = useAnswers()(item);
+  const { t, date, lang } = useI18n();
+  const o = item.opportunity;
+  const say = (x?: Localized) => (x ? (x[lang] ?? x.en) : null);
+  const day = (iso: string) => date(iso.slice(0, 10), { day: "numeric", month: "long", year: "numeric" });
+
+  const when =
+    say(o.info?.when) ??
+    (o.cycle.eventStart
+      ? `${day(o.cycle.eventStart)}${o.cycle.eventEnd && o.cycle.eventEnd !== o.cycle.eventStart ? ` – ${day(o.cycle.eventEnd)}` : ""}`
+      : o.cycle.deadline
+        ? `${t("iv2.deadline")}: ${day(o.cycle.deadline)}`
+        : null);
+  const format = o.format === "unknown" ? null : t(`iv2.f.${o.format}`);
+  const where = say(o.info?.where) ?? [format, o.audience?.place].filter(Boolean).join(" · ");
+  const prize = prizeOf(item, lang);
+  const known = when || where || prize;
+  // "todo" falls back to the summary; only a real instruction belongs in this cell
+  const summary = o.summary[lang] ?? o.summary.en;
+  const action = todo(o, t, lang);
+  const cost = o.cost.kind === "unknown" ? null : t(`cost.${o.cost.kind}`);
+  // the conditions a student needs before opening the card; a missing one says so
+  const rule = o.eligibility.age ?? o.audience;
+  const age = rule && (rule.min != null || rule.max != null) ? (rule.min != null && rule.max != null ? `${rule.min}–${rule.max}` : rule.min != null ? `${rule.min}+` : `≤ ${rule.max}`) : null;
+  const places = o.eligibility.countries;
+  const countries = places.mode === "any" ? t("card.any") : places.mode === "list" ? (places.list ?? []).join(", ") : null;
+  const limits = [
+    ["card.age", age],
+    ["card.countries", countries],
+    ["card.deadline", o.cycle.deadline ? day(o.cycle.deadline) : null],
+  ] as const;
+
   return (
-    <div className="m3-facts">
-      {item.opportunity.linkDown && <p className="x-warn">{t("x.linkDown")}</p>}
-      <dl>
-        {(["what", "format", "where", "due", "age"] as const).map((k) => (
-          <div key={k} className={k}>
-            <dt>{a.l[k]}</dt>
-            <dd>{a[k]}</dd>
-          </div>
+    <div className="x-facts">
+      <p className="x-about">{summary}</p>
+      {o.linkDown && <p className="x-warn">{t("x.linkDown")}</p>}
+      {known ? (
+        <dl>
+          {([["x.when", when], ["x.where", where], ["x.prize", prize], ["x.cost", cost], ["x.todo", action === summary ? null : action]] as const).map(
+            ([k, v]) =>
+              v && (
+                <div key={k} className={k === "x.prize" ? "gold" : undefined}>
+                  <dt>{t(k)}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ),
+          )}
+        </dl>
+      ) : (
+        <p className="x-unknown">{t("x.unchecked")}</p>
+      )}
+      <p className="x-limits">
+        {limits.map(([k, v]) => (
+          <span key={k} className={v ? undefined : "none"}>
+            {t(k)}: {v ?? t("card.none")}
+          </span>
         ))}
-      </dl>
+        <Stamp status={o.verification.status} date={o.verification.lastVerified} />
+      </p>
+      <Why item={item} />
     </div>
   );
 }

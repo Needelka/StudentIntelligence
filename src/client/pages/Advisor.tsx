@@ -113,6 +113,21 @@ export function Advisor() {
           {hist.loading && !hist.data && <LoadingBlock rows={3} />}
           {hist.error && <ErrorNote error={hist.error} retry={hist.reload} />}
 
+          {hist.data && messages.length === 0 && !pending && (
+            <div>
+              <p className="eyebrow" style={{ marginBottom: 14 }}>
+                {t("adv.try")}
+              </p>
+              <div className="suggest">
+                {suggestions.map((s) => (
+                  <button key={s} onClick={() => send(s)}>
+                    {s}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="thread">
             {messages.map((m) => (
               <div key={m.id} className={`msg ${m.role}`}>
@@ -194,14 +209,7 @@ export function Advisor() {
           >
             <FileChips names={attach.files.map((f) => f.name)} remove={(i) => attach.setFiles(attach.files.filter((_, n) => n !== i))} />
             {attach.problem && <p className="hint">{attach.problem}</p>}
-            {messages.length === 0 && !pending && (
-            <div className="chips-s">
-              {suggestions.map((v) => (
-                <button type="button" key={v} onClick={() => send(v)}>{v}</button>
-              ))}
-            </div>
-          )}
-          <div className="composer-box">
+            <div className="composer-box">
               <AttachButton add={(f) => void attach.add(f)} disabled={!!pending} />
               <textarea
                 ref={taRef}

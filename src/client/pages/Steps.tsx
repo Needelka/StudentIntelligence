@@ -43,7 +43,7 @@ export function Steps() {
               <p>{s}</p>
               {n === now && (
                 <>
-                  {n === 0 && <a href={o.officialUrl ?? undefined} target="_blank" rel="noreferrer">{t.go} ↗</a>}
+                  {n === 0 && <a href={o.officialUrl} target="_blank" rel="noreferrer">{t.go} ↗</a>}
                   <button type="button" onClick={finish}>{t.done}</button>
                 </>
               )}
@@ -51,7 +51,7 @@ export function Steps() {
           </li>
         ))}
       </ol>
-      {now >= steps.length && <div className="coin" role="img" aria-label={t.all}><b>✓</b><b>★</b></div>}
+      {now >= steps.length && <p>{t.all}</p>}
       <Link to="/">{t.back}</Link>
     </div>
   );
