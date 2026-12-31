@@ -3,9 +3,8 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import type { ApplicationRecord, OpportunityListItem } from "../../shared/schema";
 import { Avail, ErrorNote, Icon, LoadingBlock, Spinner, Stamp, StarButton, Verdict, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
-import { Gaps } from "../x/Gaps";
+import { EvLogo, useFacts } from "../x/ev";
 import { ApiError, del, get, post, put, useAsync } from "../lib";
-import { todo } from "../x/factText";
 
 export function OpportunityDetail() {
   const { id = "" } = useParams();
@@ -13,6 +12,7 @@ export function OpportunityDetail() {
   const nav = useNavigate();
   const toast = useToast();
   const res = useAsync(() => get<{ item: OpportunityListItem }>(`/opportunities/${id}`), [id]);
+  const facts = useFacts();
   const [busy, setBusy] = useState<string | null>(null);
 
   const title = res.data?.item.opportunity.name;
@@ -46,6 +46,8 @@ export function OpportunityDetail() {
   const closed = el.availability === "closed";
   const linkOnly = o.verification.status === "listed" || o.verification.status === "auto";
 
+  const f = facts(it);
+
   const toggleSave = async () => {
     setBusy("save");
     try {
@@ -64,7 +66,7 @@ export function OpportunityDetail() {
     try {
       const r = await post<{ application: ApplicationRecord; created: boolean }>("/applications", { opportunityId: o.id });
       toast(r.created ? t("det.added") : t("det.already"));
-      nav("/plan");
+      nav(`/steps/${o.id}`);
     } catch (e) {
       toast((e as ApiError).message, true);
     } finally {
@@ -75,54 +77,41 @@ export function OpportunityDetail() {
   const ask = `${t("det.askPrefix")} ${o.name}`;
 
   return (
-    <div className="page">
-      <Link to="/opportunities" className="link small">
+    <div className="page d-page d-narrow">
+      <Link to="/opportunities" className="d-back">
         <Icon name="back" /> {t("nav.opportunities")}
       </Link>
 
-      <div className="detail-top">
+      <div className="d-head">
+        <EvLogo item={it} />
         <div>
-          <p className="eyebrow">
-            {o.organization}, {t(`field.${o.field ?? "social"}`)}
-          </p>
-          <h1 className="h1" style={{ marginTop: 14, fontSize: "clamp(32px, 5.2vw, 68px)" }}>
-            {o.name}
-          </h1>
-          <p className="lede" style={{ marginTop: 18 }}>
-            {L(o.summary)}
-          </p>
-          <div className="row" style={{ marginTop: 22, gap: 18 }}>
-            {el.availability !== "unknown" && <Avail a={el.availability} />}
-            {!linkOnly && (el.verdict === "meets_published" && el.confirm.length ? <span className="verdict cannot">{t("x.pre", { n: el.confirm.length })}</span> : <Verdict v={el.verdict} />)}
-            {o.cost.kind !== "unknown" && <span className="x-costtag">{t(`cost.${o.cost.kind}`)}</span>}
-            <Stamp status={o.verification.status} date={o.verification.lastVerified} />
-          </div>
-        </div>
-        <div className="stack" style={{ alignItems: "stretch", minWidth: 220 }}>
-          {o.officialUrl ? (
-            <a className="btn btn-accent" href={o.officialUrl} target="_blank" rel="noreferrer noopener">
-              {t("common.official")} <Icon name="external" size={14} />
-            </a>
-          ) : (
-            <p className="hint">{t("det.noOfficial")}</p>
-          )}
-          <button className="btn" disabled={busy === "plan" || closed} onClick={addPlan} title={closed ? t("det.closedPlan") : undefined}>
-            {busy === "plan" ? <Spinner /> : <Icon name="plus" />} {t("det.addPlan")}
-          </button>
-          <Link className="btn btn-quiet" to={`/advisor?ask=${encodeURIComponent(ask)}`}>
-            {t("det.ask")}
-          </Link>
-          <div className="row" style={{ justifyContent: "space-between" }}>
-            <span className="small muted">{it.saved ? t("opp.unsave") : t("opp.save")}</span>
-            <StarButton on={it.saved} onClick={toggleSave} label={it.saved ? t("opp.unsave") : t("opp.save")} />
-          </div>
+          <h1>{o.name}</h1>
+          <p>{o.organization}</p>
         </div>
       </div>
+      <ul className="d-tags">
+        <li>{f.age}</li>
+        <li className={f.online ? "on" : ""}>{f.place}</li>
+        {f.days != null && <li>{f.days} {f.l.days}</li>}
+        {o.cost.kind !== "unknown" && <li>{t(`cost.${o.cost.kind}`)}</li>}
+        {closed && <li><Avail a={el.availability} /></li>}
+        {!linkOnly && el.verdict !== "meets_published" && <li><Verdict v={el.verdict} /></li>}
+      </ul>
+      <p className="d-sum">{L(o.summary)}</p>
+      <div className="d-actions">
+        <button type="button" className="d-btn main" disabled={busy === "plan" || closed} onClick={addPlan} title={closed ? t("det.closedPlan") : undefined}>
+          {busy === "plan" ? <Spinner /> : f.l.pick}
+        </button>
+        {o.officialUrl && <a className="d-btn" href={o.officialUrl} target="_blank" rel="noreferrer noopener">{t("common.official")} ↗</a>}
+        <Link className="d-btn" to={`/advisor?ask=${encodeURIComponent(ask)}`}>{t("det.ask")}</Link>
+        <StarButton on={it.saved} onClick={toggleSave} label={it.saved ? t("opp.unsave") : t("opp.save")} />
+      </div>
+      <p className="d-stamp"><Stamp status={o.verification.status} date={o.verification.lastVerified} /></p>
 
       {!linkOnly && (o.verification.status !== "verified" || o.verification.conflicts.length > 0) && (
         <div className="banner warn" style={{ marginTop: 28 }}>
           <div className="stack" style={{ gap: 6 }}>
-            <b>{t(`ver.${o.verification.status}.hint`)}</b>
+            {o.verification.status !== "verified" && <b>{t(`ver.${o.verification.status}.hint`)}</b>}
             {o.verification.conflicts.map((c, i) => (
               <span key={i}>{L(c)}</span>
             ))}
@@ -130,13 +119,7 @@ export function OpportunityDetail() {
         </div>
       )}
 
-      {linkOnly && <p className="sr-note">{t("sr.check")}</p>}
       {o.linkDown && <p className="sr-note x-warn">{t("x.linkDown")}</p>}
-      <p className="sr-note">
-        <b>{t("x.todo")}:</b> {todo(o, t, lang).replace(/\.$/, "")}. {!linkOnly && t("x.noGuarantee")}
-      </p>
-
-      <Gaps item={it} />
 
       <details className="fold">
         <summary>{t("det.dates")}</summary>

@@ -37,7 +37,8 @@ export function preparation(opp: Opportunity, lang: Lang, now: Date): PlanTask[]
  */
 export function starterPlan(opp: Opportunity, lang: Lang, now: Date = new Date()) {
   const apply = (title: string, due?: string | null): PlanTask => ({ kind: "apply", title, due });
-  const tasks: PlanTask[] = preparation(opp, lang, now);
+  // registration comes first: the other steps only matter once the student is in
+  const tasks: PlanTask[] = [apply(T(lang, "Go to the official site and register", "Зайди на официальный сайт и зарегистрируйся", "Rasmiy saytga kirib ro‘yxatdan o‘ting")), ...preparation(opp, lang, now)];
   tasks.push(apply(T(lang, "Open the official page and re-check dates and requirements", "Открыть официальную страницу и перепроверить даты и требования", "Rasmiy sahifani ochib, sanalar va talablarni qayta tekshiring")));
   for (const r of opp.requirements) tasks.push(apply(L(r, lang)));
   for (const c of opp.eligibility.checks) tasks.push(apply(T(lang, "Confirm: ", "Подтвердить: ", "Tasdiqlang: ") + L(c.text, lang)));

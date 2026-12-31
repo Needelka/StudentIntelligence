@@ -2,6 +2,7 @@ import { interestLabel } from "../../shared/labels";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { ChatMessage, OpportunityListItem } from "../../shared/schema";
+import { Advice } from "./Advice";
 import { Rich } from "../components/Rich";
 import { ConfirmModal, ErrorNote, Icon, LoadingBlock, Spinner, Verdict, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
@@ -9,7 +10,26 @@ import { AttachButton, FileChips, splitFiles, useAttach } from "../x/Attach";
 import { ApiError, del, get, post, useAsync } from "../lib";
 import { useSession } from "../session";
 
+const TAB = { en: ["Chat", "Advice"], ru: ["Чат", "Советы"], uz: ["Chat", "Maslahatlar"] };
+
+/** One section for the mentor: the conversation and the events the mentor proposes. */
 export function Advisor() {
+  const { lang } = useI18n();
+  const [params, setParams] = useSearchParams();
+  const tab = params.get("tab") === "advice" ? 1 : 0;
+  return (
+    <div className="d-page d-narrow">
+      <div className="d-seg" role="tablist">
+        {TAB[lang].map((name, n) => (
+          <button key={name} type="button" role="tab" aria-selected={tab === n} className={tab === n ? "on" : ""} onClick={() => setParams(n ? { tab: "advice" } : {}, { replace: true })}>{name}</button>
+        ))}
+      </div>
+      {tab ? <Advice /> : <Chat />}
+    </div>
+  );
+}
+
+function Chat() {
   const { profile } = useSession();
   const { t, lang } = useI18n();
   const { status } = useSession();
@@ -86,7 +106,6 @@ export function Advisor() {
     return (
       <div className="page">
         <div className="page-head">
-          <p className="eyebrow">{t("nav.advisor")}</p>
           <h1 className="h1">{t("adv.setup.h")}</h1>
         </div>
         <div className="setup">
@@ -103,30 +122,11 @@ export function Advisor() {
 
   return (
     <div className="page">
-      <div className="page-head">
-        <p className="eyebrow">{t("nav.advisor")}</p>
-        <h1 className="h1">{t("adv.h")}</h1>
-      </div>
 
       <div className="sr-chat">
         <div>
           {hist.loading && !hist.data && <LoadingBlock rows={3} />}
           {hist.error && <ErrorNote error={hist.error} retry={hist.reload} />}
-
-          {hist.data && messages.length === 0 && !pending && (
-            <div>
-              <p className="eyebrow" style={{ marginBottom: 14 }}>
-                {t("adv.try")}
-              </p>
-              <div className="suggest">
-                {suggestions.map((s) => (
-                  <button key={s} onClick={() => send(s)}>
-                    {s}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
 
           <div className="thread">
             {messages.map((m) => (
@@ -209,7 +209,14 @@ export function Advisor() {
           >
             <FileChips names={attach.files.map((f) => f.name)} remove={(i) => attach.setFiles(attach.files.filter((_, n) => n !== i))} />
             {attach.problem && <p className="hint">{attach.problem}</p>}
-            <div className="composer-box">
+            {messages.length === 0 && !pending && (
+            <div className="chips-s">
+              {suggestions.map((v) => (
+                <button type="button" key={v} onClick={() => send(v)}>{v}</button>
+              ))}
+            </div>
+          )}
+          <div className="composer-box">
               <AttachButton add={(f) => void attach.add(f)} disabled={!!pending} />
               <textarea
                 ref={taRef}

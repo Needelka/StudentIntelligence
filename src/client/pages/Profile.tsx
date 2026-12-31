@@ -1,9 +1,10 @@
 import { forMe } from "../useEvents";
 import type { OpportunityListItem } from "../../shared/schema";
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { INTERESTS, type Interest, type Profile as ProfileT } from "../../shared/schema";
 import { countryName, interestLabel } from "../../shared/labels";
+import { Growth } from "./Growth";
 import { Avatar } from "../components/Avatar";
 import { ConfirmModal, Field, Spinner, useToast } from "../components/ui";
 import { PickInput } from "../components/PickInput";
@@ -19,6 +20,7 @@ const TABS = [
   ["me", "ob.about"],
   ["like", "ob.interests"],
   ["goal", "f.goals"],
+  ["growth", "db.grow"],
   ["data", "pf.yourdata"],
 ] as const;
 
@@ -44,7 +46,11 @@ export function Profile() {
   const [diff, setDiff] = useState<{ a: number; b: number; added: string[]; removed: string[] } | null>(null);
   const [confirmDel, setConfirmDel] = useState(false);
   const [showErr, setShowErr] = useState(false);
-  const [tab, setTab] = useState<(typeof TABS)[number][0]>("me");
+  const [sp] = useSearchParams();
+  const [tab, setTab] = useState<(typeof TABS)[number][0]>(sp.get("tab") === "growth" ? "growth" : "me");
+  useEffect(() => {
+    if (sp.get("tab") === "growth") setTab("growth");
+  }, [sp]);
 
   const birthErr = validateBirth(birth, t);
 
@@ -123,22 +129,22 @@ export function Profile() {
   const where = p.country ? countryName(p.country, lang) : null;
 
   return (
-    <div className="x-profile">
-      <header className="x-hero">
-        <Avatar />
+    <div className="x-profile d-page d-narrow">
+      <header className="d-head">
+        <span className="d-ava"><Avatar /></span>
         <div>
-          <h1>{p.displayName}</h1>
+          <h1>{p.displayName || t("x.t.profile")}</h1>
           <p>{[p.grade ? `${t("f.grade")} ${p.grade}` : null, where].filter(Boolean).join(" · ")}</p>
         </div>
-        <nav>
-          <Link className="x-btn" to="/ustoz">
-            {t("iv.again")}
-          </Link>
-          <Link className="x-ghost" to="/growth">
-            {t("nav.growth")}
-          </Link>
-        </nav>
       </header>
+      <div className="d-seg" role="tablist">
+        {TABS.map(([id, key]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} className={cx(tab === id && "on")} onClick={() => setTab(id)}>
+            {t(key)}
+          </button>
+        ))}
+      </div>
+      {tab === "growth" && <Growth />}
       {diff && (
         <div className="x-card x-diff" role="status">
           <b>{t("diff.h")}</b>
@@ -157,7 +163,7 @@ export function Profile() {
         </div>
       )}
 
-      <div className="x-settings">
+      <div className="x-settings" hidden={tab === "growth"}>
         <form
           className="pr-sheet"
           noValidate
@@ -166,14 +172,6 @@ export function Profile() {
             void save();
           }}
         >
-          <div className="x-tabs" role="tablist">
-            {TABS.map(([id, key]) => (
-              <button key={id} type="button" role="tab" aria-selected={tab === id} className={cx(tab === id && "on")} onClick={() => setTab(id)}>
-                {t(key)}
-              </button>
-            ))}
-          </div>
-
           {tab === "me" && (
             <div className="form-grid">
               <Field label={t("f.name")}>

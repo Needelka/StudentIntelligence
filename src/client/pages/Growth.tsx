@@ -113,10 +113,6 @@ export function Growth() {
 
   return (
     <div className="page">
-      <div className="page-head">
-        <p className="eyebrow">{t("nav.growth")}</p>
-        <h1 className="h1">{t("g.h")}</h1>
-      </div>
 
       {res.loading && !data && <LoadingBlock rows={4} />}
       {res.error && <ErrorNote error={res.error} retry={res.reload} />}

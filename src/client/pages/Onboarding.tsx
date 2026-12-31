@@ -1,10 +1,11 @@
 import { Orb } from "../x/Orb";
 import { Stage } from "../x/Stage";
+import { InterestPick } from "../x/InterestPick";
 import "../styles/flow.css";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { INTERESTS, type Interest, type Profile, type OpportunityListItem } from "../../shared/schema";
-import { ISO_COUNTRIES, countryName, interestLabel } from "../../shared/labels";
+import { type Interest, type Profile, type OpportunityListItem } from "../../shared/schema";
+import { ISO_COUNTRIES, countryName } from "../../shared/labels";
 import { Spinner, BrandMark, ErrorNote } from "../components/ui";
 import { LangSwitch } from "../components/LangSwitch";
 import { BirthPick } from "../x/Dates";
@@ -209,7 +210,7 @@ export function Onboarding() {
             )}
           </div>
         )}
-        {step === 3 && <div className="f-tiles">{INTERESTS.map((k) => chip(interests.includes(k), interestLabel(k, lang), () => setInterests(interests.includes(k) ? interests.filter((y) => y !== k) : interests.length < 10 ? [...interests, k] : interests), k))}</div>}
+        {step === 3 && <InterestPick value={interests} onChange={setInterests} lang={lang} />}
         {step === 4 && (
           <div className="f-tiles">
             {(["female", "male", "unspecified"] as const).map((v) => chip(gender === v, { female: { ru: "Женский", en: "Female", uz: "Ayol" }, male: { ru: "Мужской", en: "Male", uz: "Erkak" }, unspecified: { ru: "Не хочу указывать", en: "Prefer not to say", uz: "Aytishni istamayman" } }[v][lang], () => setGender(v), v))}

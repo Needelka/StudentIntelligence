@@ -4,7 +4,7 @@ import type { ApplicationRecord, OpportunityListItem, Reason } from "../../share
 import { ErrorNote, LoadingBlock, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
 import { ApiError, cx, del, get, put, useAsync } from "../lib";
-import { Mark } from "../x/brand";
+import { EvLogo as Mark } from "../x/ev";
 import { prizeOf, todo } from "../x/factText";
 import { usePlan } from "../x/usePlan";
 import { Why } from "../x/Why";
@@ -79,7 +79,7 @@ export function Advice() {
   return (
     <div className="x-advice">
       <header>
-        <h1 className="x-hello">{t("u.advice")}</h1>
+        
         {res.data.rated > 0 && (
           <button type="button" className="x-link" onClick={() => void reset()}>
             {t("u.reset")}

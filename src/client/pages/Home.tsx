@@ -1,61 +1,94 @@
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ErrorNote, LoadingBlock, useToast } from "../components/ui";
+import { ErrorNote, LoadingBlock } from "../components/ui";
 import { useI18n } from "../i18n";
-import { ApiError, post } from "../lib";
-import { useSession } from "../session";
+import { useProfile } from "../session";
 import { deadlineTime, forMe, useEvents } from "../useEvents";
-import { Mark } from "../x/brand";
-import "../styles/home2.css";
+import { EvLogo, useFacts } from "../x/ev";
+import { usePlan } from "../x/usePlan";
 
-const T = {
-  en: { hi: "Hi", online: "Online", offline: "Offline", age: "Age", days: "days left", go: "Add to plan", mine: "My steps", more: "All events", empty: "Complete your profile" },
-  ru: { hi: "Привет", online: "Онлайн", offline: "Офлайн", age: "Возраст", days: "дн. осталось", go: "Добавить в план", mine: "Мои шаги", more: "Все события", empty: "Дополни профиль" },
-  uz: { hi: "Salom", online: "Onlayn", offline: "Oflayn", age: "Yosh", days: "kun qoldi", go: "Rejaga qo‘shish", mine: "Qadamlarim", more: "Barcha tadbirlar", empty: "Profilni to‘ldir" },
+const L = {
+  en: { hi: "Hi", h: "Choose one", none: "Nothing fits yet", all: "All events", prev: "Previous", next: "Next" },
+  ru: { hi: "Привет", h: "Выбери одно", none: "Пока ничего не подходит", all: "Все события", prev: "Назад", next: "Дальше" },
+  uz: { hi: "Salom", h: "Bittasini tanla", none: "Hozircha mos tadbir yo‘q", all: "Hamma tadbirlar", prev: "Oldingi", next: "Keyingi" },
 };
 
 export function Home() {
   const { lang } = useI18n();
-  const t = T[lang];
-  const { profile } = useSession();
-  const toast = useToast();
   const nav = useNavigate();
+  const profile = useProfile();
   const { list, all } = useEvents();
+  const plan = usePlan();
+  const facts = useFacts();
+  const [at, setAt] = useState(0);
+  const from = useRef<number | null>(null);
+  const l = L[lang];
+  const items = all.filter(forMe).sort((a, b) => deadlineTime(a) - deadlineTime(b));
+  const n = items.length;
+  const go = useCallback((d: number) => setAt((v) => Math.max(0, Math.min(n - 1, v + d))), [n]);
+
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    };
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+  }, [go]);
+
   if (list.error) return <ErrorNote error={list.error} retry={list.reload} />;
-  if (!list.data) return <LoadingBlock rows={6} />;
-  const items = all.filter(forMe).sort((a, b) => deadlineTime(a) - deadlineTime(b)).slice(0, 9);
-  const add = (id: string) => void post("/applications", { opportunityId: id }).then(() => nav(`/steps/${id}`), (e: ApiError) => toast(e.message, true));
+  if (!list.data) return <LoadingBlock rows={4} />;
+
+  const choose = async (i: (typeof items)[number]) => {
+    if (plan.inPlan(i) || (await plan.add(i))) nav(`/steps/${i.opportunity.id}`);
+  };
+  const up = (e: PointerEvent) => {
+    if (from.current == null) return;
+    const d = e.clientX - from.current;
+    from.current = null;
+    if (Math.abs(d) > 60) go(d < 0 ? 1 : -1);
+  };
 
   return (
-    <div className="h2">
-      <h1>{t.hi}, {profile?.displayName}</h1>
-      {!items.length && <Link to="/profile">{t.empty}</Link>}
-      <ul>
-        {items.map((i) => {
-          const o = i.opportunity;
-          const min = o.audience?.min ?? o.eligibility.age?.min;
-          const max = o.audience?.max ?? o.eligibility.age?.max;
-          const where = o.format === "online" ? t.online : (o.info?.where?.[lang] ?? (o.format === "in_person" ? t.offline : null));
-          const prize = o.info?.prize?.[lang] ?? o.prize;
-          const left = o.cycle.deadline ? Math.ceil((Date.parse(o.cycle.deadline.slice(0, 10)) - Date.now()) / 86_400_000) : -1;
-          return (
-            <li key={o.id}>
-              <header>
-                <Mark item={i} />
-                <Link to={`/opportunities/${o.id}`}>{o.name}</Link>
-              </header>
-              <p>{o.summary[lang]}</p>
-              <div>
-                {where && <span>{where}</span>}
-                {(min != null || max != null) && <span>{t.age} {min ?? ""}{max != null ? `–${max}` : "+"}</span>}
-                {prize && <span>🏆 {prize}</span>}
-                {left >= 0 && <span>{left} {t.days}</span>}
-              </div>
-              {i.applicationId != null ? <Link className="h2-go" to={`/steps/${o.id}`}>{t.mine}</Link> : <button type="button" className="h2-go" onClick={() => add(o.id)}>{t.go}</button>}
-            </li>
-          );
-        })}
-      </ul>
-      <Link to="/opportunities">{t.more} →</Link>
+    <div className="d-home">
+      <header>
+        {profile.displayName && <p>{l.hi}, {profile.displayName}</p>}
+        <h1>{n ? l.h : l.none}</h1>
+      </header>
+      {n > 0 && (
+        <>
+          <div className="d-deck" onPointerDown={(e) => (from.current = e.clientX)} onPointerUp={up}>
+            {items.map((i, k) => {
+              const d = k - at;
+              if (Math.abs(d) > 2) return null;
+              const f = facts(i);
+              return (
+                <article key={i.opportunity.id} className="d-card" style={{ "--d": d, "--a": Math.abs(d) } as CSSProperties} inert={d !== 0} aria-hidden={d !== 0}>
+                  <div className="d-card-top">
+                    <EvLogo item={i} />
+                    {f.days != null && <span className={f.days <= 14 ? "d-days hot" : "d-days"}><b>{f.days}</b>{f.l.days}</span>}
+                  </div>
+                  <h2>{i.opportunity.name}</h2>
+                  <ul className="d-tags">
+                    <li>{f.age}</li>
+                    <li className={f.online ? "on" : ""}>{f.place}</li>
+                  </ul>
+                  <div className="d-actions">
+                    <button type="button" className="d-btn main" disabled={plan.busy} onClick={() => void choose(i)}>{plan.inPlan(i) ? f.l.picked : f.l.pick}</button>
+                    <Link className="d-btn" to={`/opportunities/${i.opportunity.id}`}>{f.l.more}</Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <div className="d-swap">
+            <button type="button" onClick={() => go(-1)} disabled={at === 0} aria-label={l.prev}>←</button>
+            <span><b>{at + 1}</b> / {n}</span>
+            <button type="button" onClick={() => go(1)} disabled={at >= n - 1} aria-label={l.next}>→</button>
+          </div>
+        </>
+      )}
+      <Link className="d-link" to="/opportunities">{l.all}</Link>
     </div>
   );
 }

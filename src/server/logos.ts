@@ -22,7 +22,7 @@ export async function logoFor(oppId: string): Promise<Icon | null> {
   const host = new URL(url).hostname;
   let hit = cache.get(host);
   if (!hit) {
-    hit = fetchIcon(`https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`).then((i) => i ?? fetchIcon(`https://icons.duckduckgo.com/ip3/${encodeURIComponent(host)}.ico`));
+    hit = fetchIcon(`https://${host}/apple-touch-icon.png`).then((i) => i ?? fetchIcon(`https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`)).then((i) => i ?? fetchIcon(`https://icons.duckduckgo.com/ip3/${encodeURIComponent(host)}.ico`));
     cache.set(host, hit);
     void hit.then((i) => i ?? setTimeout(() => cache.delete(host), 600_000).unref());
   }

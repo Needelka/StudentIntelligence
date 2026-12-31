@@ -477,7 +477,7 @@ export const unsaveOpportunity = (userId: string, oppId: string) =>
 /* ───────────── applications ───────────── */
 
 function hydrateApplication(r: Row): ApplicationRecord {
-  const tasks: TaskItem[] = all("SELECT * FROM app_tasks WHERE application_id = ? ORDER BY done ASC, COALESCE(due,'9999'), id", r.id).map((t) => ({
+  const tasks: TaskItem[] = all("SELECT * FROM app_tasks WHERE application_id = ? ORDER BY id", r.id).map((t) => ({
     id: t.id,
     title: t.title,
     due: t.due ?? null,

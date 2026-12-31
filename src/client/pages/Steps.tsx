@@ -1,58 +1,64 @@
-import "../styles/home2.css";
 import { Link, useParams } from "react-router-dom";
 import type { ApplicationRecord } from "../../shared/schema";
-import { ErrorNote, LoadingBlock } from "../components/ui";
+import { ErrorNote, LoadingBlock, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
-import { get, patch, useAsync } from "../lib";
+import { ApiError, get, patch, useAsync } from "../lib";
 import { useEvents } from "../useEvents";
+import { EvLogo } from "../x/ev";
 
 const T = {
-  en: { first: "Open the site and register", go: "Open site", done: "Done", all: "All steps done", back: "Home" },
-  ru: { first: "Зайди на сайт и зарегистрируйся", go: "Открыть сайт", done: "Готово", all: "Все шаги пройдены", back: "На главную" },
-  uz: { first: "Saytga kirib ro‘yxatdan o‘t", go: "Saytni ochish", done: "Bajardim", all: "Hamma qadam bajarildi", back: "Bosh sahifa" },
+  en: { site: "Open site", done: "Done", undo: "Undo", all: "All steps done", back: "My plan", step: "Step" },
+  ru: { site: "Открыть сайт", done: "Готово", undo: "Отменить", all: "Все шаги пройдены", back: "Мой план", step: "Шаг" },
+  uz: { site: "Saytni ochish", done: "Bajardim", undo: "Qaytarish", all: "Hamma qadam bajarildi", back: "Rejam", step: "Qadam" },
 };
 
 export function Steps() {
   const { id = "" } = useParams();
   const { lang } = useI18n();
+  const toast = useToast();
   const t = T[lang];
-  const { all } = useEvents();
+  const { list, all } = useEvents();
   const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), []);
-  if (apps.error) return <ErrorNote error={apps.error} retry={apps.reload} />;
+  const failed = apps.error ?? list.error;
+  if (failed) return <ErrorNote error={failed} retry={() => (apps.reload(), list.reload())} />;
   const app = apps.data?.applications.find((a) => a.opportunityId === id);
-  const o = all.find((i) => i.opportunity.id === id)?.opportunity;
-  if (!app || !o) return <LoadingBlock rows={4} />;
+  const item = all.find((i) => i.opportunity.id === id);
+  if (!apps.data || !item) return <LoadingBlock rows={4} />;
+  if (!app) return <Link className="d-link" to="/plan">{t.back}</Link>;
   const at = app.tasks.findIndex((k) => !k.done);
-  const steps = [t.first, ...app.tasks.map((k) => k.title)];
-  // the registration step counts as passed once any later task is ticked
-  const now = app.tasks.some((k) => k.done) || sessionStorage.getItem("reg:" + id) ? (at < 0 ? steps.length : at + 1) : 0;
-  const finish = () => {
-    if (now === 0) {
-      sessionStorage.setItem("reg:" + id, "1");
-      apps.reload();
-    } else void patch(`/applications/${app.id}/tasks/${app.tasks[now - 1]!.id}`, { done: true }).then(apps.reload);
-  };
+  const now = at < 0 ? app.tasks.length : at;
+  const set = (taskId: number, done: boolean) =>
+    void patch(`/applications/${app.id}/tasks/${taskId}`, { done }).then(apps.reload, (e: ApiError) => toast(e.message, true));
+  const url = item.opportunity.officialUrl;
+
   return (
-    <div className="sp">
-      <h1>{o.name}</h1>
-      <ol>
-        {steps.map((s, n) => (
-          <li key={n} className={n < now ? "done" : n === now ? "now" : "later"}>
-            <i>{n < now ? "✓" : n + 1}</i>
+    <div className="d-page d-narrow">
+      <Link className="d-back" to="/plan">← {t.back}</Link>
+      <div className="d-head">
+        <EvLogo item={item} />
+        <h1>{item.opportunity.name}</h1>
+      </div>
+      <div className="d-progress" role="progressbar" aria-valuenow={now} aria-valuemin={0} aria-valuemax={app.tasks.length}>
+        {app.tasks.map((k) => <i key={k.id} className={k.done ? "on" : ""} />)}
+      </div>
+      <ol className="d-steps">
+        {app.tasks.map((k, n) => (
+          <li key={k.id} className={k.done ? "done" : n === now ? "now" : "later"}>
+            <i>{k.done ? "✓" : n + 1}</i>
             <div>
-              <p>{s}</p>
+              <p>{k.title}</p>
               {n === now && (
-                <>
-                  {n === 0 && <a href={o.officialUrl} target="_blank" rel="noreferrer">{t.go} ↗</a>}
-                  <button type="button" onClick={finish}>{t.done}</button>
-                </>
+                <div className="d-actions">
+                  {url && <a className="d-btn" href={url} target="_blank" rel="noreferrer noopener">{t.site} ↗</a>}
+                  <button type="button" className="d-btn main" onClick={() => set(k.id, true)}>{t.done}</button>
+                </div>
               )}
+              {k.done && <button type="button" className="d-undo" onClick={() => set(k.id, false)}>{t.undo}</button>}
             </div>
           </li>
         ))}
       </ol>
-      {now >= steps.length && <p>{t.all}</p>}
-      <Link to="/">{t.back}</Link>
+      {now >= app.tasks.length && <p className="d-empty">{t.all}</p>}
     </div>
   );
 }

@@ -8,13 +8,11 @@ import { ToastProvider } from "./components/ui";
 import { I18nProvider, pathLang, useI18n } from "./i18n";
 import { SessionProvider, useSession } from "./session";
 import { Advisor } from "./pages/Advisor";
-import { Growth } from "./pages/Growth";
 import { Onboarding } from "./pages/Onboarding";
 import { OpportunityDetail } from "./pages/OpportunityDetail";
 import { Explore } from "./pages/Explore";
 import { Compare } from "./pages/Compare";
 import { Home } from "./pages/Home";
-import { Advice } from "./pages/Advice";
 import { Ustoz } from "./pages/Ustoz";
 import { Plan } from "./pages/Plan";
 import { Profile } from "./pages/Profile";
@@ -89,12 +87,12 @@ function Pages() {
       <Route path="*" element={<NotFound />} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="advice" element={<Advice />} />
+        <Route path="advice" element={<Navigate to="/advisor?tab=advice" replace />} />
         <Route path="advisor" element={<Advisor />} />
         <Route path="opportunities" element={<Explore />} />
         <Route path="compare" element={<Compare />} />
         <Route path="opportunities/:id" element={<OpportunityDetail />} />
-        <Route path="growth" element={<Growth />} />
+        <Route path="growth" element={<Navigate to="/profile?tab=growth" replace />} />
         <Route path="/steps/:id" element={<Steps />} />
         <Route path="plan" element={<Plan />} />
         <Route path="profile" element={<Profile />} />
