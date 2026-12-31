@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ErrorNote, LoadingBlock } from "../components/ui";
+import { ErrorNote, LoadingBlock, Spinner } from "../components/ui";
 import { useI18n } from "../i18n";
 import { useProfile } from "../session";
 import { deadlineTime, forMe, useEvents } from "../useEvents";
@@ -23,7 +23,12 @@ export function Home() {
   const [at, setAt] = useState(0);
   const from = useRef<number | null>(null);
   const l = L[lang];
-  const items = all.filter(forMe).sort((a, b) => deadlineTime(a) - deadlineTime(b));
+  // what can be done from home comes first, then by deadline
+  const far = (i: (typeof all)[number]) => (i.opportunity.format === "online" ? 0 : 1);
+  // hand-checked first; nothing that closes before a beginner could get ready
+  const checked = (i: (typeof all)[number]) => (i.opportunity.verification.status === "verified" || i.opportunity.verification.status === "partial" ? 0 : 1);
+  const soon = Date.now() + 2 * 86_400_000;
+  const items = all.filter((i) => forMe(i) && deadlineTime(i) > soon).sort((a, b) => checked(a) - checked(b) || far(a) - far(b) || deadlineTime(a) - deadlineTime(b));
   const n = items.length;
   const go = useCallback((d: number) => setAt((v) => Math.max(0, Math.min(n - 1, v + d))), [n]);
 
@@ -74,7 +79,7 @@ export function Home() {
                     <li className={f.online ? "on" : ""}>{f.place}</li>
                   </ul>
                   <div className="d-actions">
-                    <button type="button" className="d-btn main" disabled={plan.busy} onClick={() => void choose(i)}>{plan.inPlan(i) ? f.l.picked : f.l.pick}</button>
+                    <button type="button" className="d-btn main" disabled={plan.busy} onClick={() => void choose(i)}>{plan.busy && d === 0 ? <Spinner /> : plan.inPlan(i) ? f.l.picked : f.l.pick}</button>
                     <Link className="d-btn" to={`/opportunities/${i.opportunity.id}`}>{f.l.more}</Link>
                   </div>
                 </article>

@@ -9,7 +9,7 @@ async function fetchIcon(url: string): Promise<Icon | null> {
     const type = res.headers.get("content-type") ?? "";
     if (!res.ok || !type.startsWith("image/") || type.includes("svg")) return null;
     const body = Buffer.from(await res.arrayBuffer());
-    return body.length && body.length < 300_000 ? { type, body } : null;
+    return body.length && body.length < 1_500_000 ? { type, body } : null;
   } catch {
     return null;
   }
@@ -17,7 +17,17 @@ async function fetchIcon(url: string): Promise<Icon | null> {
 
 /** Favicon of the event's official site, via public icon services. */
 export async function logoFor(oppId: string): Promise<Icon | null> {
-  const url = getOpportunity(oppId)?.officialUrl;
+  const opp = getOpportunity(oppId);
+  if (opp?.logo?.startsWith("https://")) {
+    let own = cache.get(opp.logo);
+    if (!own) cache.set(opp.logo, (own = fetchIcon(opp.logo)));
+    const icon = await own;
+    if (icon) return icon;
+    cache.delete(opp.logo);
+  }
+  // an entry from the copied listing has no site of its own, so no site icon to borrow
+  if (oppId.startsWith("dl-")) return null;
+  const url = opp?.officialUrl;
   if (!url) return null;
   const host = new URL(url).hostname;
   let hit = cache.get(host);

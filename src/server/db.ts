@@ -163,6 +163,8 @@ const lastId = (r: { lastInsertRowid: number | bigint }) => Number(r.lastInsertR
   const taskCols = (db.prepare("PRAGMA table_info(app_tasks)").all() as { name: string }[]).map((c) => c.name);
   if (!taskCols.includes("kind")) db.exec("ALTER TABLE app_tasks ADD COLUMN kind TEXT NOT NULL DEFAULT 'apply'");
   if (!taskCols.includes("stage")) db.exec("ALTER TABLE app_tasks ADD COLUMN stage INTEGER");
+  if (!taskCols.includes("how")) db.exec("ALTER TABLE app_tasks ADD COLUMN how TEXT");
+  if (!taskCols.includes("ai")) db.exec("ALTER TABLE app_tasks ADD COLUMN ai INTEGER NOT NULL DEFAULT 0");
   const appCols = (db.prepare("PRAGMA table_info(applications)").all() as { name: string }[]).map((c) => c.name);
   if (!appCols.includes("plan_updated")) db.exec("ALTER TABLE applications ADD COLUMN plan_updated TEXT");
   if (!cols.includes("email")) db.exec("ALTER TABLE users ADD COLUMN email TEXT");
@@ -483,6 +485,8 @@ function hydrateApplication(r: Row): ApplicationRecord {
     due: t.due ?? null,
     kind: t.kind === "prep" ? "prep" : "apply",
     stage: t.stage ?? null,
+    how: t.how ?? null,
+    ai: !!t.ai,
     done: !!t.done,
   }));
   const docs: DocItem[] = all("SELECT * FROM app_docs WHERE application_id = ? ORDER BY id", r.id).map((d) => ({
@@ -718,3 +722,13 @@ export const listFeedback = (userId: string): Feedback[] =>
 export const saveFeedbackFor = (userId: string, f: Feedback) =>
   void run("INSERT OR REPLACE INTO feedback (user_id, opportunity_id, good, reasons, created_at) VALUES (?,?,?,?,?)", userId, f.opportunityId, f.good ? 1 : 0, JSON.stringify(f.reasons), iso());
 export const clearFeedback = (userId: string) => void run("DELETE FROM feedback WHERE user_id = ?", userId);
+
+/** Replace the steps still open with the mentor's own; finished ones are history and stay. */
+export function mentorSteps(userId: string, appId: number, steps: { title: string; how: string }[]): ApplicationRecord | null {
+  if (!getApplication(userId, appId)) return null;
+  tx(() => {
+    run("DELETE FROM app_tasks WHERE application_id = ? AND done = 0", appId);
+    for (const s of steps) run("INSERT INTO app_tasks (application_id, title, how, kind, ai) VALUES (?,?,?,'prep',1)", appId, s.title, s.how);
+  });
+  return getApplication(userId, appId);
+}

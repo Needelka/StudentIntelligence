@@ -67,7 +67,7 @@ export function Sand() {
       cam.updateProjectionMatrix();
       halfH = Math.tan((cam.fov * Math.PI) / 360) * cam.position.z;
       halfW = halfH * cam.aspect;
-      cloud.position.set(w > 900 ? halfW * 0.34 : 0, w > 900 ? -0.2 : -1, 0);
+      cloud.position.set(0, -0.2, 0);
       cloud.scale.setScalar(Math.min(1, halfW / 5.2 + 0.25));
     };
     size();

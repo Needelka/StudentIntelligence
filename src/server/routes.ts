@@ -12,6 +12,7 @@ import { allOpportunities, getOpportunity, loadOpportunities } from "./opportuni
 import { availabilityOf, daysUntil, evaluate, fitsProfile } from "./eligibility";
 import { getNextMove, matchContext, scoreOpportunity } from "./nextmove";
 import { addToPlan, preparation } from "./plan";
+import { aiSteps } from "./ai/plan";
 import { rankByFeedback } from "./advice";
 import { seedDemoUser } from "./seed";
 import { runAdvisor } from "./ai/advisor";
@@ -515,7 +516,7 @@ export function buildRouter(): Router {
   /* ───────────── applications ───────────── */
 
   r.get("/applications", (req, res) => res.json({ applications: db.listApplications(requireUser(req).id) }));
-  r.post("/applications", (req, res) => {
+  r.post("/applications", async (req, res) => {
     const u = requireUser(req);
     const { opportunityId } = parse(z.object({ opportunityId: z.string() }), req.body);
     const opp = getOpportunity(opportunityId);
@@ -523,7 +524,12 @@ export function buildRouter(): Router {
     if (availabilityOf(opp, now()) === "closed") {
       throw new HttpError(409, "This cycle is closed; it cannot be added to your plan. Save it and re-check the official page for the next cycle.", "closed");
     }
-    const { application, created } = addToPlan(u.id, opp, req.lang, now());
+    let { application, created } = addToPlan(u.id, opp, req.lang, now());
+    // a new plan is rewritten for this very event when the mentor is available; otherwise the general one stays
+    if (created) {
+      const steps = await aiSteps(opp, req.lang);
+      if (steps) application = db.mentorSteps(u.id, application.id, steps) ?? application;
+    }
     res.status(created ? 201 : 200).json({ application, created });
   });
   r.patch("/applications/:id", (req, res) => {
@@ -531,6 +537,15 @@ export function buildRouter(): Router {
     const a = db.patchApplication(u.id, id(req), parse(applicationPatchSchema, req.body));
     if (!a) throw new HttpError(404, "Application not found", "not_found");
     res.json({ application: a });
+  });
+  r.post("/applications/:id/mentor", async (req, res) => {
+    const u = requireUser(req);
+    const cur = db.getApplication(u.id, id(req));
+    const opp = cur && getOpportunity(cur.opportunityId);
+    if (!cur || !opp) throw new HttpError(404, "Application not found", "not_found");
+    const steps = await aiSteps(opp, req.lang);
+    if (!steps) throw new HttpError(503, { en: "Ustoz could not write the plan right now.", ru: "Устоз сейчас не смог составить план.", uz: "Ustoz hozir reja tuza olmadi." }[req.lang], "ai_unavailable");
+    res.json({ application: db.mentorSteps(u.id, cur.id, steps) });
   });
   r.post("/applications/:id/rebuild", (req, res) => {
     const u = requireUser(req);

@@ -59,12 +59,13 @@ interface Raw {
   platform: string;
   audience?: Opportunity["audience"];
   prize?: string;
+  logo?: string;
   en: string;
   ru: string;
   uz: string;
 }
 
-function record(r: Raw): Opportunity | null {
+export function record(r: Raw): Opportunity | null {
   const parsed = opportunitySchema.safeParse({
     id: r.id,
     name: r.name.slice(0, 140),
@@ -77,6 +78,7 @@ function record(r: Raw): Opportunity | null {
     summary: { en: r.en, ru: r.ru, uz: r.uz },
     officialUrl: r.url,
     prize: r.prize,
+    logo: r.logo,
     cost: { kind: "unknown", note: { en: "See the event page.", ru: "Смотрите на странице события.", uz: "Tadbir sahifasiga qarang." } },
     cycle: { label: r.platform, status: r.status, deadline: r.deadline ? stamp(r.deadline) : null, deadlineText: r.deadlineText, milestones: [] },
     eligibility: { age: null, grades: null, countries: { mode: "none_stated" }, citizenship: { mode: "none_stated" }, checks: [] },
@@ -108,7 +110,7 @@ export function prizeText(raw: unknown): string | undefined {
 
 async function devpost(): Promise<Opportunity[]> {
   const out: Opportunity[] = [];
-  for (let page = 1; page <= 20; page++) {
+  for (let page = 1; page <= 40; page++) {
     const j = await json(`https://devpost.com/api/hackathons?status[]=open&status[]=upcoming&page=${page}`);
     const rows: any[] = j?.hackathons ?? [];
     if (!rows.length) break;
@@ -132,6 +134,7 @@ async function devpost(): Promise<Opportunity[]> {
         platform: "Devpost",
         audience: { min: 13, ...(online ? {} : { place: where }) },
         prize: prizeText(h.prize_amount),
+        logo: typeof h.thumbnail_url === "string" && h.thumbnail_url ? h.thumbnail_url.replace(/^\/\//, "https://") : undefined,
         en: `Hackathon on Devpost. ${where}${themes ? `. Themes: ${themes}` : ""}.`,
         ru: `Хакатон на Devpost. ${where}${themes ? `. Темы: ${themes}` : ""}.`,
         uz: `Devpostdagi xakaton. ${where}${themes ? `. Mavzular: ${themes}` : ""}.`,
@@ -146,7 +149,7 @@ async function codeforces(): Promise<Opportunity[]> {
   const j = await json("https://codeforces.com/api/contest.list?gym=false");
   return (j?.result ?? [])
     .filter((c: any) => c.phase === "BEFORE" && c.startTimeSeconds)
-    .slice(0, 20)
+    .slice(0, 40)
     .map((c: any) =>
       record({
         id: `codeforces-${c.id}`,
@@ -171,7 +174,7 @@ async function codeforces(): Promise<Opportunity[]> {
 
 async function ctftime(): Promise<Opportunity[]> {
   const from = Math.floor(Date.now() / 1000);
-  const rows = await json(`https://ctftime.org/api/v1/events/?limit=60&start=${from}&finish=${from + 120 * 86_400}`);
+  const rows = await json(`https://ctftime.org/api/v1/events/?limit=200&start=${from}&finish=${from + 365 * 86_400}`);
   return (rows ?? [])
     .map((e: any) =>
       record({
@@ -201,7 +204,7 @@ async function lichess(): Promise<Opportunity[]> {
   const big = new Set(["weekly", "weekend", "monthly", "shield", "marathon", "yearly", "unique"]);
   return (j?.created ?? [])
     .filter((t: any) => big.has(t.schedule?.freq) && t.startsAt)
-    .slice(0, 20)
+    .slice(0, 40)
     .map((t: any) => {
       const start = new Date(t.startsAt);
       return record({
@@ -258,6 +261,7 @@ export async function syncNow() {
 export function startSync() {
   if (process.env.SYNC === "0") return;
   void syncNow();
-  startRules(catalog);
+  // ages are checked on catalogue pages and on each hackathon's rules page
+  startRules(() => [...catalog(), ...liveItems().filter((o) => o.id.startsWith("devpost-")).map((o) => ({ id: o.id, name: o.name, officialUrl: `${o.officialUrl!.replace(/\/?$/, "/")}rules` }))]);
   setInterval(() => void syncNow(), EVERY).unref();
 }

@@ -112,6 +112,8 @@ export const opportunitySchema = z.object({
   /** prize as published by the organiser or its platform; absent when not published */
   prize: z.string().max(80).optional(),
   /** when, where and prize as read from the source named here; shown on the event card itself */
+  /** the event's own picture, as published by the feed it came from */
+  logo: z.string().url().optional(),
   info: z.object({ when: localized.optional(), where: localized.optional(), prize: localized.optional(), source: z.string().url().optional(), checked: isoDate }).optional(),
   cost: z.object({
     kind: z.enum(["free", "paid", "paid_with_aid", "unknown"]),
@@ -277,6 +279,9 @@ export interface TaskItem {
   kind?: "prep" | "apply";
   /** week of the preparation outline (0–3), for prep tasks */
   stage?: number | null;
+  /** how to do it, when the mentor wrote this step */
+  how?: string | null;
+  ai?: boolean;
 }
 export interface DocItem {
   id: number;

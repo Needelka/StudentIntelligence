@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { ErrorNote, Icon, LoadingBlock } from "../components/ui";
+import { ErrorNote, Icon, LoadingBlock, Spinner } from "../components/ui";
 import { useI18n } from "../i18n";
 import { cx } from "../lib";
 import { deadlineTime, forMe, matches, usable, useEvents } from "../useEvents";
@@ -24,6 +24,7 @@ export function Explore() {
   const [tab, setTab] = useState<"mine" | "all" | "saved">(sp.get("tab") === "saved" ? "saved" : sp.get("q") || sp.get("field") || sp.get("match") === "all" ? "all" : "mine");
   const [q, setQ] = useState(sp.get("q") ?? "");
   const [page, setPage] = useState(1);
+  const [adding, setAdding] = useState("");
   const l = L[lang];
 
   if (list.error) return <ErrorNote error={list.error} retry={list.reload} />;
@@ -64,8 +65,8 @@ export function Explore() {
                 <button type="button" className={cx("d-star", i.saved && "on")} aria-pressed={i.saved} aria-label={t(i.saved ? "opp.unsave" : "opp.save")} onClick={() => void toggle(i)}>
                   <Icon name="star" size={17} fill={i.saved} />
                 </button>
-                <button type="button" className={cx("d-btn", !plan.inPlan(i) && "main")} disabled={plan.busy} onClick={() => void (async () => (plan.inPlan(i) || (await plan.add(i))) && nav(`/steps/${id}`))()}>
-                  {plan.inPlan(i) ? f.l.picked : f.l.pick}
+                <button type="button" className={cx("d-btn", !plan.inPlan(i) && "main")} disabled={plan.busy} onClick={() => void (async () => (setAdding(id), plan.inPlan(i) || (await plan.add(i))) && nav(`/steps/${id}`))()}>
+                  {plan.busy && adding === id ? <Spinner /> : plan.inPlan(i) ? f.l.picked : f.l.pick}
                 </button>
               </li>
             );

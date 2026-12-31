@@ -7,10 +7,11 @@ import { useI18n } from "../i18n";
 export function EvLogo({ item }: { item: OpportunityListItem }) {
   const brand = brandOf(item);
   const [failed, setFailed] = useState(false);
-  const icon = !brand && !failed && item.opportunity.officialUrl ? `/api/logo/${item.opportunity.id}` : null;
+  const own = !!item.opportunity.logo;
+  const icon = (own || !brand) && !failed && item.opportunity.officialUrl ? `/api/logo/${item.opportunity.id}` : null;
   return (
     <span className="d-logo" aria-hidden>
-      {brand ? <Logo id={brand} size={34} /> : icon ? <img src={icon} alt="" loading="lazy" draggable={false} onError={() => setFailed(true)} /> : <b>{item.opportunity.name[0]}</b>}
+      {icon ? <img className={own ? "full" : ""} src={icon} alt="" loading="lazy" draggable={false} onError={() => setFailed(true)} /> : brand ? <Logo id={brand} size={34} /> : <b>{item.opportunity.name[0]}</b>}
     </span>
   );
 }

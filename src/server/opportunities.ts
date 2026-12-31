@@ -4,6 +4,8 @@ import { config } from "./config";
 import { opportunityFileSchema, type Field, type Opportunity } from "../shared/schema";
 import { catalog } from "./catalog";
 import { liveItems, deadLinks } from "./sync";
+import { devpostList } from "./devpost-list";
+import { ageRules } from "./rules";
 
 let cache: { items: Opportunity[]; verifiedOn: string } | null = null;
 
@@ -82,16 +84,30 @@ function withFacts(o: Opportunity): Opportunity {
 
 /** Hand-checked records first, then the link catalog, then the live feeds. Duplicates by name are dropped. */
 export function allOpportunities(): Opportunity[] {
-  const seen = new Set<string>();
+  const seen = new Map<string, number>();
   const out: Opportunity[] = [];
   const down = deadLinks();
   const curated = loadOpportunities().items.map((o) => (o.field ? o : { ...o, field: fieldOf(o) }));
-  const extra = process.env.CATALOG === "0" ? [] : [...catalog().filter((o) => !down.has(o.officialUrl!)), ...liveItems()];
+  const extra = process.env.CATALOG === "0" ? [] : [...catalog().filter((o) => !down.has(o.officialUrl!)), ...liveItems(), ...devpostList()];
+  const ages = ageRules();
   for (const o of [...curated, ...extra]) {
     const k = nameKey(o.name) || o.id;
-    if (seen.has(k) || seen.has(o.id)) continue;
-    seen.add(k).add(o.id);
-    out.push(o.officialUrl && down.has(o.officialUrl) ? { ...withFacts(o), linkDown: true } : withFacts(o));
+    const site = /\/\/([a-z0-9-]+)\.devpost\.com/i.exec(o.officialUrl ?? "")?.[1];
+    const keys = [k, o.id, ...(site ? [`site:${site}`] : [])];
+    const first = keys.map((x) => seen.get(x)).find((x) => x !== undefined);
+    if (first !== undefined) {
+      // the hand-checked record stays; it only borrows the event's own picture
+      if (o.logo && !out[first]!.logo) out[first] = { ...out[first]!, logo: o.logo };
+      continue;
+    }
+    for (const x of keys) seen.set(x, out.length);
+    let item = withFacts(o);
+    const rule = o.id.startsWith("devpost-") ? ages[o.id] : undefined;
+    if (rule && (rule.min !== null || rule.max !== null)) {
+      const note = { en: rule.quote, ru: rule.quote, uz: rule.quote };
+      item = { ...item, eligibility: { ...item.eligibility, age: { min: rule.min, max: rule.max, at: null, note } } } as Opportunity;
+    }
+    out.push(o.officialUrl && down.has(o.officialUrl) ? { ...item, linkDown: true } : item);
   }
   return out;
 }
