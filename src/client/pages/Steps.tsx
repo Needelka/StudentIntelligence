@@ -43,7 +43,7 @@ export function Steps() {
               <p>{s}</p>
               {n === now && (
                 <>
-                  {n === 0 && <a href={o.officialUrl} target="_blank" rel="noreferrer">{t.go} ↗</a>}
+                  {n === 0 && <a href={o.officialUrl ?? undefined} target="_blank" rel="noreferrer">{t.go} ↗</a>}
                   <button type="button" onClick={finish}>{t.done}</button>
                 </>
               )}
