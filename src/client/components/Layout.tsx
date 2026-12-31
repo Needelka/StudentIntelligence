@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useI18n } from "../i18n";
 import { useSession } from "../session";
@@ -36,28 +36,48 @@ export function Layout() {
     return () => window.removeEventListener("keydown", h);
   }, []);
 
+  const root = useRef<HTMLDivElement>(null);
+  // the background eases toward the pointer; the loop stops once it has arrived
+  useEffect(() => {
+    const el = root.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let x = innerWidth / 2, y = innerHeight / 3, tx = x, ty = y, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.06;
+      y += (ty - y) * 0.06;
+      el.style.setProperty("--mx", `${x}px`);
+      el.style.setProperty("--my", `${y}px`);
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(tick) : 0;
+    };
+    const move = (e: PointerEvent) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    addEventListener("pointermove", move);
+    return () => (removeEventListener("pointermove", move), cancelAnimationFrame(raf));
+  }, []);
   return (
-    <div className="cx">
-      <aside className="cx-side">
-        <Link to="/" className="cx-logo"><BrandMark /><span>Student<i>Rise</i></span></Link>
-        <nav aria-label={t("x.aria.main")}>
-          {NAV.map(([to, k, d]) => (
-            <Link key={to} to={to} aria-current={here(to) ? "page" : undefined}>
-              <svg viewBox="0 0 24 24" aria-hidden><path d={d} /></svg><span>{t(k)}</span>
-            </Link>
-          ))}
-        </nav>
-        <Link to="/profile" className="cx-me">{profile?.displayName || t("sr.me")}</Link>
-        <button type="button" className="cx-out" onClick={() => void logout().then(() => (sessionStorage.removeItem("sr.langAsked"), location.assign("/signin")))}>
+    <div className="rzx" ref={root}>
+      <div className="rzx-bg" aria-hidden />
+      <header className="rzx-top">
+        <Link to="/" className="rzx-logo"><BrandMark /><span>Student<i>Rise</i></span></Link>
+        <button type="button" className="rzx-find" onClick={() => setCmd(true)}>{t("common.search")} <kbd>Ctrl K</kbd></button>
+        <LangSwitch />
+        <Link to="/profile" className="rzx-me">{(profile?.displayName || t("sr.me"))[0]}</Link>
+        <button type="button" className="rzx-out" onClick={() => void logout().then(() => (sessionStorage.removeItem("sr.langAsked"), location.assign("/signin")))}>
           {{ uz: "Chiqish", ru: "Выйти", en: "Log out" }[lang]}
         </button>
-      </aside>
-      <div className="cx-body">
-        <header className="cx-top">
-          <button type="button" onClick={() => setCmd(true)}>{t("common.search")} <kbd>Ctrl K</kbd></button>
-          <LangSwitch />
-        </header>
-        <div className="cx-main">
+      </header>
+      <nav className="rzx-dock" aria-label={t("x.aria.main")}>
+        {NAV.map(([to, k, d]) => (
+          <Link key={to} to={to} aria-current={here(to) ? "page" : undefined} aria-label={t(k)}>
+            <svg viewBox="0 0 24 24" aria-hidden><path d={d} /></svg><span>{t(k)}</span>
+          </Link>
+        ))}
+      </nav>
+      <div className="rzx-body">
+        <div className="rzx-main">
           {loc.pathname === "/" ? (
             <Outlet />
           ) : (
