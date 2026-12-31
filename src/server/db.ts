@@ -177,6 +177,8 @@ const lastId = (r: { lastInsertRowid: number | bigint }) => Number(r.lastInsertR
   }
   if (!cols.includes("google_sub")) db.exec("ALTER TABLE users ADD COLUMN google_sub TEXT");
   if (!cols.includes("picture")) db.exec("ALTER TABLE users ADD COLUMN picture TEXT");
+  if (!cols.includes("ielts")) db.exec("ALTER TABLE users ADD COLUMN ielts REAL");
+  if (!cols.includes("sat")) db.exec("ALTER TABLE users ADD COLUMN sat INTEGER");
   if (!cols.includes("gender")) db.exec("ALTER TABLE users ADD COLUMN gender TEXT");
   if (!cols.includes("graduation_year")) db.exec("ALTER TABLE users ADD COLUMN graduation_year INTEGER");
   db.exec("CREATE UNIQUE INDEX IF NOT EXISTS users_google ON users(google_sub) WHERE google_sub IS NOT NULL");
@@ -216,6 +218,8 @@ function toProfile(r: Row): Profile {
     grade: r.grade ?? null,
     graduationYear: r.graduation_year ?? null,
     gender: r.gender ?? null,
+    ielts: r.ielts ?? null,
+    sat: r.sat ?? null,
     languages: knownOnly(LANGUAGE_OPTIONS, json(r.languages, [])),
     interests: json<Interest[]>(r.interests, []),
     skills: knownOnly(SKILL_OPTIONS, json(r.skills, [])),
@@ -256,6 +260,8 @@ export function getProfile(userId: string): Profile | null {
 export function updateProfile(userId: string, patch: Partial<ProfileInput>): Profile {
   const cur = getProfile(userId);
   if (!cur) throw new Error("User not found");
+  if (patch.ielts !== undefined) run("UPDATE users SET ielts=? WHERE id=?", patch.ielts, userId);
+  if (patch.sat !== undefined) run("UPDATE users SET sat=? WHERE id=?", patch.sat, userId);
   if (patch.gender !== undefined) run("UPDATE users SET gender=? WHERE id=?", patch.gender, userId);
   const next = { ...cur, ...Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined)) } as Profile;
   run(

@@ -207,6 +207,8 @@ export const profileInputSchema = z.object({
   citizenship: z.string().length(2).nullable().optional(),
   grade: z.number().int().min(1).max(12).nullable().optional(),
   gender: z.enum(["female", "male", "unspecified"]).nullable().optional(),
+  ielts: z.number().min(0).max(9).multipleOf(0.5).nullable().optional(),
+  sat: z.number().int().min(400).max(1600).nullable().optional(),
   graduationYear: z.number().int().min(2025).max(2045).nullable().optional(),
   languages: z.array(fromList(LANGUAGE_OPTIONS)).max(10).optional(),
   interests: z.array(z.enum(INTERESTS)).max(14).optional(),
@@ -219,6 +221,8 @@ export type ProfileInput = z.infer<typeof profileInputSchema>;
 
 export interface Profile {
   gender?: string | null;
+  ielts?: number | null;
+  sat?: number | null;
   /** Google account photo, when the student signed in with Google */
   picture?: string | null;
   id: string;

@@ -156,3 +156,36 @@
 .d-by,.d-win{margin:0;text-align:center;color:var(--ink-3);font-size:13px}.d-win{color:var(--hot);font-size:18px;font-weight:700}
 .d .d-ask{align-self:center}
 .d-logo img.full{width:100%;height:100%;object-fit:cover}
+
+/* mentor composer: prompts in one wrapping row, then attach · text · send */
+.d .chips-s{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.d .chips-s button{max-width:100%;overflow:hidden;padding:6px 12px;border:1px solid var(--line-strong);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:12px;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
+.d .composer-box{display:flex;flex-direction:row;align-items:flex-end;gap:8px;padding:8px}
+.d .composer-box textarea{flex:1;min-width:0;width:auto;border:0;resize:none}
+.d .composer-box > *:not(textarea){flex:none;width:auto}
+.d .d-out{margin-left:auto;padding:10px 18px;border:1px solid var(--line-strong);border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}
+.d .d-me .ava,.d .d-me img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+/* plan: one step on screen */
+.d .pl{display:flex;flex-direction:column;align-items:center;gap:28px;max-width:720px;margin:0 auto;padding:24px 16px 48px;text-align:center}
+.d .pl nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.d .pl nav button{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1px solid var(--line-strong);border-radius:999px;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.d .pl nav button[aria-pressed="true"]{border-color:#ffd166}
+.d .pl nav button > :first-child{width:28px;height:28px;flex:none}
+.d .pl nav img{width:100%;height:100%;object-fit:contain}
+.d .pl-ring{display:grid;place-items:center;width:132px;height:132px;border-radius:50%}
+.d .pl-ring b{display:grid;place-content:center;grid-auto-flow:column;align-items:baseline;width:116px;height:116px;border-radius:50%;background:var(--bg);font-size:44px}
+.d .pl-ring small{font-size:18px;opacity:.5}
+.d .pl section{display:flex;flex-direction:column;align-items:center;gap:16px;animation:pl-in .45s cubic-bezier(.22,1,.36,1)}
+@keyframes pl-in{from{opacity:0;transform:translateY(24px)}}
+.d .pl h1{margin:0;font-size:clamp(24px,4vw,40px);line-height:1.2;text-wrap:balance}
+.d .pl time{opacity:.6;font-size:14px}
+.d .pl section > div{display:flex;flex-direction:column;align-items:center;gap:14px}
+.d .pl section a{color:inherit;opacity:.7;font-size:14px}
+.d .pl-ok{padding:16px 48px;border:0;border-radius:999px;background:#ffd166;color:#10111a;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+.d .pl ol{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
+.d .pl li{display:grid;place-content:center;width:34px;height:34px;border:1px solid var(--line-strong);border-radius:50%;font-size:13px;opacity:.5}
+.d .pl li.now{opacity:1;border-color:#ffd166}
+.d .pl li.done{opacity:1;background:var(--surface)}
+.d .pl footer{display:flex;gap:24px}
+.d .pl footer button{border:0;background:none;color:inherit;opacity:.5;font:inherit;font-size:13px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.d .pl section{animation:none}}

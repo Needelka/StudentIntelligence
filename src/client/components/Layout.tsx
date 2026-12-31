@@ -1,3 +1,4 @@
+import { Avatar } from "./Avatar";
 import "../styles/d.css";
 import { useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
@@ -51,7 +52,7 @@ export function Layout() {
         <div className="d-user">
           <LangSwitch />
           <Link to={todo ? "/profile?tab=growth" : "/profile"} className="d-me" aria-label={todo ? ADD[lang] : t("x.t.profile")} title={todo ? ADD[lang] : undefined} aria-current={pathname === "/profile" ? "page" : undefined}>
-            {(profile?.displayName || "·")[0]!.toUpperCase()}
+            <Avatar />
             {todo && <i />}
           </Link>
         </div>

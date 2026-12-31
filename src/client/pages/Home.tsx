@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ErrorNote, LoadingBlock, Spinner } from "../components/ui";
 import { useI18n } from "../i18n";
 import { useProfile } from "../session";
-import { deadlineTime, forMe, useEvents } from "../useEvents";
+import { deadlineTime, forMe, usable, useEvents } from "../useEvents";
 import { EvLogo, useFacts } from "../x/ev";
 import { usePlan } from "../x/usePlan";
 
@@ -28,7 +28,9 @@ export function Home() {
   // hand-checked first; nothing that closes before a beginner could get ready
   const checked = (i: (typeof all)[number]) => (i.opportunity.verification.status === "verified" || i.opportunity.verification.status === "partial" ? 0 : 1);
   const soon = Date.now() + 2 * 86_400_000;
-  const items = all.filter((i) => forMe(i) && deadlineTime(i) > soon).sort((a, b) => checked(a) - checked(b) || far(a) - far(b) || deadlineTime(a) - deadlineTime(b));
+  const strict = all.filter((i) => forMe(i) && deadlineTime(i) > soon);
+  // never an empty home while something fits: fall back to everything that fits
+  const items = (strict.length ? strict : all.filter((i) => i.fits && usable(i))).sort((a, b) => checked(a) - checked(b) || far(a) - far(b) || deadlineTime(a) - deadlineTime(b));
   const n = items.length;
   const go = useCallback((d: number) => setAt((v) => Math.max(0, Math.min(n - 1, v + d))), [n]);
 

@@ -16,6 +16,7 @@ import { Home } from "./pages/Home";
 import { Ustoz } from "./pages/Ustoz";
 import { Plan } from "./pages/Plan";
 import { Profile } from "./pages/Profile";
+import { OneProfile } from "./pages/OneProfile";
 import { Roadmap } from "./pages/Roadmap";
 import { Welcome } from "./pages/Welcome";
 import { Landing } from "./pages/Landing";
@@ -95,7 +96,8 @@ function Pages() {
         <Route path="growth" element={<Navigate to="/profile?tab=growth" replace />} />
         <Route path="/steps/:id" element={<Steps />} />
         <Route path="plan" element={<Plan />} />
-        <Route path="profile" element={<Profile />} />
+        <Route path="profile" element={<OneProfile />} />
+        <Route path="profile/edit" element={<Profile />} />
         <Route path="roadmap" element={<Roadmap />} />
       </Route>
     </Routes>

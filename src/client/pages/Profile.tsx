@@ -28,6 +28,7 @@ export function Profile() {
   const { t, lang } = useI18n();
   const p = useProfile();
   const { setProfile, logout, deleteAccount } = useSession();
+  const [out, setOut] = useState(false);
   const toast = useToast();
   const nav = useNavigate();
 
@@ -136,6 +137,8 @@ export function Profile() {
           <h1>{p.displayName || t("x.t.profile")}</h1>
           <p>{[p.grade ? `${t("f.grade")} ${p.grade}` : null, where].filter(Boolean).join(" · ")}</p>
         </div>
+        <button type="button" className="d-out" onClick={() => setOut(true)}>{t("pf.signout")}</button>
+        {out && <ConfirmModal title={t("pf.signout")} body={{ ru: "Точно выйти из аккаунта?", en: "Log out of your account?", uz: "Hisobdan chiqasizmi?" }[lang]} confirmLabel={t("pf.signout")} onCancel={() => setOut(false)} onConfirm={async () => { await logout(); sessionStorage.removeItem("sr.langAsked"); nav("/"); }} />}
       </header>
       <div className="d-seg" role="tablist">
         {TABS.map(([id, key]) => (
@@ -237,10 +240,7 @@ export function Profile() {
                 </button>
                 <button
                   type="button"
-                  onClick={async () => {
-                    await logout();
-                    nav("/");
-                  }}
+                  onClick={() => setOut(true)}
                 >
                   {t("pf.signout")}
                 </button>

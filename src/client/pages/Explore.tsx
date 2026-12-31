@@ -30,7 +30,7 @@ export function Explore() {
   if (list.error) return <ErrorNote error={list.error} retry={list.reload} />;
   if (!list.data) return <LoadingBlock rows={6} />;
 
-  const sets = { mine: all.filter(forMe), all: all.filter(usable), saved: all.filter((i) => i.saved) };
+  const sets = { mine: all.filter(forMe), all: q.trim() ? all : all.filter(usable), saved: all.filter((i) => i.saved) };
   const field = sp.get("field");
   const rows = sets[tab]
     .filter((i) => (!field || (i.opportunity.field ?? "social") === field) && matches(i, q, t(`field.${i.opportunity.field ?? "social"}`)))
