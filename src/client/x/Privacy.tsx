@@ -80,7 +80,7 @@ export function Privacy() {
           </ul>
         </section>
       ))}
-      <p>{cfg.data?.contact ? `${x.contact} ${cfg.data.contact}` : x.noContact}</p>
+      <p>{x.contact} <a href={`mailto:${cfg.data?.contact || "arslonovalisher095@gmail.com"}`}>{cfg.data?.contact || "arslonovalisher095@gmail.com"}</a></p>
       <Link to="/" className="x-doc-btn">
         {x.home}
       </Link>

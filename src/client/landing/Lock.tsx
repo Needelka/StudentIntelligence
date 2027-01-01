@@ -5,8 +5,8 @@ import { get, useAsync } from "../lib";
 import { useI18n } from "../i18n";
 import type { LockScene } from "./lockScene";
 
-const GRADES = [9, 10, 11, 12];
-const AGES = [13, 14, 15, 16, 17, 18];
+const GRADES = [5, 6, 7, 8, 9, 10, 11];
+const AGES = [11, 12, 13, 14, 15, 16, 17, 18];
 const COUNTRIES = ["UZ", "KZ", "KG", "TJ", "TM", "AZ", "TR", "IN", "CN", "KR", "GB", "US"];
 
 /** Turn the rings to your grade, age and country; the server answers with the same rules engine the app uses. */

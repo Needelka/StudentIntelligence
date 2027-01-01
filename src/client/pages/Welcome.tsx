@@ -95,7 +95,7 @@ function Board({ n }: { n: number }) {
           <h4>{t("z.s.1h")}</h4>
           <p className="rh-l">{t("z.d.grade")}</p>
           <div className="rh-chips">
-            {[9, 10, 11, 12].map((g) => (
+            {[5, 6, 7, 8, 9, 10, 11].map((g) => (
               <span key={g} className={g === 10 ? "on" : ""}>
                 {g}
               </span>
@@ -167,44 +167,6 @@ function Frame({ children }: { children: React.ReactNode }) {
       <i className="cn d" />
       {children}
     </div>
-  );
-}
-
-/** One worked example of the whole idea: who, what, what is missing, what to do for four weeks. */
-function Chain() {
-  const { t } = useI18n();
-  return (
-    <section className="ch z-wrap" aria-labelledby="ch-h">
-      <h2 id="ch-h">{t("ch.h")}</h2>
-      <p className="ch-sub">{t("ch.sub")}</p>
-      <ol className="ch-row">
-        {[1, 2, 3].map((n) => (
-          <li key={n}>
-            <span>{t(`ch.${n}k`)}</span>
-            <b>{t(`ch.${n}h`)}</b>
-            <p>{t(`ch.${n}p`)}</p>
-          </li>
-        ))}
-      </ol>
-      <ol className="ch-weeks">
-        {[1, 2, 3, 4].map((n) => (
-          <li key={n}>
-            <span>{t("ch.week", { n })}</span>
-            <p>{t(`ch.w${n}`)}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="ch-two">
-        <p>
-          <b>{t("x.part.prep")}</b>
-          {t("ch.prep")}
-        </p>
-        <p>
-          <b>{t("x.part.apply")}</b>
-          {t("ch.apply")}
-        </p>
-      </div>
-    </section>
   );
 }
 
@@ -448,7 +410,7 @@ export function Welcome() {
         <section className="hx" id="top">
           <HeroLines target="#tour" />
           <div className="hr">
-            <p className="g-pill"><span className="g-av">{["lichess", "devpost", "codeforces", "python", "nasa"].map((id) => <i key={id}><Logo id={id} size={20} /></i>)}</span> <span>{t("hr.pill")}</span></p>
+            <p className="g-pill"><span className="g-av">{["lichess", "devpost", "codeforces", "chessdotcom", "nasa"].map((id) => <i key={id}><Logo id={id} size={20} /></i>)}</span> <span>{t("hr.pill")}</span></p>
             <h1>
               <span style={{ display: "block" }}>{t("z.h1a")}</span><span className="b" style={{ display: "block" }}>{t("z.h1m")}</span><span className="b" style={{ display: "block" }}>{t("z.h1b")}</span>
             </h1>
@@ -467,7 +429,7 @@ export function Welcome() {
             </div>
           </div>
           <ul className="hr-logos" aria-label={t("hr.pill")}>
-            {[["devpost", "Devpost"], ["codeforces", "Codeforces"], ["lichess", "Lichess"], ["chessdotcom", "Chess.com"], ["nasa", "NASA"], ["html5", "HTML"], ["css", "CSS"], ["python", "Python"], ["javascript", "JavaScript"]].map(([id, name]) => (
+            {[["devpost", "Devpost"], ["codeforces", "Codeforces"], ["lichess", "Lichess"], ["chessdotcom", "Chess.com"], ["nasa", "NASA"]].map(([id, name]) => (
               <li key={id}>
                 <i>
                   <Logo id={id!} size={30} />
@@ -476,23 +438,6 @@ export function Welcome() {
               </li>
             ))}
           </ul>
-        </section>
-
-        <section className="ow" aria-labelledby="ow-h">
-          <p id="ow-h">{{ en: "Trusted by", ru: "Нам доверяют", uz: "Bizga ishonishadi" }[lang]}</p>
-          <div>
-            <span role="img" aria-label="Open Web Academy" />
-          </div>
-        </section>
-
-        <Chain />
-        <Partners />
-      <Steps />
-        <Tagline />
-        <Features />
-
-        <Faq />
-
         <section className="z-wrap fin" id="check">
           <h2>{t("z.fin.h")}</h2>
           <p className="fin-sub">{t("z.fin.sub")}</p>
@@ -502,6 +447,23 @@ export function Welcome() {
             {t("z.cta")}
           </Link>
         </section>
+        </section>
+
+        <section className="ow" aria-labelledby="ow-h">
+          <p id="ow-h">{{ en: "Our partner", ru: "Наш партнёр", uz: "Hamkorimiz" }[lang]}</p>
+          <div>
+            <span role="img" aria-label="Open Web Academy" />
+          </div>
+        </section>
+
+        <Partners />
+      <Steps />
+        <Tagline />
+        <Features />
+
+        <Faq />
+
+        
       </main>
 
       <footer className="z-foot">

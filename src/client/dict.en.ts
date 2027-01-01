@@ -344,7 +344,7 @@ export const en: Record<string, string> = {
   "z.end.h2": "the right opportunities.",
   "z.end.sub": "You already put in the work. Start with better direction.",
   "z.end.note": "Set up in minutes · Try the demo student first",
-  "z.foot.copy": "© 2026 StudentRise. All rights reserved.",
+  "z.foot.copy": "© 2027 StudentRise. All rights reserved.",
   "z.foot.s": "Student",
   "z.foot.i": "Rise",
   "s.nav.product": "Product",

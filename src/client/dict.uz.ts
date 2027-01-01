@@ -239,7 +239,7 @@ export const uz: Record<string, string> = {
   "z.f.a9": "Ingliz, rus va o‘zbek tillarida. Ba’zi yozuv matnlari ingliz tilida qolishi mumkin.",
   "z.f.q10": "Hozircha nimani qila olmaydi?",
   "z.f.a10": "Universitetlar bo‘limi hozircha faqat rejada. Bu CosmoHack 2026 loyihasi, narxi yo‘q.",
-  "z.foot.copy": "© 2026 StudentRise. Barcha huquqlar himoyalangan.",
+  "z.foot.copy": "© 2027 StudentRise. Barcha huquqlar himoyalangan.",
   "z.foot.s": "Student",
   "z.foot.i": "Rise",
   "s.nav.menu": "Menyuni ochish",
