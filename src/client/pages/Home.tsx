@@ -1,3 +1,4 @@
+import { doWhat } from "../x/doWhat";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ErrorNote, LoadingBlock, Spinner } from "../components/ui";
@@ -76,10 +77,11 @@ export function Home() {
                     {f.days != null && <span className={f.days <= 14 ? "d-days hot" : "d-days"}><b>{f.days}</b>{f.l.days}</span>}
                   </div>
                   <h2>{i.opportunity.name}</h2>
-                  <p className="d-do">{i.opportunity.summary[lang]}</p>
+                  <p className="d-do">{doWhat(i.opportunity, lang)}</p>
                   <ul className="d-tags">
                     <li>{f.age}</li>
                     <li className={f.online ? "on" : ""}>{f.place}</li>
+                    {i.opportunity.prize && <li className="prize">{i.opportunity.prize}</li>}
                   </ul>
                   <div className="d-actions">
                     <button type="button" className="d-btn main" disabled={plan.busy} onClick={() => void choose(i)}>{plan.busy && d === 0 ? <Spinner /> : plan.inPlan(i) ? f.l.picked : f.l.pick}</button>

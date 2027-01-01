@@ -213,3 +213,9 @@
 .d .st-list li.open i,.d .st-list li.done i{color:#ffd166}
 .d .st-list li > div{padding:0 0 20px 40px}
 .d .st-list p{margin:0 0 14px;opacity:.8;line-height:1.5}
+
+/* card back in its place; only the 3D sand sits lower */
+.d .d-home{justify-content:center;padding-top:28px}
+.d .d-sand{top:24%}
+.d .d-home header{position:relative;z-index:1;padding:14px 32px;border:1px solid var(--line-strong);border-radius:20px;background:rgba(9,9,11,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.d .d-tags li.prize{color:#ffd166}

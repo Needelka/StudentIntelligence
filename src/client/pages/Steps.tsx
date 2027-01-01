@@ -1,3 +1,4 @@
+import { doWhat } from "../x/doWhat";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { ApplicationRecord } from "../../shared/schema";
@@ -58,7 +59,8 @@ export function Steps() {
         <EvLogo item={item} />
         <h1>{item.opportunity.name}</h1>
       </div>
-      <p className="st-about">{item.opportunity.summary[lang]}</p>
+      <p className="st-about"><b>{doWhat(item.opportunity, lang)}</b>
+        {item.opportunity.prize && <span> · {item.opportunity.prize}</span>}</p>
       <div className="st-bar" aria-label={`${now}/${tasks.length}`}>{tasks.map((k) => <i key={k.id} className={k.done ? "on" : ""} />)}</div>
       {now >= tasks.length && <p className="d-win">{t.all}</p>}
       <ol className="st-list">

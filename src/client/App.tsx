@@ -43,7 +43,7 @@ function Pages() {
   useEffect(() => {
     const first = loc.pathname.split("/")[1] ?? "";
     if (loc.pathname.startsWith("/opportunities/")) return;
-    const key = TITLES[first];
+    const key = TITLES[first === "steps" ? "plan" : first];
     document.title = key === "" ? "StudentRise" : `${t(key ?? "x.nf.h")} — StudentRise`;
   }, [loc.pathname, t]);
   const [, asked] = useState(0);
