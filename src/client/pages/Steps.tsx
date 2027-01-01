@@ -5,12 +5,11 @@ import { ErrorNote, LoadingBlock, Spinner, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
 import { ApiError, get, patch, post, useAsync } from "../lib";
 import { useEvents } from "../useEvents";
-import { Climb } from "../x/Climb";
 import { EvLogo } from "../x/ev";
 
 const T = {
   en: { site: "Open site", done: "Done", undo: "Not done yet", all: "You made it", back: "My plan", step: "Step", of: "of", ai: "Plan written by Ustoz", make: "Plan for this event", making: "Ustoz is writing…", first: "Open the site and press Register or Join. Confirm your e-mail. Under 18? Read the age rule with a parent first." },
-  ru: { site: "Открыть сайт", done: "Готово", undo: "Ещё не сделано", all: "Ты дошёл до конца", back: "Мой план", step: "Шаг", of: "из", ai: "План составил Устоз", make: "План под это событие", making: "Устоз пишет…", first: "Открой сайт и нажми Register или Join. Подтверди почту. Если тебе нет 18, сначала прочитай правило о возрасте вместе с родителями." },
+  ru: { site: "Открыть сайт", done: "Готово", undo: "Ещё не сделано", all: "Ты дошёл до конца", back: "Мой план", step: "Шаг", of: "из", ai: "План составил Ustoz", make: "План под это событие", making: "Ustoz пишет…", first: "Открой сайт и нажми Register или Join. Подтверди почту. Если тебе нет 18, сначала прочитай правило о возрасте вместе с родителями." },
   uz: { site: "Saytni ochish", done: "Bajardim", undo: "Hali bajarilmadi", all: "Marraga yetding", back: "Rejam", step: "Qadam", of: "/", ai: "Rejani Ustoz tuzdi", make: "Shu tadbirga mos reja", making: "Ustoz yozyapti…", first: "Saytni ochib, Register yoki Join tugmasini bos. Pochtangni tasdiqla. 18 ga to‘lmagan bo‘lsang, avval yosh qoidasini ota-onang bilan o‘qi." },
 };
 
@@ -59,17 +58,25 @@ export function Steps() {
         <EvLogo item={item} />
         <h1>{item.opportunity.name}</h1>
       </div>
-      <Climb done={tasks.map((k) => k.done)} now={now} view={view} pick={setPicked} label={(n) => `${t.step} ${n + 1}: ${tasks[n]!.title}`} />
-      {now >= tasks.length && picked == null && <p className="d-win">{t.all}</p>}
-      <article className="d-quest" key={task.id}>
-        <small>{t.step} {view + 1} {t.of} {tasks.length}</small>
-        <h2>{task.title}</h2>
-        {(task.how || view === 0) && <p>{task.how || t.first}</p>}
-        <div className="d-actions">
-          {url && <a className="d-btn" href={url} target="_blank" rel="noreferrer noopener">{t.site} ↗</a>}
-          <button type="button" className={task.done ? "d-btn" : "d-btn main"} disabled={busy} onClick={() => set(!task.done)}>{task.done ? t.undo : t.done}</button>
-        </div>
-      </article>
+      <p className="st-about">{item.opportunity.summary[lang]}</p>
+      <div className="st-bar" aria-label={`${now}/${tasks.length}`}>{tasks.map((k) => <i key={k.id} className={k.done ? "on" : ""} />)}</div>
+      {now >= tasks.length && <p className="d-win">{t.all}</p>}
+      <ol className="st-list">
+        {tasks.map((k, n) => (
+          <li key={k.id} className={n === view ? "open" : k.done ? "done" : ""}>
+            <button type="button" aria-expanded={n === view} onClick={() => setPicked(n)}><i>{k.done ? "✓" : n + 1}</i>{k.title}</button>
+            {n === view && (
+              <div>
+                {(k.how || n === 0) && <p>{k.how || t.first}</p>}
+                <div className="d-actions">
+                  {url && <a className="d-btn" href={url} target="_blank" rel="noreferrer noopener">{t.site} ↗</a>}
+                  <button type="button" className={k.done ? "d-btn" : "d-btn main"} disabled={busy} onClick={() => set(!k.done)}>{k.done ? t.undo : t.done}</button>
+                </div>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
       {mentor ? (
         <p className="d-by">{t.ai}</p>
       ) : (

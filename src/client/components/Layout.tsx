@@ -17,7 +17,7 @@ const NAV = [
 ] as const;
 const NAMES = {
   en: ["Home", "Events", "Plan", "Ustoz chat"],
-  ru: ["Главная", "События", "План", "Чат с Устозом"],
+  ru: ["Главная", "События", "План", "Чат с Ustoz"],
   uz: ["Bosh sahifa", "Tadbirlar", "Reja", "Ustoz chati"],
 };
 const ADD = { en: "Add an achievement", ru: "Добавь достижение", uz: "Yutuq qo‘shing" };

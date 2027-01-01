@@ -544,7 +544,7 @@ export function buildRouter(): Router {
     const opp = cur && getOpportunity(cur.opportunityId);
     if (!cur || !opp) throw new HttpError(404, "Application not found", "not_found");
     const steps = await aiSteps(opp, req.lang);
-    if (!steps) throw new HttpError(503, { en: "Ustoz could not write the plan right now.", ru: "Устоз сейчас не смог составить план.", uz: "Ustoz hozir reja tuza olmadi." }[req.lang], "ai_unavailable");
+    if (!steps) throw new HttpError(503, { en: "Ustoz could not write the plan right now.", ru: "Ustoz сейчас не смог составить план.", uz: "Ustoz hozir reja tuza olmadi." }[req.lang], "ai_unavailable");
     res.json({ application: db.mentorSteps(u.id, cur.id, steps) });
   });
   r.post("/applications/:id/rebuild", (req, res) => {

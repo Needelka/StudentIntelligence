@@ -1,30 +1,31 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { countryName, interestLabel } from "../../shared/labels";
-import type { Achievement, Profile } from "../../shared/schema";
+import type { Achievement } from "../../shared/schema";
 import { Avatar } from "../components/Avatar";
 import { ConfirmModal, ErrorNote, LoadingBlock, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
-import { ApiError, del, get, post, put, useAsync } from "../lib";
+import { ApiError, del, get, post, useAsync } from "../lib";
 import { useSession } from "../session";
 import "../styles/one.css";
 
 const L = {
-  en: { miss: "Missing", all: "Profile is complete", add: "Add", save: "Save", cancel: "Cancel", done: "Done so far", new: "Add achievement", title: "Title", org: "Organiser", date: "Date", edit: "Edit", out: "Log out", ask: "Log out of your account?", grade: "Grade", country: "Country", int: "Interests", ach: "Achievement", del: "Remove", kind: ["Project", "Olympiad", "Award", "Certificate"] },
-  ru: { miss: "Не хватает", all: "Профиль заполнен", add: "Добавить", save: "Сохранить", cancel: "Отмена", done: "Что ты сделал", new: "Добавить достижение", title: "Название", org: "Организатор", date: "Дата", edit: "Редактировать", out: "Выйти", ask: "Точно выйти из аккаунта?", grade: "Класс", country: "Страна", int: "Интересы", ach: "Достижение", del: "Удалить", kind: ["Проект", "Олимпиада", "Награда", "Сертификат"] },
-  uz: { miss: "Yetishmaydi", all: "Profil to‘liq", add: "Qo‘shish", save: "Saqlash", cancel: "Bekor qilish", done: "Nimalar qilding", new: "Yutuq qo‘shish", title: "Nomi", org: "Tashkilotchi", date: "Sana", edit: "Tahrirlash", out: "Chiqish", ask: "Hisobdan chiqasizmi?", grade: "Sinf", country: "Davlat", int: "Qiziqishlar", ach: "Yutuq", del: "O‘chirish", kind: ["Loyiha", "Olimpiada", "Mukofot", "Sertifikat"] },
+  en: { miss: "Missing", all: "Profile is complete", add: "Add", exams: "Exams", addExam: "Add exam", search: "Search: IELTS, SAT…", score: "Score", link: "Link to certificate (https://)", proof: "Proof", unchecked: "Not verified", save: "Save", cancel: "Cancel", done: "Done so far", new: "Add achievement", title: "Title", org: "Organiser", date: "Date", edit: "Edit", out: "Log out", ask: "Log out of your account?", grade: "Grade", country: "Country", int: "Interests", ach: "Achievement", del: "Remove", kind: ["Project", "Olympiad", "Award", "Certificate"] },
+  ru: { miss: "Не хватает", all: "Профиль заполнен", add: "Добавить", exams: "Экзамены", addExam: "Добавить экзамен", search: "Поиск: IELTS, SAT…", score: "Балл", link: "Ссылка на сертификат (https://)", proof: "Подтверждение", unchecked: "Не проверено", save: "Сохранить", cancel: "Отмена", done: "Что ты сделал", new: "Добавить достижение", title: "Название", org: "Организатор", date: "Дата", edit: "Редактировать", out: "Выйти", ask: "Точно выйти из аккаунта?", grade: "Класс", country: "Страна", int: "Интересы", ach: "Достижение", del: "Удалить", kind: ["Проект", "Олимпиада", "Награда", "Сертификат"] },
+  uz: { miss: "Yetishmaydi", all: "Profil to‘liq", add: "Qo‘shish", exams: "Imtihonlar", addExam: "Imtihon qo‘shish", search: "Qidirish: IELTS, SAT…", score: "Ball", link: "Sertifikat havolasi (https://)", proof: "Tasdiq", unchecked: "Tekshirilmagan", save: "Saqlash", cancel: "Bekor qilish", done: "Nimalar qilding", new: "Yutuq qo‘shish", title: "Nomi", org: "Tashkilotchi", date: "Sana", edit: "Tahrirlash", out: "Chiqish", ask: "Hisobdan chiqasizmi?", grade: "Sinf", country: "Davlat", int: "Qiziqishlar", ach: "Yutuq", del: "O‘chirish", kind: ["Loyiha", "Olimpiada", "Mukofot", "Sertifikat"] },
 };
+const EXAMS = ["IELTS", "SAT", "CEFR", "TOEFL iBT", "Duolingo English Test", "ACT", "AP", "TestDaF"];
+const blank = { name: "", score: "", link: "" };
 const KINDS = ["project", "competition", "award", "certificate"] as const;
 
 export function OneProfile() {
   const { lang, date } = useI18n();
   const l = L[lang];
-  const { profile: p, setProfile, logout } = useSession();
+  const { profile: p, logout } = useSession();
   const toast = useToast();
   const nav = useNavigate();
   const list = useAsync(() => get<{ achievements: Achievement[] }>("/growth"), []);
-  const [score, setScore] = useState<"ielts" | "sat" | null>(null);
-  const [value, setValue] = useState("");
+  const [exam, setExam] = useState<{ name: string; score: string; link: string } | null>(null);
   const [form, setForm] = useState<{ kind: string; title: string; organization: string; date: string } | null>(null);
   const [out, setOut] = useState(false);
   if (!p) return null;
@@ -33,11 +34,8 @@ export function OneProfile() {
   const got = list.data.achievements;
   const fail = (e: ApiError) => toast(e.message, true);
   const fresh = () => ({ kind: KINDS[0], title: "", organization: "", date: "" });
-  const saveScore = () =>
-    void put<{ profile: Profile }>("/profile", { [score!]: value ? Number(value.replace(",", ".")) : null }).then((r) => (setProfile(r.profile), setScore(null)), fail);
   const miss = [
-    !p.ielts && { name: "IELTS", run: () => (setScore("ielts"), setValue("")) },
-    !p.sat && { name: "SAT", run: () => (setScore("sat"), setValue("")) },
+    !got.some((a) => EXAMS.includes(a.organization)) && { name: l.addExam, run: () => setExam(blank) },
     !got.length && { name: l.ach, run: () => setForm(fresh()) },
     !p.grade && { name: l.grade, run: () => nav("/profile/edit") },
     !p.country && { name: l.country, run: () => nav("/profile/edit") },
@@ -61,22 +59,28 @@ export function OneProfile() {
           <dl>
             <div><dt>{l.grade}</dt><dd>{p.grade ?? "—"}</dd></div>
             <div><dt>{l.country}</dt><dd>{p.country ? countryName(p.country, lang) : "—"}</dd></div>
-            {(["ielts", "sat"] as const).map((k) => (
-              <div key={k}>
-                <dt>{k.toUpperCase()}</dt>
-                <dd>
-                  {score === k ? (
-                    <form onSubmit={(e) => (e.preventDefault(), saveScore())}>
-                      <input autoFocus type="number" min={k === "ielts" ? 0 : 400} max={k === "ielts" ? 9 : 1600} step={k === "ielts" ? 0.5 : 10} value={value} onChange={(e) => setValue(e.target.value)} aria-label={k.toUpperCase()} />
-                      <button type="submit">{l.save}</button>
-                    </form>
-                  ) : (
-                    <button type="button" onClick={() => (setScore(k), setValue(String(p[k] ?? "")))}>{p[k] ?? `+ ${l.add}`}</button>
-                  )}
-                </dd>
-              </div>
-            ))}
           </dl>
+          <h2 className="op-h">{l.exams}</h2>
+          {got.filter((a) => EXAMS.includes(a.organization)).map((a) => (
+            <div className="op-exam" key={a.id}>
+              <b>{a.title}</b>
+              <a href={a.evidenceUrl ?? undefined} target="_blank" rel="noreferrer">{l.proof} ↗</a>
+              <em>{l.unchecked}</em>
+              <button type="button" aria-label={l.del} onClick={() => void del(`/achievements/${a.id}`).then(list.reload, fail)}>×</button>
+            </div>
+          ))}
+          {exam ? (
+            <form className="op-form" onSubmit={(e) => (e.preventDefault(), void post("/achievements", { kind: "certificate", organization: exam.name, title: `${exam.name} ${exam.score}`, evidenceUrl: exam.link }).then(() => (setExam(null), list.reload()), fail))}>
+              <input autoFocus required list="exams" placeholder={l.search} value={exam.name} pattern={EXAMS.join("|")} onChange={(e) => setExam({ ...exam, name: e.target.value })} />
+              <datalist id="exams">{EXAMS.map((x) => <option key={x} value={x} />)}</datalist>
+              <input required maxLength={10} placeholder={l.score} value={exam.score} onChange={(e) => setExam({ ...exam, score: e.target.value })} />
+              <input required type="url" pattern="https://.*" placeholder={l.link} value={exam.link} onChange={(e) => setExam({ ...exam, link: e.target.value })} />
+              <button type="submit">{l.save}</button>
+              <button type="button" onClick={() => setExam(null)}>{l.cancel}</button>
+            </form>
+          ) : (
+            <button type="button" className="op-add" onClick={() => setExam(blank)}>+ {l.addExam}</button>
+          )}
           <ul className="op-tags">{p.interests.map((i) => <li key={i}>{interestLabel(i, lang)}</li>)}</ul>
           <footer>
             <Link to="/profile/edit">{l.edit}</Link>
@@ -86,7 +90,7 @@ export function OneProfile() {
         <section>
           <h2>{l.done}</h2>
           <ul className="op-list">
-            {got.map((a) => (
+            {got.filter((a) => !EXAMS.includes(a.organization)).map((a) => (
               <li key={a.id}>
                 <b>{a.title}</b>
                 <span>{[a.organization, a.date && date(a.date, { month: "short", year: "numeric" })].filter(Boolean).join(" · ")}</span>

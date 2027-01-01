@@ -32,3 +32,9 @@
 .d .op-form input,.d .op-form select{flex:1 1 180px}
 .d .op-add{width:100%;border-style:dashed}
 @media (max-width:800px){.d .op-cols{grid-template-columns:minmax(0,1fr)}}
+.d .op .op-h{margin:20px 0 8px}
+.d .op-exam{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line-strong)}
+.d .op-exam a{color:inherit;font-size:13px}
+.d .op-exam em{grid-column:1;font-size:12px;font-style:normal;color:#ffd166}
+.d .op-exam button{grid-column:3;grid-row:1;border:0;background:none;font-size:20px;opacity:.5}
+.d .op-cols > section > .op-form,.d .op-cols > section > .op-add{margin-bottom:12px}

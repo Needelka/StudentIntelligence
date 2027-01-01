@@ -189,3 +189,27 @@
 .d .pl footer{display:flex;gap:24px}
 .d .pl footer button{border:0;background:none;color:inherit;opacity:.5;font:inherit;font-size:13px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.d .pl section{animation:none}}
+
+/* composer: flat, one low row */
+.d .composer{background:none;padding:6px 0}
+.d .composer-box{align-items:center;padding:4px 6px;min-height:0}
+.d .composer-box textarea{height:40px;min-height:40px;max-height:120px;padding:10px 6px;line-height:20px}
+.d .composer-box button:not(.btn-accent){background:none;border:0;color:inherit;padding:8px;cursor:pointer}
+.d .composer-box .btn-accent{min-height:0;height:38px;padding:0 14px}
+/* home: card sits below centre, with what to do */
+.d .d-home{justify-content:flex-start;padding-top:max(48px,13vh)}
+.d .d-deck{height:400px}
+.d .d-do{display:-webkit-box;overflow:hidden;margin:0;font-size:14px;line-height:1.45;opacity:.75;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+/* event plan */
+.d .st-about{margin:0;font-size:17px;line-height:1.5;opacity:.8}
+.d .st-bar{display:flex;gap:4px;margin:20px 0}
+.d .st-bar i{flex:1;height:3px;border-radius:2px;background:var(--line-strong)}
+.d .st-bar i.on{background:#ffd166}
+.d .st-list{margin:0 0 20px;padding:0;list-style:none}
+.d .st-list li{border-top:1px solid var(--line-strong)}
+.d .st-list li > button{display:flex;gap:16px;align-items:center;width:100%;padding:16px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;opacity:.6}
+.d .st-list li.open > button{opacity:1;font-weight:700;font-size:18px}
+.d .st-list i{width:24px;flex:none;font-style:normal;text-align:center;font-variant-numeric:tabular-nums}
+.d .st-list li.open i,.d .st-list li.done i{color:#ffd166}
+.d .st-list li > div{padding:0 0 20px 40px}
+.d .st-list p{margin:0 0 14px;opacity:.8;line-height:1.5}

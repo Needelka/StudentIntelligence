@@ -76,6 +76,7 @@ export function Home() {
                     {f.days != null && <span className={f.days <= 14 ? "d-days hot" : "d-days"}><b>{f.days}</b>{f.l.days}</span>}
                   </div>
                   <h2>{i.opportunity.name}</h2>
+                  <p className="d-do">{i.opportunity.summary[lang]}</p>
                   <ul className="d-tags">
                     <li>{f.age}</li>
                     <li className={f.online ? "on" : ""}>{f.place}</li>
