@@ -400,7 +400,6 @@ function Faq() {
 
 export function Welcome() {
   const { t, lang } = useI18n();
-  const all = useAsync(() => get<{ items: OpportunityListItem[] }>("/opportunities?status=all"), []);
   const started = useContext(Booted);
 
   return (
@@ -440,15 +439,6 @@ export function Welcome() {
           </ul>
         </section>
 
-        <section className="z-wrap fin" id="check">
-          <h2>{t("z.fin.h")}</h2>
-          <p className="fin-sub">{t("z.fin.sub")}</p>
-          <Lock records={(all.data?.items ?? []).filter((i) => !i.opportunity.linkDown && i.eligibility.availability !== "closed" && (i.opportunity.verification.status === "verified" || i.opportunity.verification.status === "partial"))} />
-          <p className="fin-after">{t("z.fin.after")}</p>
-          <Link to="/signup" className="btn z-go btn-lg">
-            {t("z.cta")}
-          </Link>
-        </section>
 
         <section className="ow" aria-labelledby="ow-h">
           <p id="ow-h">{{ en: "Our partner", ru: "Наш партнёр", uz: "Hamkorimiz" }[lang]}</p>
@@ -457,34 +447,55 @@ export function Welcome() {
           </div>
         </section>
 
-        <Partners />
       <Steps />
         <Tagline />
         <Features />
 
         <Faq />
+
+        <section className="z-wrap fin" id="check">
+          <h2>{t("z.fin.h")}</h2>
+          <p className="fin-sub">{t("z.fin.sub")}</p>
+          <Lock />
+          <p className="fin-after">{t("z.fin.after")}</p>
+          <Link to="/signup" className="btn z-go btn-lg">
+            {t("z.cta")}
+          </Link>
+        </section>
+
+        <Partners />
       </main>
 
-      <footer className="z-foot">
-        <nav aria-label={t("x.aria.foot")}>
-          <a href="#how" onClick={(e) => (e.preventDefault(), goTo("how"))}>
-            {t("z.nav.how")}
-          </a>
-          <a href="#features" onClick={(e) => (e.preventDefault(), goTo("features"))}>
-            {t("z.nav.feat")}
-          </a>
-          <a href="#faq" onClick={(e) => (e.preventDefault(), goTo("faq"))}>
-            {t("z.nav.faq")}
-          </a>
-          <Link to="/signin">{t("z.nav.login")}</Link>
-          <Link to="/signup">{t("z.nav.start")}</Link>
-          <Link to="/privacy">{t("x.privacy")}</Link>
+      <footer className="z-foot ft">
+        <nav className="ft-cols" aria-label={t("x.aria.foot")}>
+          <div>
+            <b>{{ en: "Product", ru: "Продукт", uz: "Mahsulot" }[lang]}</b>
+            {([["how", "z.nav.how"], ["features", "z.nav.feat"], ["faq", "z.nav.faq"]] as const).map(([id, key]) => (
+              <a key={id} href={"#" + id} onClick={(e) => (e.preventDefault(), goTo(id))}>
+                {t(key)}
+              </a>
+            ))}
+            <a href="#check" onClick={(e) => (e.preventDefault(), goTo("check"))}>
+              {t("z.fin.h")}
+            </a>
+          </div>
+          <div>
+            <b>{{ en: "Account", ru: "Аккаунт", uz: "Akkaunt" }[lang]}</b>
+            <Link to="/signin">{t("z.nav.login")}</Link>
+            <Link to="/signup">{t("z.nav.start")}</Link>
+          </div>
+          <div>
+            <b>{{ en: "Documents", ru: "Документы", uz: "Hujjatlar" }[lang]}</b>
+            <Link to="/privacy">{t("x.privacy")}</Link>
+          </div>
         </nav>
-        <p className="z-copy">{t("z.foot.copy")}</p>
-        <div className="z-fog" aria-hidden>
-          <span className="a">{t("z.foot.s")}</span>
-          <span className="b">{t("z.foot.i")}</span>
-        </div>
+        <p className="ft-copy">
+          {t("z.foot.copy")} · {{ en: "Made in Uzbekistan", ru: "Сделано в Узбекистане", uz: "O‘zbekistonda yaratilgan" }[lang]}
+        </p>
+        <p className="ft-word" aria-hidden>
+          {t("z.foot.s")}
+          <span>{t("z.foot.i")}</span>
+        </p>
       </footer>
     </div>
   );

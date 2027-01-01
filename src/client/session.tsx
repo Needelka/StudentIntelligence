@@ -7,7 +7,6 @@ interface SessionCtx {
   status: SystemStatus | null;
   loading: boolean;
   setProfile: (p: Profile) => void;
-  startGuest: () => Promise<void>;
   logout: () => Promise<void>;
   deleteAccount: () => Promise<void>;
 }
@@ -42,7 +41,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("session-lost", lost);
   }, []);
 
-  const startGuest = useCallback(async () => setProfile((await post<{ profile: Profile }>("/session/guest")).profile), []);
   const logout = useCallback(async () => {
     await post("/session/logout");
     forget();
@@ -55,8 +53,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ profile, status, loading, setProfile, startGuest, logout, deleteAccount }),
-    [profile, status, loading, startGuest, logout, deleteAccount],
+    () => ({ profile, status, loading, setProfile, logout, deleteAccount }),
+    [profile, status, loading, logout, deleteAccount],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

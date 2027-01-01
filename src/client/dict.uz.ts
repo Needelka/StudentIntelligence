@@ -234,7 +234,7 @@ export const uz: Record<string, string> = {
   "z.f.q7": "Moslik qanday aniqlanadi?",
   "z.f.a7": "Profilingiz e’lon qilingan shartlar bilan solishtiriladi: mos, tekshirib bo‘lmaydi yoki mos emas.",
   "z.f.q8": "Biror hisobni ulashim shartmi?",
-  "z.f.a8": "Yo‘q. Email va parol bilan hisob ochasiz yoki demodan foydalanasiz.",
+  "z.f.a8": "Yo‘q. Pochta va parol bilan akkaunt ochish yoki Google orqali kirish mumkin.",
   "z.f.q9": "Qaysi tillarda ishlaydi?",
   "z.f.a9": "Ingliz, rus va o‘zbek tillarida. Ba’zi yozuv matnlari ingliz tilida qolishi mumkin.",
   "z.f.q10": "Hozircha nimani qila olmaydi?",

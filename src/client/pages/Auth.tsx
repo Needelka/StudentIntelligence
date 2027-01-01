@@ -143,7 +143,7 @@ export function Auth({ mode }: { mode: AuthMode }) {
   const nav = useNavigate();
   const { t } = useI18n();
   const [sp] = useSearchParams();
-  const { setProfile, startGuest } = useSession();
+  const { setProfile } = useSession();
   const cfg = useAuthConfig();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | Error | null>(null);
@@ -353,15 +353,6 @@ export function Auth({ mode }: { mode: AuthMode }) {
               <button className="au-primary" type="submit" disabled={busy || (mode === "reset" && !token)}>
                 {busy ? <Spinner /> : { in: t("au.49"), up: t("au.50"), forgot: t("au.51"), reset: t("au.52"), verify: "" }[mode]}
               </button>
-
-              {(mode === "in" || mode === "up") && (
-                <button type="button" className="au-ghost au-guest" disabled={busy} onClick={async () => {
-                  setBusy(true);
-                  try { await startGuest(); nav("/onboarding"); } catch (e) { setError(e as Error); } finally { setBusy(false); }
-                }}>
-                  {t("sr.guest")}
-                </button>
-              )}
 
               <p className="au-alt">
                 {mode === "in" && (<>{t("au.53")} <Link to="/signup">{t("au.54")}</Link></>)}

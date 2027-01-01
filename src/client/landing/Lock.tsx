@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { countryName } from "../../shared/labels";
-import type { LockCheck, OpportunityListItem } from "../../shared/schema";
+import type { LockCheck } from "../../shared/schema";
 import { get, useAsync } from "../lib";
 import { useI18n } from "../i18n";
 import { tashkent } from "../x/tashkent";
@@ -11,7 +11,7 @@ const AGES = [11, 12, 13, 14, 15, 16, 17, 18];
 const COUNTRIES = ["UZ", "KZ", "KG", "TJ", "TM", "AZ", "TR", "IN", "CN", "KR", "GB", "US"];
 
 /** Turn the rings to your grade, age and country; the server answers with the same rules engine the app uses. */
-export function Lock({ records }: { records: OpportunityListItem[] }) {
+export function Lock() {
   const { t, lang, date } = useI18n();
   const [pos, setPos] = useState([5, 5, 0]); // grade 10, age 16, Uzbekistan
   const [cols, setCols] = useState([{ left: 6, width: 20 }, { left: 30, width: 20 }, { left: 54, width: 40 }]);
@@ -58,8 +58,6 @@ export function Lock({ records }: { records: OpportunityListItem[] }) {
   // what can be applied to today is counted apart from what has already closed
   const open = (rows: LockCheck["passList"]) => rows.filter((r) => !r.closed);
   const shut = d ? [...d.passList, ...d.unclearList, ...d.lockedList].filter((r) => r.closed) : [];
-  // who publishes the records: one link per organisation, straight to its official page
-  const sources = records.flatMap((r) => (r.opportunity.officialUrl ? [{ id: r.opportunity.id, name: r.opportunity.organization.split(",")[0], url: r.opportunity.officialUrl }] : []));
 
   return (
     <div className="lk">
@@ -116,20 +114,6 @@ export function Lock({ records }: { records: OpportunityListItem[] }) {
           <p className="lk-more">{t("z.lk.wait")}</p>
         )}
       </div>
-      {sources.length > 0 && (
-        <div className="lk-db">
-          <p>{t("z.lk.db")}</p>
-          <ul>
-            {sources.map((x) => (
-              <li key={x.id}>
-                <a href={x.url} target="_blank" rel="noreferrer">
-                  {x.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </div>
   );
 }

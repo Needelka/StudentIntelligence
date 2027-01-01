@@ -349,6 +349,7 @@ export function consumeAuthToken(raw: string, kind: "verify" | "reset"): string 
   run("UPDATE auth_tokens SET used_at = ? WHERE id = ?", iso(), r.id);
   return r.user_id;
 }
+export const isVerified = (userId: string): boolean => !!get("SELECT 1 AS x FROM users WHERE id = ? AND email_verified = 1", userId);
 export const markVerified = (userId: string) => void run("UPDATE users SET email_verified = 1 WHERE id = ?", userId);
 export const setPassword = (userId: string, pw: string) => void run("UPDATE users SET password_hash = ?, email_verified = 1 WHERE id = ?", hashPassword(pw), userId);
 

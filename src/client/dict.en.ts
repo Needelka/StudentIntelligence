@@ -335,7 +335,7 @@ export const en: Record<string, string> = {
   "z.f.q7": "How is eligibility decided?",
   "z.f.a7": "Your profile is compared with the published criteria: meets them, cannot verify, or not eligible.",
   "z.f.q8": "Do I have to connect any account?",
-  "z.f.a8": "No. You create an account with an email and a password, or use the demo.",
+  "z.f.a8": "No. Create an account with email and password, or sign in with Google.",
   "z.f.q9": "Which languages does it support?",
   "z.f.a9": "English, Russian and Uzbek. Some record texts may stay in English.",
   "z.f.q10": "What can't it do yet?",

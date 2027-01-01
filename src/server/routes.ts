@@ -44,6 +44,7 @@ declare global {
   namespace Express {
     interface Request {
       user: Profile | null;
+      guest?: Profile | null;
       lang: Lang;
     }
   }
@@ -121,7 +122,11 @@ export function buildRouter(): Router {
     const lang = req.header("x-lang");
     req.lang = lang === "ru" || lang === "uz" ? lang : "en";
     const token = readCookie(req, COOKIE);
-    req.user = token ? db.userByToken(token) : null;
+    const found = token ? db.userByToken(token) : null;
+      // only a confirmed account signs in; an old guest cookie is kept just so sign-up can take its data along
+      const signedIn = !!found && (found.isDemo || process.env.ENABLE_GUEST === "1" || db.isVerified(found.id));
+      req.user = signedIn ? found : null;
+      req.guest = signedIn ? null : found;
     next();
   });
 
@@ -139,7 +144,8 @@ export function buildRouter(): Router {
   });
 
   r.get("/session", (req, res) => res.json({ profile: req.user }));
-  r.post("/session/guest", (req, res) => {
+  // Guests exist only for the automated tests: the site itself requires an account.
+  if (process.env.ENABLE_GUEST === "1") r.post("/session/guest", (req, res) => {
     const { token } = db.createUser();
     setSession(res, token);
     res.status(201).json({ profile: db.userByToken(token) });
@@ -183,7 +189,8 @@ export function buildRouter(): Router {
     const b = parse(z.object({ email, password: newPassword, name: z.string().trim().max(80).default("") }), req.body);
     if (db.emailTaken(b.email)) throw new HttpError(409, "An account with this email already exists. Sign in instead.", "email_taken");
     if (config.production && !mailConfigured()) throw new HttpError(503, "Email sending is not set up on this server yet, so accounts cannot be confirmed.", "mail_not_configured");
-    const keep = req.user && !req.user.isDemo && !req.user.email ? req.user.id : undefined;
+    const who = req.user ?? req.guest;
+    const keep = who && !who.isDemo && !who.email ? who.id : undefined;
     const id = db.registerAccount(b.email, b.password, b.name, keep);
     const extra = await sendVerification(req, { id, email: b.email, display_name: b.name });
     // No session yet: the address has to be confirmed first.
@@ -306,7 +313,8 @@ export function buildRouter(): Router {
       const okIss = claims && ["https://accounts.google.com", "accounts.google.com"].includes(claims.iss);
       if (!claims || !okIss || claims.aud !== config.google.clientId || claims.exp * 1000 < Date.now()) return gFail(res, "google_token");
       if (!claims.email || claims.email_verified !== true) return gFail(res, "google_unverified");
-      const guest = req.user && !req.user.isDemo && !req.user.email ? req.user.id : undefined;
+      const who = req.user ?? req.guest;
+      const guest = who && !who.isDemo && !who.email ? who.id : undefined;
       const token = db.googleSignIn({ sub: String(claims.sub), email: String(claims.email).toLowerCase(), name: String(claims.name ?? "").slice(0, 80), picture: String(claims.picture ?? "").slice(0, 500) }, guest);
       setSession(res, token);
       res.redirect("/");

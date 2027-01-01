@@ -23,7 +23,7 @@ async function boot(port: number, env: Record<string, string>): Promise<ChildPro
   const db = `/tmp/si-test-${port}.db`;
   for (const s of ["", "-wal", "-shm"]) rmSync(db + s, { force: true });
   const child = spawn("npx", ["tsx", "src/server/index.ts"], {
-    env: { ...process.env, PORT: String(port), DB_PATH: db, NODE_ENV: "production", ANTHROPIC_API_KEY: "", AUTH_RATE_MAX: "1000", ENABLE_DEMO: "1", CATALOG: "0", SYNC: "0", SIGNIN_RATE_MAX: "1000", ...env },
+    env: { ...process.env, PORT: String(port), DB_PATH: db, NODE_ENV: "production", ANTHROPIC_API_KEY: "", AUTH_RATE_MAX: "1000", ENABLE_DEMO: "1", ENABLE_GUEST: "1", CATALOG: "0", SYNC: "0", SIGNIN_RATE_MAX: "1000", ...env },
     stdio: "ignore",
   });
   for (let i = 0; i < 60; i++) {
