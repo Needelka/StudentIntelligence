@@ -51,7 +51,7 @@ void main(){
 
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = (1.4 + aRand.z*2.2) * uPx * (6.0 / -mv.z);
+  gl_PointSize = (1.1 + aRand.z*1.6) * uPx * (6.0 / -mv.z);
 }`;
 const FRAG = `
 varying vec3 vColor;
@@ -75,7 +75,7 @@ export function Sand() {
     }
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const small = innerWidth < 760;
-    const N = small ? 28_000 : 90_000;
+    const N = small ? 9_000 : 24_000;
     const dpr = Math.min(devicePixelRatio, 1.75);
     gl.setPixelRatio(dpr);
     box.appendChild(gl.domElement);
@@ -111,7 +111,7 @@ export function Sand() {
       cam.updateProjectionMatrix();
       half.h = Math.tan(THREE.MathUtils.degToRad(20)) * cam.position.z;
       half.w = half.h * cam.aspect;
-      uniforms.uSize.value = Math.min(half.h * 0.62, half.w * 0.6);
+      uniforms.uSize.value = Math.min(half.h * 0.62, half.w * 0.6) / 3;
       if (still) gl.render(scene, cam);
     };
     const move = (e: PointerEvent) => {
