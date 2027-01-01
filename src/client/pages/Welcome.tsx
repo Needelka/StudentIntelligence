@@ -95,7 +95,7 @@ function Board({ n }: { n: number }) {
           <h4>{t("z.s.1h")}</h4>
           <p className="rh-l">{t("z.d.grade")}</p>
           <div className="rh-chips">
-            {[5, 6, 7, 8, 9, 10, 11].map((g) => (
+            {[8, 9, 10, 11].map((g) => (
               <span key={g} className={g === 10 ? "on" : ""}>
                 {g}
               </span>
@@ -410,7 +410,7 @@ export function Welcome() {
         <section className="hx" id="top">
           <HeroLines target="#tour" />
           <div className="hr">
-            <p className="g-pill"><span className="g-av">{["lichess", "devpost", "codeforces", "chessdotcom", "nasa"].map((id) => <i key={id}><Logo id={id} size={20} /></i>)}</span> <span>{t("hr.pill")}</span></p>
+            <p className="g-pill"><span className="g-av">{["lichess", "devpost", "codeforces", "python", "nasa"].map((id) => <i key={id}><Logo id={id} size={20} /></i>)}</span> <span>{t("hr.pill")}</span></p>
             <h1>
               <span style={{ display: "block" }}>{t("z.h1a")}</span><span className="b" style={{ display: "block" }}>{t("z.h1m")}</span><span className="b" style={{ display: "block" }}>{t("z.h1b")}</span>
             </h1>
@@ -438,6 +438,8 @@ export function Welcome() {
               </li>
             ))}
           </ul>
+        </section>
+
         <section className="z-wrap fin" id="check">
           <h2>{t("z.fin.h")}</h2>
           <p className="fin-sub">{t("z.fin.sub")}</p>
@@ -446,7 +448,6 @@ export function Welcome() {
           <Link to="/signup" className="btn z-go btn-lg">
             {t("z.cta")}
           </Link>
-        </section>
         </section>
 
         <section className="ow" aria-labelledby="ow-h">
@@ -462,8 +463,6 @@ export function Welcome() {
         <Features />
 
         <Faq />
-
-        
       </main>
 
       <footer className="z-foot">

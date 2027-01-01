@@ -1,3 +1,4 @@
+import { tashkent } from "../x/tashkent";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import type { ApplicationRecord, OpportunityListItem } from "../../shared/schema";
@@ -133,6 +134,7 @@ export function OpportunityDetail() {
           <dd>
             {o.cycle.deadlineTextL ? L(o.cycle.deadlineTextL) : (o.cycle.deadlineText ?? t("det.noDeadline"))}
             {o.cycle.deadline && <span className="muted small"> ({orgTime(o.cycle.deadline)})</span>}
+            {o.cycle.deadline && tashkent(o.cycle.deadline, lang) && <span className="d-tk">{tashkent(o.cycle.deadline, lang)}</span>}
           </dd>
           {(o.cycle.eventStart || o.cycle.eventEnd) && (
             <>
@@ -146,7 +148,10 @@ export function OpportunityDetail() {
           {o.cycle.milestones.map((m, i) => (
             <div key={i} style={{ display: "contents" }}>
               <dt>{L(m.label)}</dt>
-              <dd>{orgTime(m.date)}</dd>
+              <dd>
+                {orgTime(m.date)}
+                {tashkent(m.date, lang) && <span className="d-tk">{tashkent(m.date, lang)}</span>}
+              </dd>
             </div>
           ))}
           {o.cycle.note && (

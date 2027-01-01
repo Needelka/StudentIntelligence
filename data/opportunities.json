@@ -7,7 +7,10 @@
   "opportunities": [
     {
       "id": "yygs-2027",
-      "team": { "min": 1, "max": 1 },
+      "team": {
+        "min": 1,
+        "max": 1
+      },
       "name": "Yale Young Global Scholars (YYGS) 2027",
       "organization": "Yale University",
       "category": "summer_school",
@@ -178,7 +181,10 @@
     },
     {
       "id": "diamond-challenge-2027",
-      "team": { "min": 2, "max": 4 },
+      "team": {
+        "min": 2,
+        "max": 4
+      },
       "name": "Diamond Challenge 2027",
       "organization": "Horn Entrepreneurship, University of Delaware",
       "category": "competition",
@@ -349,7 +355,10 @@
     },
     {
       "id": "conrad-challenge-2027",
-      "team": { "min": 2, "max": 5 },
+      "team": {
+        "min": 2,
+        "max": 5
+      },
       "name": "Conrad Challenge 2026–2027",
       "organization": "Space Center Houston",
       "category": "competition",
@@ -513,8 +522,11 @@
     },
     {
       "id": "technovation-girls-2027",
-      "team": { "min": 1, "max": 5 },
-      "name": "Technovation Girls (2026–2027 season)",
+      "team": {
+        "min": 1,
+        "max": 5
+      },
+      "name": "Technovation Challenge (2026–2027 season)",
       "organization": "Technovation",
       "category": "competition",
       "tags": [
@@ -540,15 +552,16 @@
       "cycle": {
         "label": "2026–27 season (August–May)",
         "status": "open",
-        "deadline": "2027-05-05T17:00:00-07:00",
-        "deadlineText": "Submit by 5 May 2027, 5:00 pm PDT",
+        "deadline": "2027-03-11T23:59:00+00:00",
+        "deadlineText": "Register by 11 March 2027; submit by 5 May 2027",
         "milestones": [
           {
             "label": {
-              "en": "Registration closes",
-              "ru": "Регистрация закрывается"
+              "en": "Project submission closes",
+              "ru": "Сдача проекта закрывается",
+              "uz": "Loyiha topshirish yopiladi"
             },
-            "date": "2027-03-11T23:59:00+00:00"
+            "date": "2027-05-05T17:00:00-07:00"
           }
         ],
         "labelText": {
@@ -557,9 +570,9 @@
           "uz": "2026–27 mavsumi (avgust–may)"
         },
         "deadlineTextL": {
-          "en": "Submit by 5 May 2027, 5:00 pm PDT",
-          "ru": "Сдать до 5 мая 2027, 17:00 PDT",
-          "uz": "2027-yil 5-may, 17:00 PDT gacha topshirish"
+          "en": "Register by 11 March 2027, then submit by 5 May 2027",
+          "ru": "Сначала регистрация до 11 марта 2027, потом сдача проекта до 5 мая 2027",
+          "uz": "Avval 2027-yil 11-martgacha ro‘yxatdan o‘tish, keyin 5-maygacha loyihani topshirish"
         }
       },
       "eligibility": {
@@ -587,11 +600,11 @@
         },
         "checks": [
           {
-            "id": "gender",
+            "id": "tracks",
             "text": {
-              "en": "Open to girls, plus nonbinary, gender-fluid and transgender participants who want a female-identified environment",
-              "ru": "Открыто для девочек, а также небинарных, гендерно-флюидных и трансгендерных участников, которые хотят быть в среде, идентифицирующей себя как женская",
-              "uz": "Qizlar, shuningdek qizlar muhitida qatnashishni istagan nobinar, gender-fluid va transgender ishtirokchilar uchun ochiq"
+              "en": "Two tracks: Girls, and Co-ed (new for 2027). A team with any boy enters Co-ed",
+              "ru": "Два трека: Girls и новый Co-ed. Если в команде есть хотя бы один мальчик, она идёт в Co-ed",
+              "uz": "Ikki yo‘nalish: Girls va yangi Co-ed. Jamoada bitta o‘g‘il bola bo‘lsa ham, u Co-ed yo‘nalishiga kiradi"
             }
           },
           {
@@ -618,7 +631,7 @@
       ],
       "verification": {
         "status": "partial",
-        "lastVerified": "2026-12-28",
+        "lastVerified": "2027-01-01",
         "gaps": [],
         "conflicts": []
       },
@@ -634,6 +647,18 @@
           "title": "Technovation program timeline",
           "type": "official",
           "used": "2027 deadlines"
+        },
+        {
+          "url": "https://technovationchallenge.org/competition/",
+          "title": "Technovation Challenge — Competition",
+          "type": "official",
+          "used": "Girls and Co-ed tracks, registration and submission dates"
+        },
+        {
+          "url": "https://technovationchallenge.org/submission-guidelines/",
+          "title": "Technovation submission guidelines",
+          "type": "official",
+          "used": "deadline times, tracks by team composition"
         }
       ],
       "documents": [
@@ -651,7 +676,10 @@
     },
     {
       "id": "flex-uzbekistan",
-      "team": { "min": 1, "max": 1 },
+      "team": {
+        "min": 1,
+        "max": 1
+      },
       "name": "Future Leaders Exchange (FLEX) — Uzbekistan",
       "organization": "U.S. Department of State, implemented by American Councils for International Education",
       "category": "exchange",
@@ -827,7 +855,10 @@
     },
     {
       "id": "uwc-uzbekistan",
-      "team": { "min": 1, "max": 1 },
+      "team": {
+        "min": 1,
+        "max": 1
+      },
       "name": "UWC IB Diploma scholarships via UWC Uzbekistan",
       "organization": "UWC National Committee of Uzbekistan",
       "category": "scholarship",
@@ -995,7 +1026,10 @@
     },
     {
       "id": "nasa-space-apps",
-      "team": { "min": 1, "max": 6 },
+      "team": {
+        "min": 1,
+        "max": 6
+      },
       "name": "NASA International Space Apps Challenge",
       "organization": "NASA",
       "category": "hackathon",
@@ -1105,7 +1139,10 @@
     },
     {
       "id": "breakthrough-junior-challenge",
-      "team": { "min": 1, "max": 1 },
+      "team": {
+        "min": 1,
+        "max": 1
+      },
       "name": "Breakthrough Junior Challenge",
       "organization": "Breakthrough Prize Foundation",
       "category": "competition",
@@ -1447,7 +1484,10 @@
     },
     {
       "id": "cosmo-hacks-2026",
-      "team": { "min": 1, "max": 4 },
+      "team": {
+        "min": 1,
+        "max": 4
+      },
       "name": "Cosmo Hacks 2026",
       "organization": "Cosmo Hacks",
       "category": "hackathon",
@@ -1456,7 +1496,7 @@
         "social_impact"
       ],
       "format": "online",
-      "prize": "$1,700+",
+      "prize": "$1,700 cash pool",
       "summary": {
         "en": "Free online hackathon for students aged 13 and up, theme “Tech for Student & Community Life”. Middle & high school (13–18) and college divisions are judged separately.",
         "ru": "Бесплатный онлайн-хакатон с 13 лет, тема «Tech for Student & Community Life». Школьная лига (13–18) и студенческая оцениваются отдельно."
@@ -1492,8 +1532,8 @@
         },
         "deadlineTextL": {
           "en": "Submit by 18 Jan 2027, 4:00 pm CST",
-          "ru": "Сдать до 18 января 2027, 16:00 CST (19 января 03:00 по Ташкенту)",
-          "uz": "2027-yil 18-yanvar, 16:00 CST gacha (Toshkentda 19-yanvar 03:00)"
+          "ru": "Сдать до 18 января 2027, 16:00 CST",
+          "uz": "2027-yil 18-yanvar, 16:00 CST gacha"
         }
       },
       "eligibility": {
@@ -1561,8 +1601,7 @@
           "used": "dates, divisions, rules, prizes"
         }
       ],
-      "documents": [],
-      "prize": "$1,700 cash pool"
+      "documents": []
     }
   ]
 }

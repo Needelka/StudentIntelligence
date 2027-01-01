@@ -9,7 +9,7 @@ type Block = [heading: string, lines: string[]];
 const TEXT: Record<Lang, { title: string; updated: string; intro: string; blocks: Block[]; contact: string; noContact: string; home: string }> = {
   ru: {
     title: "Политика конфиденциальности",
-    updated: "Обновлено 29 декабря 2026 года",
+    updated: "Обновлено 1 января 2027 года",
     intro: "StudentRise — проект школьной команды. Здесь простыми словами написано, какие данные мы берём, зачем и как их удалить.",
     blocks: [
       ["Что собираем", ["Дата рождения, класс, год выпуска и страна проживания: чтобы проверить правила программ.", "Интересы, навыки, языки, цели и проекты, если ты их укажешь: чтобы подбирать события и подготовку.", "Имя и почта при регистрации. Пароль хранится только в зашифрованном виде (хеш). При входе через Google мы получаем имя, почту и фото профиля.", "Твой план, достижения, эссе и сообщения в чате.", "Гражданство спрашивать при старте мы не будем: его можно добавить в профиле, если конкретная программа зависит от него."]],
@@ -24,7 +24,7 @@ const TEXT: Record<Lang, { title: string; updated: string; intro: string; blocks
   },
   en: {
     title: "Privacy policy",
-    updated: "Updated 29 December 2026",
+    updated: "Updated 1 January 2027",
     intro: "StudentRise is a school team’s project. In plain words: what we collect, why, and how to delete it.",
     blocks: [
       ["What we collect", ["Date of birth, grade, school leaving year and country of residence: to check programme rules.", "Interests, skills, languages, goals and projects, if you give them: to choose events and preparation.", "Name and email at sign-up. The password is stored only as a hash. With Google sign-in we receive your name, email and profile photo.", "Your plan, achievements, essays and chat messages.", "Citizenship is not asked at the start: add it on your profile if a particular programme depends on it."]],
@@ -39,7 +39,7 @@ const TEXT: Record<Lang, { title: string; updated: string; intro: string; blocks
   },
   uz: {
     title: "Maxfiylik siyosati",
-    updated: "2026-yil 29-dekabrda yangilangan",
+    updated: "2027-yil 1-yanvarda yangilangan",
     intro: "StudentRise — maktab jamoasining loyihasi. Qaysi ma’lumotni olishimiz, nima uchun va qanday o‘chirish oddiy tilda yozilgan.",
     blocks: [
       ["Nimalarni yig‘amiz", ["Tug‘ilgan sana, sinf, bitiruv yili va yashash davlati: dastur qoidalarini tekshirish uchun.", "Qiziqishlar, ko‘nikmalar, tillar, maqsad va loyihalar (kiritsangiz): tadbir va tayyorgarlikni tanlash uchun.", "Ro‘yxatdan o‘tishda ism va pochta. Parol faqat xesh ko‘rinishida saqlanadi. Google orqali kirganda ism, pochta va profil rasmi olinadi.", "Rejangiz, yutuqlar, esselar va chatdagi xabarlar.", "Fuqarolik boshida so‘ralmaydi: biror dastur unga bog‘liq bo‘lsa, profilda qo‘shasiz."]],
@@ -80,7 +80,7 @@ export function Privacy() {
           </ul>
         </section>
       ))}
-      <p>{x.contact} <a href={`mailto:${cfg.data?.contact || "arslonovalisher095@gmail.com"}`}>{cfg.data?.contact || "arslonovalisher095@gmail.com"}</a></p>
+      <p>{cfg.data?.contact ? `${x.contact} ${cfg.data.contact}` : x.noContact}</p>
       <Link to="/" className="x-doc-btn">
         {x.home}
       </Link>

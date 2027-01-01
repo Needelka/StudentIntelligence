@@ -256,7 +256,7 @@ export function Demo() {
                 <div data-f="fgrade">
                   <p className="dm-l">{t("z.d.grade")}</p>
                   <div className="dm-row" data-t="grade">
-                    {[5, 6, 7, 8].map((g) => (
+                    {[8, 9, 10, 11].map((g) => (
                       <span key={g} className={"dm-chip" + (g === 6 && k >= 1 ? " on" : "")}>
                         {g}
                       </span>

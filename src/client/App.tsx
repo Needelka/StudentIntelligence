@@ -74,6 +74,8 @@ function Pages() {
     );
   // nobody gets past the questionnaire with required answers missing
   const incomplete = !profile.onboarded || !profile.birthDate || !profile.country || !profile.interests.length;
+  // the logo in the questionnaire leads out to the home page
+  if (incomplete && loc.pathname === "/" && (loc.state as { home?: boolean } | null)?.home) return <Welcome />;
   if (incomplete && !profile.isDemo && !["/onboarding", "/verify", "/reset", "/privacy"].includes(loc.pathname)) return <Navigate to="/onboarding" replace />;
   return (
     // remount on language change so server-localised strings (eligibility, next move) are re-fetched

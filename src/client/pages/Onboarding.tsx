@@ -167,7 +167,7 @@ export function Onboarding() {
       <Orb />
       <Stage extra={step === 3 ? Math.max(0, interests.length - 3) : 0} text={[years != null ? String(years) : "?", g ? String(g) : "?", country || "?", interests.length ? "★".repeat(Math.min(interests.length, 3)) : "?", gender === "female" ? "@f" : gender === "male" ? "@m" : gender ? "@x" : "?", String(wall.filter((o) => o.ok).length)][step]} />
       <header>
-        <b><BrandMark />Student<i>Rise</i></b>
+        <b><Link to="/" state={{ home: true }} className="f-home"><BrandMark />Student<i>Rise</i></Link></b>
         <ol aria-label={`${step + 1} / 6`}>{[0, 1, 2, 3, 4, 5].map((n) => <li key={n} className={n <= step ? "on" : ""} />)}</ol>
         <LangSwitch />
       </header>
@@ -191,7 +191,7 @@ export function Onboarding() {
         )}
         {step === 0 && birth && birthErr && <p role="alert">{birthErr}</p>}
         {step === 0 && young && <label className="f-consent"><input type="checkbox" checked={consent} onChange={() => setConsent(!consent)} /> {w.consent}</label>}
-        {step === 1 && <div className="f-tiles five">{["5", "6", "7", "8", "9", "10", "11", "none"].map((g) => chip(grade === g, g === "none" ? w.no : g, () => setGrade(g), g))}</div>}
+        {step === 1 && <div className="f-tiles five">{["5", "6", "7", "8", "9", "10", "11", "12", "none"].map((g) => chip(grade === g, g === "none" ? w.no : g, () => setGrade(g), g))}</div>}
         {step === 2 && (
           <div className="f-tiles four">
             {["UZ", "KZ", "KG", "TJ", "TM", "TR", "AZ", "RU"].map((c) => chip(country === c, countryName(c, lang), () => setCountry(c), c))}
@@ -223,7 +223,7 @@ export function Onboarding() {
           <button type="submit" className="f-go" disabled={!okStep || busy}>{step < 5 ? x.next : w.go}</button>
         </div>
       </form>
-      <Link className="f-privacy" to="/privacy" target="_blank">{t("x.privacy")}</Link>
+      <Link className="f-privacy" to="/privacy" target="_blank" rel="noreferrer">{t("x.privacy")}</Link>
     </div>
   );
 }

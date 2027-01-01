@@ -159,7 +159,7 @@ export function buildRouter(): Router {
   const VERIFY_TTL = 24 * 60 * 60_000;
   const RESET_TTL = 60 * 60_000;
 
-  r.get("/auth/config", (_req, res) => res.json({ google: googleConfigured(), email: mailConfigured(), production: config.production, contact: process.env.CONTACT_EMAIL?.trim() || null }));
+  r.get("/auth/config", (_req, res) => res.json({ google: googleConfigured(), email: mailConfigured(), production: config.production, contact: process.env.CONTACT_EMAIL?.trim() || "arslonovalisher095@gmail.com" }));
 
   /** Sends the verification mail. Throws an HttpError (never silently succeeds). */
   async function sendVerification(req: Request, row: { id: string; email: string; display_name: string }) {

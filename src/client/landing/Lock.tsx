@@ -3,16 +3,17 @@ import { countryName } from "../../shared/labels";
 import type { LockCheck, OpportunityListItem } from "../../shared/schema";
 import { get, useAsync } from "../lib";
 import { useI18n } from "../i18n";
+import { tashkent } from "../x/tashkent";
 import type { LockScene } from "./lockScene";
 
-const GRADES = [5, 6, 7, 8, 9, 10, 11];
+const GRADES = [5, 6, 7, 8, 9, 10, 11, 12];
 const AGES = [11, 12, 13, 14, 15, 16, 17, 18];
 const COUNTRIES = ["UZ", "KZ", "KG", "TJ", "TM", "AZ", "TR", "IN", "CN", "KR", "GB", "US"];
 
 /** Turn the rings to your grade, age and country; the server answers with the same rules engine the app uses. */
 export function Lock({ records }: { records: OpportunityListItem[] }) {
   const { t, lang, date } = useI18n();
-  const [pos, setPos] = useState([1, 3, 0]); // grade 10, age 16, Uzbekistan
+  const [pos, setPos] = useState([5, 5, 0]); // grade 10, age 16, Uzbekistan
   const [cols, setCols] = useState([{ left: 6, width: 20 }, { left: 30, width: 20 }, { left: 54, width: 40 }]);
   const [flat, setFlat] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -54,6 +55,9 @@ export function Lock({ records }: { records: OpportunityListItem[] }) {
   const lists = [GRADES.map(String), AGES.map(String), COUNTRIES.map((c) => countryName(c, lang))];
   const names = [t("z.lk.grade"), t("z.lk.age"), t("z.lk.country")];
   const d = res.data;
+  // what can be applied to today is counted apart from what has already closed
+  const open = (rows: LockCheck["passList"]) => rows.filter((r) => !r.closed);
+  const shut = d ? [...d.passList, ...d.unclearList, ...d.lockedList].filter((r) => r.closed) : [];
   // who publishes the records: one link per organisation, straight to its official page
   const sources = records.flatMap((r) => (r.opportunity.officialUrl ? [{ id: r.opportunity.id, name: r.opportunity.organization.split(",")[0], url: r.opportunity.officialUrl }] : []));
 
@@ -82,11 +86,11 @@ export function Lock({ records }: { records: OpportunityListItem[] }) {
         ) : d ? (
           <>
             <p className="lk-n">
-              <b>{d.pass}</b> {t("z.lk.pass", { n: d.total })}
+              <b>{open(d.passList).length}</b> {t("z.lk.pass", { n: d.total - shut.length })}
             </p>
             <p className="lk-scope">{t("z.lk.scope", { n: d.total })}</p>
             {Math.abs(AGES[pos[1]]! - GRADES[pos[0]]! - 6) > 2 && <p className="lk-odd">{t("z.lk.odd", { age: AGES[pos[1]]!, grade: GRADES[pos[0]]! })}</p>}
-            {([["z.lk.yes", d.passList], ["z.lk.maybe", d.unclearList], ["z.lk.no", d.lockedList]] as const).map(
+            {([["z.lk.yes", open(d.passList)], ["z.lk.maybe", open(d.unclearList)], ["z.lk.no", open(d.lockedList)], ["avail.closed", shut]] as const).map(
               ([k, rows], n) =>
                 !!rows.length && (
                   <details key={k} className="lk-list" open={n === 0}>
@@ -99,8 +103,8 @@ export function Lock({ records }: { records: OpportunityListItem[] }) {
                           <a href={r.url} target="_blank" rel="noreferrer">
                             {r.name}
                           </a>
-                          <time>{r.closed ? t("avail.closed") : r.deadline ? date(r.deadline.slice(0, 10), { day: "numeric", month: "short", year: "numeric" }) : t("sr.datesOnSite")}</time>
-                          {n > 0 && r.why && <small>{r.why}</small>}
+                          <time>{r.closed ? t("avail.closed") : r.deadline ? (tashkent(r.deadline, lang) ?? date(r.deadline.slice(0, 10), { day: "numeric", month: "short", year: "numeric" })) : t("sr.datesOnSite")}</time>
+                          {(n === 1 || n === 2) && r.why && <small>{r.why}</small>}
                         </li>
                       ))}
                     </ul>

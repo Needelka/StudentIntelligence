@@ -36,9 +36,9 @@
     "source": "https://diamondchallenge.org/",
     "checked": "2026-12-28",
     "when": {
-      "en": "Submit by 14 Jan 2027, 5:00 pm EST; finalists 9 Mar; summit from 29 Apr · Closes 14 Jan 5pm EST, which is 15 Jan 03:00 Tashkent",
-      "ru": "Подача до 14 января 2027, 17:00 EST; финалисты 9 марта; саммит с 29 апреля · Приём до 14 января 17:00 EST, это 15 января 03:00 по Ташкенту",
-      "uz": "Topshirish 2027-yil 14-yanvargacha; finalchilar 9-mart; sammit 29-apreldan · 14-yanvar 17:00 EST, Toshkent bo‘yicha 15-yanvar 03:00"
+      "en": "Submit by 14 Jan 2027, 5:00 pm EST; finalists 9 Mar; summit from 29 Apr",
+      "ru": "Подача до 14 января 2027, 17:00 EST; финалисты 9 марта; саммит с 29 апреля",
+      "uz": "Topshirish 2027-yil 14-yanvargacha; finalchilar 9-mart; sammit 29-apreldan"
     },
     "where": {
       "en": "Online rounds; finals in person in Wilmington, Delaware, USA",
@@ -64,9 +64,9 @@
     "source": "https://technovationchallenge.org/program-timeline",
     "checked": "2026-12-28",
     "when": {
-      "en": "Team registration closes 11 Mar 2027, then project submission. There is a mixed track for boys. Register by 11 Mar 2027, submit by 5 May 2027, 5:00 pm PDT",
-      "ru": "Регистрация команд до 11 марта 2027, потом сдача проекта. Есть смешанный трек для мальчиков. Регистрация до 11 марта 2027, проект до 5 мая 2027, 17:00 PDT",
-      "uz": "Jamoa ro‘yxati 2027-yil 11-martgacha, keyin loyiha topshiriladi. O‘g‘il bolalar uchun aralash yo‘nalish bor. Ro‘yxatdan o‘tish 2027-yil 11-martgacha, loyiha 5-maygacha"
+      "en": "Register by 11 Mar 2027, submit by 5 May 2027, 5:00 pm PDT",
+      "ru": "Регистрация до 11 марта 2027, проект до 5 мая 2027, 17:00 PDT",
+      "uz": "Ro‘yxatdan o‘tish 2027-yil 11-martgacha, loyiha 5-maygacha"
     },
     "where": {
       "en": "Online",

@@ -55,7 +55,7 @@ export function formatDate(lang: Lang, d: Date, opts: Intl.DateTimeFormatOptions
   const year = utc ? d.getUTCFullYear() : d.getFullYear();
   let out = opts.day ? `${day}-${month}` : month;
   if (opts.year) out += ` ${year}`;
-  if (opts.hour) out += `, ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  if (opts.hour) out += `, ${String(utc ? d.getUTCHours() : d.getHours()).padStart(2, "0")}:${String(utc ? d.getUTCMinutes() : d.getMinutes()).padStart(2, "0")}`;
   return out;
 }
 
