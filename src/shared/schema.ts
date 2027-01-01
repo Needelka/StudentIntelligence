@@ -109,6 +109,8 @@ export const opportunitySchema = z.object({
   officialUrl: z.string().url().nullable(),
   /** set when the official link stopped opening: the record is not recommended until someone reviews it */
   linkDown: z.boolean().optional(),
+  /** how many people may enter together, as the organiser publishes it; absent when not read */
+  team: z.object({ min: z.number().int().min(1), max: z.number().int().min(1) }).optional(),
   /** prize as published by the organiser or its platform; absent when not published */
   prize: z.string().max(80).optional(),
   /** when, where and prize as read from the source named here; shown on the event card itself */

@@ -1,4 +1,4 @@
-import { doWhat } from "../x/doWhat";
+import { doWhat, howTo } from "../x/doWhat";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ErrorNote, LoadingBlock, Spinner } from "../components/ui";
@@ -78,8 +78,10 @@ export function Home() {
                   </div>
                   <h2>{i.opportunity.name}</h2>
                   <p className="d-do">{doWhat(i.opportunity, lang)}</p>
+                  <p className="d-how">{howTo(i.opportunity, lang)}</p>
                   <ul className="d-tags">
                     <li>{f.age}</li>
+                    <li>{f.team}</li>
                     <li className={f.online ? "on" : ""}>{f.place}</li>
                     {i.opportunity.prize && <li className="prize">{i.opportunity.prize}</li>}
                   </ul>

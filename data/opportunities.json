@@ -7,6 +7,7 @@
   "opportunities": [
     {
       "id": "yygs-2027",
+      "team": { "min": 1, "max": 1 },
       "name": "Yale Young Global Scholars (YYGS) 2027",
       "organization": "Yale University",
       "category": "summer_school",
@@ -177,6 +178,7 @@
     },
     {
       "id": "diamond-challenge-2027",
+      "team": { "min": 2, "max": 4 },
       "name": "Diamond Challenge 2027",
       "organization": "Horn Entrepreneurship, University of Delaware",
       "category": "competition",
@@ -347,6 +349,7 @@
     },
     {
       "id": "conrad-challenge-2027",
+      "team": { "min": 2, "max": 5 },
       "name": "Conrad Challenge 2026–2027",
       "organization": "Space Center Houston",
       "category": "competition",
@@ -510,6 +513,7 @@
     },
     {
       "id": "technovation-girls-2027",
+      "team": { "min": 1, "max": 5 },
       "name": "Technovation Girls (2026–2027 season)",
       "organization": "Technovation",
       "category": "competition",
@@ -647,6 +651,7 @@
     },
     {
       "id": "flex-uzbekistan",
+      "team": { "min": 1, "max": 1 },
       "name": "Future Leaders Exchange (FLEX) — Uzbekistan",
       "organization": "U.S. Department of State, implemented by American Councils for International Education",
       "category": "exchange",
@@ -822,6 +827,7 @@
     },
     {
       "id": "uwc-uzbekistan",
+      "team": { "min": 1, "max": 1 },
       "name": "UWC IB Diploma scholarships via UWC Uzbekistan",
       "organization": "UWC National Committee of Uzbekistan",
       "category": "scholarship",
@@ -989,6 +995,7 @@
     },
     {
       "id": "nasa-space-apps",
+      "team": { "min": 1, "max": 6 },
       "name": "NASA International Space Apps Challenge",
       "organization": "NASA",
       "category": "hackathon",
@@ -1098,6 +1105,7 @@
     },
     {
       "id": "breakthrough-junior-challenge",
+      "team": { "min": 1, "max": 1 },
       "name": "Breakthrough Junior Challenge",
       "organization": "Breakthrough Prize Foundation",
       "category": "competition",
@@ -1439,6 +1447,7 @@
     },
     {
       "id": "cosmo-hacks-2026",
+      "team": { "min": 1, "max": 4 },
       "name": "Cosmo Hacks 2026",
       "organization": "Cosmo Hacks",
       "category": "hackathon",

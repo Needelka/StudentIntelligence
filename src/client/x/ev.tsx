@@ -17,9 +17,9 @@ export function EvLogo({ item }: { item: OpportunityListItem }) {
 }
 
 export const T = {
-  en: { online: "Online", place: "Place on the official site", age: "Age", any: "Age on the official site", years: "years", days: "days left", pick: "Choose", picked: "In plan", more: "Details" },
-  ru: { online: "Онлайн", place: "Место на сайте", age: "Возраст", any: "Возраст на сайте", years: "лет", days: "дн. осталось", pick: "Выбрать", picked: "В плане", more: "Подробнее" },
-  uz: { online: "Onlayn", place: "Joyi saytda", age: "Yosh", any: "Yosh saytda", years: "yosh", days: "kun qoldi", pick: "Tanlash", picked: "Rejada", more: "Batafsil" },
+  en: { online: "Online", place: "Place on the official site", age: "Age", any: "Age on the official site", years: "years", team: "Team", solo: "Solo", noTeam: "Team: see rules", days: "days left", pick: "Choose", picked: "In plan", more: "Details" },
+  ru: { online: "Онлайн", place: "Место на сайте", age: "Возраст", any: "Возраст на сайте", years: "лет", team: "Команда", solo: "Соло", noTeam: "Команда: в правилах", days: "дн. осталось", pick: "Выбрать", picked: "В плане", more: "Подробнее" },
+  uz: { online: "Onlayn", place: "Joyi saytda", age: "Yosh", any: "Yosh saytda", years: "yosh", team: "Jamoa", solo: "Yakka", noTeam: "Jamoa: qoidada", days: "kun qoldi", pick: "Tanlash", picked: "Rejada", more: "Batafsil" },
 };
 
 /** Only the city and country: no "offline", no street address, no notes after the first sentence. */
@@ -42,6 +42,9 @@ export function useFacts() {
     // an online event is just "Online"; an offline one is just its city and country
     const place = o.format === "online" ? l.online : where ? city(where) : l.place;
     const days = o.cycle.deadline ? Math.ceil((Date.parse(o.cycle.deadline.slice(0, 10)) - Date.now()) / 86_400_000) : -1;
-    return { l, age, place, online: o.format === "online", days: days >= 0 ? days : null };
+    // codeforces rounds are entered alone; otherwise only a size that was actually read
+    const t = o.team ?? (o.id.startsWith("codeforces-") ? { min: 1, max: 1 } : null);
+    const team = !t ? l.noTeam : t.max === 1 ? l.solo : `${l.team} ${t.min}/${t.max}`;
+    return { l, team, age, place, online: o.format === "online", days: days >= 0 ? days : null };
   };
 }

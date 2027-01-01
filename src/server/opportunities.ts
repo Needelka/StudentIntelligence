@@ -107,6 +107,8 @@ export function allOpportunities(): Opportunity[] {
       const note = { en: rule.quote, ru: rule.quote, uz: rule.quote };
       item = { ...item, eligibility: { ...item.eligibility, age: { min: rule.min, max: rule.max, at: null, note } } } as Opportunity;
     }
+    const team = ages[o.id]?.team;
+    if (team && !item.team) item = { ...item, team };
     out.push(o.officialUrl && down.has(o.officialUrl) ? { ...item, linkDown: true } : item);
   }
   return out;

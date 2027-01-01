@@ -4,6 +4,7 @@ import type { ApplicationRecord, OpportunityListItem } from "../../shared/schema
 import { Avail, ErrorNote, Icon, LoadingBlock, Spinner, Stamp, StarButton, Verdict, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
 import { EvLogo, useFacts } from "../x/ev";
+import { howTo } from "../x/doWhat";
 import { ApiError, del, get, post, put, useAsync } from "../lib";
 
 export function OpportunityDetail() {
@@ -91,6 +92,7 @@ export function OpportunityDetail() {
       </div>
       <ul className="d-tags">
         <li>{f.age}</li>
+        <li>{f.team}</li>
         <li className={f.online ? "on" : ""}>{f.place}</li>
         {f.days != null && <li>{f.days} {f.l.days}</li>}
         {o.cost.kind !== "unknown" && <li>{t(`cost.${o.cost.kind}`)}</li>}
@@ -98,6 +100,7 @@ export function OpportunityDetail() {
         {!linkOnly && el.verdict !== "meets_published" && <li><Verdict v={el.verdict} /></li>}
       </ul>
       <p className="d-sum">{L(o.summary)}</p>
+      <p className="st-how">{howTo(o, lang)}</p>
       <div className="d-actions">
         <button type="button" className="d-btn main" disabled={busy === "plan" || closed} onClick={addPlan} title={closed ? t("det.closedPlan") : undefined}>
           {busy === "plan" ? <Spinner /> : f.l.pick}

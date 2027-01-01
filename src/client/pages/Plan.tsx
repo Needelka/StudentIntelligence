@@ -68,7 +68,7 @@ export function Plan() {
           {cur.due && <time>{date(cur.due.slice(0, 10), { day: "numeric", month: "long" })}</time>}
           <div>
             <button type="button" className="pl-ok" disabled={busy} onClick={() => toggle(cur.id, true)}>{l.ok} ✓</button>
-            {it && <a href={it.opportunity.officialUrl} target="_blank" rel="noreferrer">↗ {it.opportunity.name}</a>}
+            {it && <a href={it.opportunity.officialUrl ?? undefined} target="_blank" rel="noreferrer">↗ {it.opportunity.name}</a>}
           </div>
         </section>
       ) : (

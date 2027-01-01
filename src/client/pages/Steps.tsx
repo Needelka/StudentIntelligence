@@ -1,4 +1,4 @@
-import { doWhat } from "../x/doWhat";
+import { doWhat, howTo } from "../x/doWhat";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { ApplicationRecord } from "../../shared/schema";
@@ -6,7 +6,7 @@ import { ErrorNote, LoadingBlock, Spinner, useToast } from "../components/ui";
 import { useI18n } from "../i18n";
 import { ApiError, get, patch, post, useAsync } from "../lib";
 import { useEvents } from "../useEvents";
-import { EvLogo } from "../x/ev";
+import { EvLogo, useFacts } from "../x/ev";
 
 const T = {
   en: { site: "Open site", done: "Done", undo: "Not done yet", all: "You made it", back: "My plan", step: "Step", of: "of", ai: "Plan written by Ustoz", make: "Plan for this event", making: "Ustoz is writing…", first: "Open the site and press Register or Join. Confirm your e-mail. Under 18? Read the age rule with a parent first." },
@@ -23,6 +23,7 @@ export function Steps() {
   const apps = useAsync(() => get<{ applications: ApplicationRecord[] }>("/applications"), []);
   const [picked, setPicked] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
+  const facts = useFacts();
   const failed = apps.error ?? list.error;
   if (failed) return <ErrorNote error={failed} retry={() => (apps.reload(), list.reload())} />;
   const app = apps.data?.applications.find((a) => a.opportunityId === id);
@@ -61,6 +62,12 @@ export function Steps() {
       </div>
       <p className="st-about"><b>{doWhat(item.opportunity, lang)}</b>
         {item.opportunity.prize && <span> · {item.opportunity.prize}</span>}</p>
+      <p className="st-how">{howTo(item.opportunity, lang)}</p>
+      <ul className="d-tags">
+        <li>{facts(item).age}</li>
+        <li>{facts(item).team}</li>
+        <li>{facts(item).place}</li>
+      </ul>
       <div className="st-bar" aria-label={`${now}/${tasks.length}`}>{tasks.map((k) => <i key={k.id} className={k.done ? "on" : ""} />)}</div>
       {now >= tasks.length && <p className="d-win">{t.all}</p>}
       <ol className="st-list">
