@@ -219,3 +219,8 @@
 .d .d-sand{top:24%}
 .d .d-home header{position:relative;z-index:1;padding:14px 32px;border:1px solid var(--line-strong);border-radius:20px;background:rgba(9,9,11,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .d .d-tags li.prize{color:#ffd166}
+
+/* sand follows the real cursor over the whole screen; the card block sits lower */
+.d .d-sand{position:fixed;inset:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+.d .d-home > :not(.d-sand){position:relative;z-index:1}
+.d .d-home{justify-content:flex-start;padding-top:max(56px,13vh)}
