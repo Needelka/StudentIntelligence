@@ -5,8 +5,9 @@ import { useI18n } from "../i18n";
 
 /** Only people and roles the team has confirmed. */
 const MEMBERS = [
-  { name: { en: "Arslonov Alisher", ru: "Арслонов Алишер", uz: "Arslonov Alisher" }, role: "CEO" },
-  { name: { en: "Umar Kuchkarov", ru: "Умар Кучкаров", uz: "Umar Kuchkarov" }, role: "Co-Founder" },
+  { name: { en: "Arslonov Alisher", ru: "Арслонов Алишер", uz: "Arslonov Alisher" }, role: "CEO", photo:"/avatars/Soul.webp" },
+  { name: { en: "Umar Kuchkarov", ru: "Умар Кучкаров", uz: "Umar Kuchkarov" }, role: "Co-Founder", photo:"/avatars/Без названия (5).jpg" },
+  { name: { en: "Bobur Sherzodov", ru: "Бобур Шерзодов", uz: "Bobur Sherzodov" }, role: "CTO", photo: "/avatars/Uolter.webp" },
 ];
 
 const W = {
