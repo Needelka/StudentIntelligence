@@ -250,6 +250,7 @@ export function Welcome() {
       <LandNav />
       <main>
         <section className="hx" id="top">
+          <div className="fog l" aria-hidden /><div className="fog r" aria-hidden />
           <HeroLines target="#tour" />
           <div className="hr">
             <p className="g-pill"><span className="g-av">{["lichess", "devpost", "codeforces", "python", "nasa"].map((id) => <i key={id}><Logo id={id} size={20} /></i>)}</span> <span>{t("hr.pill")}</span></p>
@@ -295,10 +296,6 @@ export function Welcome() {
 
         <Faq />
 
-        <section className="z-wrap fin" id="check">
-          <h2>{t("z.fin.h")}</h2>
-          <Link to="/signup" className="btn z-go btn-lg">{t("z.nav.start")}</Link>
-        </section>
 
         <Partners />
       </main>

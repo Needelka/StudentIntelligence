@@ -50,23 +50,3 @@
 .hx .hr { padding-top: 88px; padding-bottom: 24px; min-height: 0; }
 .hx .hr h1 { max-width: 920px; margin: 0 auto; font-size: clamp(30px, 3.8vw, 52px); line-height: 1.08; }
 .hx .hr-cta { margin-top: 20px; }
-
-/* balls travelling along the hero lines: blue from the left, warm from the right */
-.zl .hr-lines .hr-ball{fill:#5b8cff;stroke:none;filter:drop-shadow(0 0 8px #5b8cff)}
-.zl .hr-lines .hr-ball.gold{fill:#ffc94d;filter:drop-shadow(0 0 8px #ffc94d)}
-/* footer wordmark sinks into fog */
-.zl .ft-word{position:relative;-webkit-mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.12) 95%);mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.12) 95%)}
-.zl .ft-word::after{content:"";position:absolute;inset:45% 0 0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%);pointer-events:none}
-/* FAQ: height, padding and text move together, so nothing snaps at the end */
-.zl .z-faq .z-ans{transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1)}
-.zl .z-faq .z-ans p{min-height:0;margin:0;padding-bottom:0;opacity:0;transition:padding .5s cubic-bezier(.22,1,.36,1),opacity .35s ease}
-.zl .z-faq li.open .z-ans p{padding-bottom:22px;opacity:1}
-.zl .z-faq li button i{transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.zl .z-faq h2{position:static}
-.zl .bt-art{display:block;width:100%;height:auto;background:none;box-shadow:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.zl .bt-art .win{stroke:#3a4060;stroke-width:1.5}
-.zl .bt-art .dot{fill:#3a4060}
-.zl .bt-art .text{stroke:#5a6288;stroke-width:6}
-.zl .bt-art .seal{fill:#0d0f17;stroke:#5b8cff;stroke-width:2}
-.zl .bt-art .tick{stroke:#5b8cff;stroke-width:6}
-@media (prefers-reduced-motion:reduce){.zl .hr-ball{display:none}}
