@@ -1,7 +1,7 @@
 /* yellow accents */
 .flow .f-date input{color:#5579dd;border-bottom-color:#5579dd}.flow .f-date label{color:#ffe39a}
 .flow .f-tiles button[aria-pressed=true],.flow .f-search button[aria-pressed=true]{background:#5579dd;border-color:#5579dd;color:#fff}
-.flow .f-tiles button:hover{color:#5579dd}.flow header ol li.on{background:#5579dd}.flow header b i{color:#5579dd}.flow h1::after{content:"";display:block;width:64px;height:5px;margin-top:10px;border-radius:9px;background:#5579dd}
+.flow .f-tiles button:hover{color:#5579dd}.flow header ol li.on{background:#5579dd}.flow header b i{color:#5579dd}
 /* long labels such as "Maktabda emas" stay inside their tile */
 .flow .f-tiles.five button{min-width:0;padding-inline:6px;font-size:14px;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
 .flow *{scrollbar-width:thin;scrollbar-color:#3f51a0 transparent}

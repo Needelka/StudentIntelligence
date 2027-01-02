@@ -11,7 +11,6 @@ import { useI18n } from "../i18n";
 import { get, post, put } from "../lib";
 import { useProfile, useSession } from "../session";
 import { AttachButton, FileChips, splitFiles, useAttach, type Picked } from "../x/Attach";
-import { Lines } from "../x/Lines";
 
 type Turn = { from: "bot" | "me"; text: string };
 type Ask = { options: string[]; multi: boolean; done: boolean };

@@ -5,7 +5,6 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import { useI18n } from "../i18n";
 import { get, useAsync } from "../lib";
 import { useSession } from "../session";
-import { Sand } from "../x/Sand";
 import { LangSwitch } from "./LangSwitch";
 import { BrandMark } from "./ui";
 
@@ -38,7 +37,6 @@ export function Layout() {
 
   return (
     <div className="d">
-      {pathname === "/" && <Sand />}
       <header className="d-top">
         <Link to="/" className="d-brand"><BrandMark /><span>Student<i>Rise</i></span></Link>
         <nav className="d-nav" aria-label={t("x.aria.main")}>
