@@ -12,6 +12,7 @@ import { HeroLines } from "../x/HeroLines";
 import { useLine, useSeen } from "../landing/hooks";
 import { Lock } from "../landing/Lock";
 import { Demo } from "../landing/Demo";
+import { SiteFooter } from "../components/SiteFooter";
 
 const NODES: [number, number][] = [
   [20, 90],
@@ -457,7 +458,6 @@ export function Welcome() {
           <h2>{t("z.fin.h")}</h2>
           <p className="fin-sub">{t("z.fin.sub")}</p>
           <Lock />
-          <p className="fin-after">{t("z.fin.after")}</p>
           <Link to="/signup" className="btn z-go btn-lg">
             {t("z.cta")}
           </Link>
@@ -466,37 +466,7 @@ export function Welcome() {
         <Partners />
       </main>
 
-      <footer className="z-foot ft">
-        <nav className="ft-cols" aria-label={t("x.aria.foot")}>
-          <div>
-            <b>{{ en: "Product", ru: "Продукт", uz: "Mahsulot" }[lang]}</b>
-            {([["how", "z.nav.how"], ["features", "z.nav.feat"], ["faq", "z.nav.faq"]] as const).map(([id, key]) => (
-              <a key={id} href={"#" + id} onClick={(e) => (e.preventDefault(), goTo(id))}>
-                {t(key)}
-              </a>
-            ))}
-            <a href="#check" onClick={(e) => (e.preventDefault(), goTo("check"))}>
-              {t("z.fin.h")}
-            </a>
-          </div>
-          <div>
-            <b>{{ en: "Account", ru: "Аккаунт", uz: "Akkaunt" }[lang]}</b>
-            <Link to="/signin">{t("z.nav.login")}</Link>
-            <Link to="/signup">{t("z.nav.start")}</Link>
-          </div>
-          <div>
-            <b>{{ en: "Documents", ru: "Документы", uz: "Hujjatlar" }[lang]}</b>
-            <Link to="/privacy">{t("x.privacy")}</Link>
-          </div>
-        </nav>
-        <p className="ft-copy">
-          {t("z.foot.copy")} · {{ en: "Made in Uzbekistan", ru: "Сделано в Узбекистане", uz: "O‘zbekistonda yaratilgan" }[lang]}
-        </p>
-        <p className="ft-word" aria-hidden>
-          {t("z.foot.s")}
-          <span>{t("z.foot.i")}</span>
-        </p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

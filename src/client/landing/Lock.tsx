@@ -1,18 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { countryName } from "../../shared/labels";
-import type { LockCheck } from "../../shared/schema";
-import { get, useAsync } from "../lib";
 import { useI18n } from "../i18n";
-import { tashkent } from "../x/tashkent";
 import type { LockScene } from "./lockScene";
 
 const GRADES = [5, 6, 7, 8, 9, 10, 11, 12];
 const AGES = [11, 12, 13, 14, 15, 16, 17, 18];
 const COUNTRIES = ["UZ", "KZ", "KG", "TJ", "TM", "AZ", "TR", "IN", "CN", "KR", "GB", "US"];
 
-/** Turn the rings to your grade, age and country; the server answers with the same rules engine the app uses. */
+/** Rings for grade, age and country. The matching programmes are shown inside an account. */
 export function Lock() {
-  const { t, lang, date } = useI18n();
+  const { t, lang } = useI18n();
   const [pos, setPos] = useState([5, 5, 0]); // grade 10, age 16, Uzbekistan
   const [cols, setCols] = useState([{ left: 6, width: 20 }, { left: 30, width: 20 }, { left: 54, width: 40 }]);
   const [flat, setFlat] = useState(false);
@@ -20,8 +17,6 @@ export function Lock() {
   const scene = useRef<LockScene | null>(null);
   const posRef = useRef(pos);
   posRef.current = pos;
-  const q = `grade=${GRADES[pos[0]]}&age=${AGES[pos[1]]}&country=${COUNTRIES[pos[2]]}`;
-  const res = useAsync(() => get<LockCheck>(`/check?${q}`), [q]);
 
   useEffect(() => {
     let dead = false;
@@ -54,10 +49,6 @@ export function Lock() {
 
   const lists = [GRADES.map(String), AGES.map(String), COUNTRIES.map((c) => countryName(c, lang))];
   const names = [t("z.lk.grade"), t("z.lk.age"), t("z.lk.country")];
-  const d = res.data;
-  // what can be applied to today is counted apart from what has already closed
-  const open = (rows: LockCheck["passList"]) => rows.filter((r) => !r.closed);
-  const shut = d ? [...d.passList, ...d.unclearList, ...d.lockedList].filter((r) => r.closed) : [];
 
   return (
     <div className="lk">
@@ -75,44 +66,6 @@ export function Lock() {
             </select>
           </label>
         ))}
-      </div>
-      <div className={"lk-out" + (res.loading ? " busy" : "")} aria-live="polite">
-        {res.error ? (
-          <button className="lk-retry" onClick={res.reload}>
-            {t("z.lk.err")}
-          </button>
-        ) : d ? (
-          <>
-            <p className="lk-n">
-              <b>{open(d.passList).length}</b> {t("z.lk.pass", { n: d.total - shut.length })}
-            </p>
-            <p className="lk-scope">{t("z.lk.scope", { n: d.total })}</p>
-            {Math.abs(AGES[pos[1]]! - GRADES[pos[0]]! - 6) > 2 && <p className="lk-odd">{t("z.lk.odd", { age: AGES[pos[1]]!, grade: GRADES[pos[0]]! })}</p>}
-            {([["z.lk.yes", open(d.passList)], ["z.lk.maybe", open(d.unclearList)], ["z.lk.no", open(d.lockedList)], ["avail.closed", shut]] as const).map(
-              ([k, rows], n) =>
-                !!rows.length && (
-                  <details key={k} className="lk-list" open={n === 0}>
-                    <summary>
-                      {t(k)} <em>{rows.length}</em>
-                    </summary>
-                    <ul>
-                      {rows.map((r) => (
-                        <li key={r.id}>
-                          <a href={r.url} target="_blank" rel="noreferrer">
-                            {r.name}
-                          </a>
-                          <time>{r.closed ? t("avail.closed") : r.deadline ? (tashkent(r.deadline, lang) ?? date(r.deadline.slice(0, 10), { day: "numeric", month: "short", year: "numeric" })) : t("sr.datesOnSite")}</time>
-                          {(n === 1 || n === 2) && r.why && <small>{r.why}</small>}
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                ),
-            )}
-          </>
-        ) : (
-          <p className="lk-more">{t("z.lk.wait")}</p>
-        )}
       </div>
     </div>
   );

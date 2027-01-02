@@ -30,7 +30,7 @@ async function mountFrontend() {
     }
     app.use(express.static(dist, { index: false, redirect: false, maxAge: "1h" }));
     // unknown addresses still get the app (it draws the "not found" page), with an honest status code
-    const PAGE = /^(\/(signin|signup|forgot|reset|verify|3d|privacy|onboarding|ustoz|advice|advisor|growth|plan|compare|profile|roadmap)|\/opportunities(\/[a-z0-9-]+)?)?\/?$/;
+    const PAGE = /^(\/(signin|signup|forgot|reset|verify|3d|privacy|team|onboarding|ustoz|advice|advisor|growth|plan|compare|profile|roadmap)|\/opportunities(\/[a-z0-9-]+)?)?\/?$/;
     const code = (rest: string) => (PAGE.test(rest) ? 200 : 404);
     app.get(/^\/(en|ru|uz)(\/.*)?$/, (req, res) => res.status(code(req.path.slice(3))).sendFile(path.join(dist, req.path.split("/")[1], "index.html")));
     app.get(/^(?!\/api\/).*/, (req, res) => res.status(code(req.path)).sendFile(path.join(dist, "index.html")));

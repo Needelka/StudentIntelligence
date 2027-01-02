@@ -82,6 +82,7 @@ export function LandNav({ links = true }: { links?: boolean }) {
                 {t(k)}
               </a>
             ))}
+            <Link to="/team">{t("z.nav.team")}</Link>
           </nav>
         )}
         <div className="sn-act">
@@ -108,6 +109,9 @@ export function LandNav({ links = true }: { links?: boolean }) {
                 {t(k)}
               </a>
             ))}
+            <Link to="/team" onClick={() => setOpen(false)}>
+              {t("z.nav.team")}
+            </Link>
             <Link to="/signin" onClick={() => setOpen(false)}>
               {t("z.nav.login")}
             </Link>

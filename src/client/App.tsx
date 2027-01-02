@@ -22,11 +22,12 @@ import { Welcome } from "./pages/Welcome";
 import { Landing } from "./pages/Landing";
 import { Auth } from "./pages/Auth";
 import { Privacy } from "./x/Privacy";
+import { Team } from "./x/Team";
 import { NotFound } from "./x/NotFound";
 
 const TITLES: Record<string, string> = {
   "": "", signin: "au.17", signup: "au.18", forgot: "au.19", reset: "au.20", verify: "au.21", "3d": "",
-  privacy: "x.privacy", onboarding: "x.t.onb", ustoz: "x.t.ustoz", advice: "u.advice", advisor: "u.chat",
+  privacy: "x.privacy", team: "z.nav.team", onboarding: "x.t.onb", ustoz: "x.t.ustoz", advice: "u.advice", advisor: "u.chat",
   opportunities: "sr.allTab", growth: "db.grow", plan: "sr.mine", profile: "x.t.profile", roadmap: "sr.mine", compare: "cmp.h",
 };
 
@@ -68,6 +69,7 @@ function Pages() {
         {/* the 3D version is kept, so it can be brought back */}
         <Route path="/3d" element={<Landing />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/team" element={<Team />} />
         <Route index element={<Welcome />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
@@ -76,7 +78,7 @@ function Pages() {
   const incomplete = !profile.onboarded || !profile.birthDate || !profile.country || !profile.interests.length;
   // the logo in the questionnaire leads out to the home page
   if (incomplete && loc.pathname === "/" && (loc.state as { home?: boolean } | null)?.home) return <Welcome />;
-  if (incomplete && !profile.isDemo && !["/onboarding", "/verify", "/reset", "/privacy"].includes(loc.pathname)) return <Navigate to="/onboarding" replace />;
+  if (incomplete && !profile.isDemo && !["/onboarding", "/verify", "/reset", "/privacy", "/team"].includes(loc.pathname)) return <Navigate to="/onboarding" replace />;
   return (
     // remount on language change so server-localised strings (eligibility, next move) are re-fetched
     <Routes key={lang}>
@@ -85,6 +87,7 @@ function Pages() {
       <Route path="/verify" element={<Auth mode="verify" />} />
       <Route path="/reset" element={<Auth mode="reset" />} />
       <Route path="/privacy" element={<Privacy />} />
+      <Route path="/team" element={<Team />} />
       <Route path="/signin" element={<Navigate to="/" replace />} />
       <Route path="/signup" element={<Navigate to="/" replace />} />
       <Route path="*" element={<NotFound />} />
