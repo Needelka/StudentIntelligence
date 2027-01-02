@@ -29,8 +29,8 @@ export function HeroLines({ target }: { target: string }) {
           <g key={mirror} transform={mirror}>
             {lines.map((from, n) => {
               const x = box.left + 110 - n * 28;
-              const d = `M0 ${y}C${x * 0.55} ${y + box.top * 0.2} ${x} ${y + box.top * 0.36} ${x} ${box.top}`;
               const y = box.top * from;
+              const d = `M0 ${y}C${x * 0.55} ${y + box.top * 0.2} ${x} ${y + box.top * 0.36} ${x} ${box.top}`;
               return (
                 <g key={from}>
                   <path d={d} />
