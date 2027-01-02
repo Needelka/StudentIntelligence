@@ -29,10 +29,17 @@ export function HeroLines({ target }: { target: string }) {
           <g key={mirror} transform={mirror}>
             {lines.map((from, n) => {
               const x = box.left + 110 - n * 28;
+              const d = `M0 ${y}C${x * 0.55} ${y + box.top * 0.2} ${x} ${y + box.top * 0.36} ${x} ${box.top}`;
               const y = box.top * from;
               return (
                 <g key={from}>
-                  <path d={`M0 ${y}C${x * 0.55} ${y + box.top * 0.2} ${x} ${y + box.top * 0.36} ${x} ${box.top}`} />
+                  <path d={d} />
+                  {n === 0 && (
+                    <circle r="7" className={mirror ? "hr-ball gold" : "hr-ball"}>
+                      <animateMotion path={d} dur="4.5s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.45 0 0.55 1" />
+                      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="4.5s" repeatCount="indefinite" />
+                    </circle>
+                  )}
                 </g>
               );
             })}

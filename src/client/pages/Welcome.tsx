@@ -10,7 +10,6 @@ import { useSession } from "../session";
 import { Logo } from "../x/brand";
 import { HeroLines } from "../x/HeroLines";
 import { useLine, useSeen } from "../landing/hooks";
-import { Lock } from "../landing/Lock";
 import { Bento } from "../landing/Bento";
 import { Demo } from "../landing/Demo";
 import { SiteFooter } from "../components/SiteFooter";
@@ -298,8 +297,7 @@ export function Welcome() {
 
         <section className="z-wrap fin" id="check">
           <h2>{t("z.fin.h")}</h2>
-          <p className="fin-sub">{t("z.fin.sub")}</p>
-          <Lock />
+          <Link to="/signup" className="btn z-go btn-lg">{t("z.nav.start")}</Link>
         </section>
 
         <Partners />

@@ -55,57 +55,27 @@ export function Bento() {
           <p>{w.lead}</p>
         </div>
         <div className="bt-grid">
-          <article className="bt-c navy wide">
-            <h3>{w.m}</h3>
-            <p>{w.mp}</p>
-            <ul className="bt-ui">
-              {wait}
-              {rows.map(({ opportunity: o }) => (
-                <li key={o.id}>
-                  <i>{o.name[0]}</i>
-                  <span>{o.name.replace(/ \(.*\)/, "")}</span>
-                  <em>{o.cycle.deadline ? (tashkent(o.cycle.deadline, lang) ?? date(o.cycle.deadline.slice(0, 10), { day: "numeric", month: "long" })) : t("sr.datesOnSite")}</em>
-                </li>
-              ))}
-            </ul>
-          </article>
+          
           <article className="bt-c">
             <h3>{w.r}</h3>
             <p>{w.rp}</p>
             <dl className="bt-ui">
-              <dt>{one?.name ?? "…"}</dt>
-              {age?.min && age.max && (
-                <div>
-                  <span>{w.age}</span>
-                  <em>{age.min}–{age.max}</em>
-                </div>
-              )}
-              {team && (
-                <div>
-                  <span>{w.team}</span>
-                  <em>{team.min}–{team.max}</em>
-                </div>
-              )}
-              {one?.format === "online" && (
-                <div>
-                  <span>{w.format}</span>
-                  <em>{w.online}</em>
-                </div>
-              )}
+              <dt>{w.r}</dt>
+              <div><span>{w.age}</span><em>✓</em></div>
+              <div><span>{w.team}</span><em>✓</em></div>
+              <div><span>{w.format}</span><em>✓</em></div>
             </dl>
           </article>
           <article className="bt-c">
             <h3>{w.s}</h3>
             <p>{w.sp}</p>
-            {one && (
-              <a className="bt-ui bt-src" href={one.sources[0]!.url} target="_blank" rel="noreferrer">
-                <i>{one.name[0]}</i>
-                <span>{host}</span>
-                <small>
-                  {w.checked} {date(one.verification.lastVerified, { day: "numeric", month: "long", year: "numeric" })}
-                </small>
-              </a>
-            )}
+            <svg className="bt-ui bt-art" viewBox="0 0 320 150" aria-hidden>
+              <rect x="20" y="14" width="210" height="122" rx="14" className="win" />
+              <circle cx="40" cy="32" r="4" className="dot" /><circle cx="54" cy="32" r="4" className="dot" />
+              <path d="M40 62h130M40 84h160M40 106h96" className="text" />
+              <circle cx="236" cy="104" r="34" className="seal" />
+              <path d="M221 104l11 11 20-22" className="tick" />
+            </svg>
           </article>
           <article className="bt-c navy">
             <h3>{w.u}</h3>
