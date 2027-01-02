@@ -6,6 +6,7 @@ import { LangSwitch } from "./LangSwitch";
 
 const STOPS = [
   ["how", "z.nav.how"],
+  ["features", "z.nav.feat"],
   ["faq", "z.nav.faq"],
 ] as const;
 

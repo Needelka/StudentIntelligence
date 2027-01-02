@@ -246,38 +246,3 @@ html body .zl .rl li[data-d="2"] { opacity: .65; }
 .zl a.bt-src > i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #e9eefc; color: #3a56b4; font-style: normal; font-weight: 700; }
 @media (max-width: 520px) { html body .zl ul.bt-ui li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 2px 12px; } .bt-ui li > i { grid-row: span 2; } .zl .bt-ui li em { text-align: left; } }
 html body .au h1 span, html body .au h2 span { font-weight: 800 !important; }
-
-/* how it works */
-html body .zl .hw h2 { margin: 0 0 48px; text-align: left; font-size: clamp(32px, 4vw, 50px); color: #fff; }
-.hw-in { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: center; }
-.zl .hw ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
-.zl .hw li { counter-increment: s; position: relative; padding: 28px 0 28px 64px; border-top: 1px solid rgba(255, 255, 255, .1); }
-.zl .hw li::before { content: counter(s); position: absolute; left: 0; top: 26px; font-size: 28px; font-weight: 800; color: #5579dd; }
-html body .zl .hw h3 { margin: 0 0 8px; font-size: 22px; color: #fff; }
-.zl .hw p { margin: 0; color: #9a9fb2; line-height: 1.65; }
-.hw figure { margin: 0; border: 1px solid rgba(255, 255, 255, .12); border-radius: 20px; overflow: hidden; background: #0a0b0e; box-shadow: 0 40px 80px -40px rgba(85, 121, 221, .35); }
-.hw img { display: block; width: 100%; height: auto; }
-@media (max-width: 860px) { .hw-in { grid-template-columns: 1fr; gap: 32px; } }
-/* two soft lights beside the window: blue on the left, warm on the right */
-.hx-orbs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.hx-orbs i { position: absolute; top: 160px; width: 620px; height: 620px; border-radius: 50%; will-change: transform, opacity; animation: orb 9s ease-in-out infinite alternate; }
-.hx-orbs i:first-child { left: -330px; background: radial-gradient(closest-side, rgba(85, 121, 221, .6), rgba(85, 121, 221, .2) 55%, transparent); }
-.hx-orbs i:last-child { right: -330px; background: radial-gradient(closest-side, rgba(255, 201, 92, .42), rgba(255, 201, 92, .13) 55%, transparent); animation-delay: -4.5s; }
-@keyframes orb { from { transform: translate3d(0, -40px, 0) scale(.92); opacity: .7; } to { transform: translate3d(0, 120px, 0) scale(1.08); opacity: 1; } }
-@media (max-width: 700px) { .hx-orbs i { width: 360px; height: 360px; } .hx-orbs i:first-child { left: -220px; } .hx-orbs i:last-child { right: -220px; } }
-/* the name at the foot sinks into fog */
-html body .zl .ft-word { position: relative; isolation: isolate; -webkit-mask-image: linear-gradient(#000 30%, rgba(0, 0, 0, .55) 65%, transparent 100%); mask-image: linear-gradient(#000 30%, rgba(0, 0, 0, .55) 65%, transparent 100%); }
-html body .zl .ft-word::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); -webkit-mask-image: linear-gradient(transparent, #000 70%); mask-image: linear-gradient(transparent, #000 70%); pointer-events: none; }
-html body .zl .ft-word::before { content: ""; position: absolute; z-index: -1; inset: 30% 6% 0; background: radial-gradient(50% 60% at 50% 60%, rgba(85, 121, 221, .35), transparent 75%); filter: blur(28px); }
-/* answers open and close in one movement: the padding sits inside the part that collapses */
-html body .zl .z-faq .z-ans { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s cubic-bezier(.33, 1, .68, 1), opacity .35s ease; }
-html body .zl .z-faq .z-ans > div { min-height: 0; overflow: hidden; }
-html body .zl .z-faq li.open .z-ans { grid-template-rows: 1fr; opacity: 1; }
-html body .zl .z-faq .z-ans p, html body .zl .z-faq li.open .z-ans p { margin: 0; padding: 0 4px 24px; }
-html body .zl .z-faq li button i { transition: transform .45s cubic-bezier(.33, 1, .68, 1); }
-@media (prefers-reduced-motion: reduce) { .hx-orbs i { animation: none; } html body .zl .z-faq .z-ans { transition: none; } }
-/* questionnaire: digits fit their boxes, labels stay quiet */
-html body .flow h1 { font-size: clamp(30px, 3.4vw, 44px); white-space: normal; }
-html body .flow .f-date input { width: 100%; min-width: 0; height: 76px; font-size: 32px; line-height: 1; padding: 0; text-align: center; }
-html body .flow .f-date label span { color: #8e93a4; font-size: 13px; }
-html body .flow .f-date { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 12px; }

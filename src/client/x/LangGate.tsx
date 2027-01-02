@@ -1,6 +1,8 @@
 import { useI18n, LANGS } from "../i18n";
 import type { Lang } from "../../shared/schema";
 import { BrandMark } from "../components/ui";
+import { Lines } from "./Lines";
+import { Orb } from "./Orb";
 
 export const ASKED = "sr.langAsked";
 const CHOICE: Record<Lang, [name: string, sub: string]> = {
@@ -23,6 +25,8 @@ export function LangGate({ onDone }: { onDone: () => void }) {
   };
   return (
     <main className="shell dz x x-gate">
+      <Lines />
+      <Orb />
       <span className="x-gate-logo">
         <BrandMark />
       </span>

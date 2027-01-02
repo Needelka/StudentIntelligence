@@ -38,6 +38,7 @@ export function SiteFooter() {
           <div>
             <b>{w.product}</b>
             <a href="#how" onClick={to("how")}>{t("z.nav.how")}</a>
+            <a href="#features" onClick={to("features")}>{t("z.nav.feat")}</a>
             <a href="#faq" onClick={to("faq")}>{t("z.nav.faq")}</a>
           </div>
           <div>
