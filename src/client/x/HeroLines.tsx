@@ -25,7 +25,7 @@ export function HeroLines({ target }: { target: string }) {
   return (
     <svg ref={svg} className="hr-lines" width={box?.w ?? 0} height={(box?.top ?? 0) + 8} aria-hidden>
       {box &&
-        ["", `translate(${box.w} 0) scale(-1 1)`].map((mirror, side) => (
+        ["", `translate(${box.w} 0) scale(-1 1)`].map((mirror) => (
           <g key={mirror} transform={mirror}>
             {lines.map((from, n) => {
               const x = box.left + 110 - n * 28;
@@ -33,11 +33,6 @@ export function HeroLines({ target }: { target: string }) {
               return (
                 <g key={from}>
                   <path d={`M0 ${y}C${x * 0.55} ${y + box.top * 0.2} ${x} ${y + box.top * 0.36} ${x} ${box.top}`} />
-                  {n % 2 === 0 && (
-                    <circle r="6" className={side ? "ball warm" : "ball"}>
-                      <animateMotion dur={`${5 + n}s`} begin={`${n * 0.9 + side * 0.4}s`} repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.4 0 0.6 1" path={`M0 ${y}C${x * 0.55} ${y + box.top * 0.2} ${x} ${y + box.top * 0.36} ${x} ${box.top}`} />
-                    </circle>
-                  )}
                 </g>
               );
             })}

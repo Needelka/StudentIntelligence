@@ -1,7 +1,6 @@
 /* fog: two large soft circles, blue on the left and warm on the right */
-.zl .hx{position:relative;overflow:hidden}.fog{position:absolute;top:80px;width:760px;height:760px;border-radius:50%;pointer-events:none;animation:fog 12s ease-in-out infinite alternate}
-.fog.l{left:-380px;background:radial-gradient(closest-side,#3f63e066,#3f63e000)}.fog.r{right:-380px;background:radial-gradient(closest-side,#ffd35a40,#ffd35a00);animation-delay:-6s}@keyframes fog{to{translate:0 50px;scale:1.08}}
-.hr-lines .ball{fill:#7e9bff;stroke:#7e9bff55;stroke-width:8}.hr-lines .ball.warm{fill:#ffd35a;stroke:#ffd35a55}
+.zl .hx{position:relative;overflow:hidden}.fog{position:absolute;top:-220px;width:760px;height:760px;border-radius:50%;pointer-events:none;animation:fog 12s ease-in-out infinite alternate}
+.fog.l{left:-380px;background:radial-gradient(closest-side,#3f63e066,#3f63e000)}.fog.r{right:-380px;background:radial-gradient(closest-side,#ffd35a40,#ffd35a00);animation-delay:-6s}@keyframes fog{to{scale:1.06}}
 /* three steps */
 .s3 h2{text-align:center}.s3 h2 b{color:#7e9bff}.s3 .z-wrap>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
 .s3 article{padding:28px 24px;border:1px solid #1e2440;border-radius:22px;text-align:center;transition:translate .45s cubic-bezier(.22,1,.36,1),border-color .45s}.s3 article:hover{translate:0 -6px;border-color:#5b6cff}
@@ -17,6 +16,6 @@ footer.z-foot.rf{position:relative;overflow:hidden;margin:40px 12px 12px;padding
 .rf-word{margin:56px 0 8px;white-space:nowrap;font:800 clamp(52px,15.5vw,290px)/1.05 "Plus Jakarta Sans Variable",sans-serif;letter-spacing:-.05em;color:transparent;background:linear-gradient(#fff 20%,#ffffff14 98%);-webkit-background-clip:text;background-clip:text}
 .rf-word span{background:linear-gradient(#7e9bff 20%,#5b6cff1f 98%);-webkit-background-clip:text;background-clip:text}.rf small{color:#7d84a0}
 @media(max-width:800px){.s3 .z-wrap>div{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.fog{animation:none}.hr-lines .ball{display:none}}
+@media(prefers-reduced-motion:reduce){.fog{animation:none}}
 html body footer.rf p.rf-word{width:auto;max-width:100%;margin:56px 0 8px;padding:0;font:800 clamp(48px,13vw,240px)/1.08 "Plus Jakarta Sans Variable",sans-serif!important;letter-spacing:-.045em!important;text-align:center;background:linear-gradient(#fff 25%,#ffffff12 95%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;opacity:1}
 html body footer.rf p.rf-word span{font:inherit;background:linear-gradient(#7e9bff 25%,#5b6cff1a 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
