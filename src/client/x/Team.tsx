@@ -3,13 +3,16 @@ import { LandNav } from "../components/LandNav";
 import { SiteFooter } from "../components/SiteFooter";
 import { useI18n } from "../i18n";
 
-/** Only people and roles the team has confirmed. First names only: members are school students. */
-const MEMBERS = [{ name: { en: "Alisher", ru: "Алишер", uz: "Alisher" }, role: { en: "Team lead", ru: "Тимлид", uz: "Jamoa sardori" } }];
+/** Only people and roles the team has confirmed. */
+const MEMBERS = [
+  { name: { en: "Arslonov Alisher", ru: "Арслонов Алишер", uz: "Arslonov Alisher" }, role: "CEO" },
+  { name: { en: "Umar Kuchkarov", ru: "Умар Кучкаров", uz: "Umar Kuchkarov" }, role: "Co-Founder" },
+];
 
 const W = {
-  en: { h: "Team", sub: "Five of us, from Uzbekistan, building StudentRise." },
-  ru: { h: "Команда", sub: "Нас пятеро из Узбекистана, мы делаем StudentRise." },
-  uz: { h: "Jamoa", sub: "O‘zbekistondan besh kishimiz va StudentRise’ni yaratyapmiz." },
+  en: { h: "Team", sub: "We are building StudentRise in Uzbekistan." },
+  ru: { h: "Команда", sub: "Мы делаем StudentRise в Узбекистане." },
+  uz: { h: "Jamoa", sub: "StudentRise’ni O‘zbekistonda yaratyapmiz." },
 };
 
 export function Team() {
@@ -24,9 +27,9 @@ export function Team() {
         <ul>
           {MEMBERS.map((m) => (
             <li key={m.name.en}>
-              <span aria-hidden>{m.name[lang][0]}</span>
+              <span aria-hidden>{m.name[lang].split(" ").map((p) => p[0]).join("")}</span>
               <b>{m.name[lang]}</b>
-              <small>{m.role[lang]}</small>
+              <small>{m.role}</small>
             </li>
           ))}
         </ul>

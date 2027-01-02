@@ -10,7 +10,7 @@ const W = {
 const ART = [
   <><circle cx="100" cy="46" r="24" /><path d="M58 112c4-30 22-40 42-40s38 10 42 40" /></>,
   <><rect x="58" y="14" width="84" height="100" rx="10" /><path d="M72 42l8 8 14-15M104 44h24M72 70l8 8 14-15M104 72h24M72 98h56" /></>,
-  <><path d="M30 110h40V82h40V54h40V26h20" /><circle className="sun" cx="170" cy="26" r="9" /></>,
+  <><rect x="50" y="22" width="100" height="94" rx="12" /><path d="M50 50h100M76 12v20M124 12v20M67 72l6 6 11-12M99 74h2M129 74h2M69 96h2M99 96h2" /><rect className="day" x="118" y="86" width="22" height="20" rx="6" /></>,
 ];
 
 export function Bento() {

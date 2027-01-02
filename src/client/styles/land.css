@@ -4,7 +4,7 @@
 /* three steps */
 .s3 h2{text-align:center}.s3 h2 b{color:#7e9bff}.s3 .z-wrap>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
 .s3 article{padding:28px 24px;border:1px solid #1e2440;border-radius:22px;text-align:center;transition:translate .45s cubic-bezier(.22,1,.36,1),border-color .45s}.s3 article:hover{translate:0 -6px;border-color:#5b6cff}
-.s3 svg{width:100%;height:128px;fill:none;stroke:#7e9bff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.s3 svg .sun{fill:#ffd35a;stroke:none}.s3 h3{margin:18px 0 6px;color:#fff}.s3 p{margin:0;color:#9aa0b8}
+.s3 svg{width:100%;height:128px;fill:none;stroke:#7e9bff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.s3 svg .day{fill:#7e9bff}.s3 h3{margin:18px 0 6px;color:#fff}.s3 p{margin:0;color:#9aa0b8}
 /* FAQ opens in one continuous motion: height, padding and text move together */
 html body .z-faq .z-ans{transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1)}
 html body .z-faq .z-ans p{min-height:0;padding-block:0;opacity:0;transition:padding .55s cubic-bezier(.22,1,.36,1),opacity .35s ease}
@@ -19,3 +19,13 @@ footer.z-foot.rf{position:relative;overflow:hidden;margin:40px 12px 12px;padding
 @media(prefers-reduced-motion:reduce){.fog{animation:none}}
 html body footer.rf p.rf-word{width:auto;max-width:100%;margin:56px 0 8px;padding:0;font:800 clamp(48px,13vw,240px)/1.08 "Plus Jakarta Sans Variable",sans-serif!important;letter-spacing:-.045em!important;text-align:center;background:linear-gradient(#fff 25%,#ffffff12 95%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;opacity:1}
 html body footer.rf p.rf-word span{font:inherit;background:linear-gradient(#7e9bff 25%,#5b6cff1a 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* the two lights sit in the corners, at half strength */
+.zl .hx>.fog{top:-380px;opacity:.5}
+/* the three product frames: page black, their lines stay */
+html body .zl .rh .rh-board{background:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px) 0 0/18px 18px,#000}
+html body .zl .rh .rh-card{background:#000;box-shadow:none;border-color:rgba(255,255,255,.16)}
+@media(max-width:800px){.zl .hx>.fog{width:520px;height:520px;top:-260px}.zl .hx>.fog.l{left:-260px}.zl .hx>.fog.r{right:-260px}}
+
+/* team page has no section links: keep the account buttons on the right */
+html body .zl.tm .sn-in{display:flex;align-items:center}html body .zl.tm .sn-in>.sn-brand+*{margin-left:auto}
