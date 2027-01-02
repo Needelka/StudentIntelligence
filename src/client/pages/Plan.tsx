@@ -59,7 +59,7 @@ export function Plan() {
           );
         })}
       </nav>
-      <div className="pl-ring" style={{ background: `conic-gradient(#ffd166 ${share * 360}deg, rgba(255,255,255,.08) 0)` }}>
+      <div className="pl-ring" style={{ background: `conic-gradient(#4566d6 ${share * 360}deg, rgba(255,255,255,.08) 0)` }}>
         <b>{done.length}<small>/{app.tasks.length}</small></b>
       </div>
       {cur ? (

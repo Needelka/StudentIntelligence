@@ -79,7 +79,7 @@ export function createScene(canvas: HTMLCanvasElement, pins: Pin[], calm: boolea
   key.position.set(4, 8, 6);
   const rim = new THREE.DirectionalLight("#4d76ff", 3.2);
   rim.position.set(-7, 1, -5);
-  const core = new THREE.PointLight("#6f97ff", 0, 16, 1.6);
+  const core = new THREE.PointLight("#4566d6", 0, 16, 1.6);
   scene.add(key, rim, core);
 
   const rand = random(20261227);
@@ -116,7 +116,7 @@ export function createScene(canvas: HTMLCanvasElement, pins: Pin[], calm: boolea
 
   const dust = new THREE.BufferGeometry();
   dust.setAttribute("position", new THREE.Float32BufferAttribute(Array.from({ length: (small ? 250 : 700) * 3 }, () => (rand() - 0.5) * 30), 3));
-  const specks = new THREE.Points(dust, new THREE.PointsMaterial({ color: "#8fb0ff", size: 0.035, transparent: true, opacity: 0.65 }));
+  const specks = new THREE.Points(dust, new THREE.PointsMaterial({ color: "#4566d6", size: 0.035, transparent: true, opacity: 0.65 }));
   scene.add(specks);
 
   let target = 0;

@@ -33,7 +33,6 @@ export function HeroLines({ target }: { target: string }) {
               return (
                 <g key={from}>
                   <path d={`M0 ${y}C${x * 0.55} ${y + box.top * 0.2} ${x} ${y + box.top * 0.36} ${x} ${box.top}`} />
-                  <circle cx={x} cy={box.top} r="3.5" />
                 </g>
               );
             })}

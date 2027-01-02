@@ -22,54 +22,6 @@ const NODES: [number, number][] = [
   [980, 30],
 ];
 
-/** Big tagline: every word goes from muted to full colour as it crosses a trigger line while scrolling. */
-function Tagline() {
-  const { t } = useI18n();
-  const ref = useRef<HTMLElement>(null);
-  const words = useMemo(() => [...t("z.tag.1").split(" "), "|", ...t("z.tag.2").split(" ")], [t]);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const spans = Array.from(el.querySelectorAll<HTMLElement>("[data-w]"));
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      spans.forEach((s) => s.classList.add("on"));
-      return;
-    }
-    let raf = 0;
-    const run = () => {
-      raf = 0;
-      const line = window.innerHeight * 0.68;
-      spans.forEach((s) => s.classList.toggle("on", s.getBoundingClientRect().top < line));
-    };
-    const on = () => {
-      if (!raf) raf = requestAnimationFrame(run);
-    };
-    run();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => {
-      window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", on);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [words]);
-  return (
-    <section className="z-tag" ref={ref} aria-label={t("z.tag.1")}>
-      <p>
-        {words.map((w, i) =>
-          w === "|" ? (
-            <br key={i} />
-          ) : (
-            <span key={i} data-w className={i > words.indexOf("|") ? "sub" : ""}>
-              {w}{" "}
-            </span>
-          ),
-        )}
-      </p>
-    </section>
-  );
-}
-
 function Plus({ className = "" }: { className?: string }) {
   return <span className={"z-plus " + className} aria-hidden />;
 }
@@ -285,7 +237,7 @@ function SourceArt() {
       </g>
       <path d="M80 138h84" fill="none" stroke="#5b8dff" strokeOpacity="0.75" strokeWidth="1.4" />
       <path d="M164 138C200 138 196 96 226 92" fill="none" stroke="#5b8dff" strokeOpacity="0.5" strokeWidth="1.2" strokeDasharray="4 5" />
-      <g fill="#0b0b0f" stroke="#f5b84a" strokeOpacity="0.7" strokeWidth="1.3">
+      <g fill="#0b0b0f" stroke="#4566d6" strokeOpacity="0.7" strokeWidth="1.3">
         <circle cx="246" cy="86" r="24" />
         <path d="m236 86 7 7 13-14" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </g>
@@ -303,9 +255,9 @@ function GrowthArt() {
         <rect x="108" y="98" width="40" height="62" rx="6" />
         <rect x="164" y="76" width="40" height="84" rx="6" />
       </g>
-      <rect x="220" y="46" width="40" height="114" rx="6" fill="none" stroke="#f5b84a" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="4 5" />
+      <rect x="220" y="46" width="40" height="114" rx="6" fill="none" stroke="#4566d6" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="4 5" />
       <path d="M72 108 128 82 184 60 240 30" fill="none" stroke="#fff" strokeOpacity="0.3" strokeWidth="1.2" />
-      <circle cx="240" cy="30" r="4" fill="#f5b84a" />
+      <circle cx="240" cy="30" r="4" fill="#4566d6" />
     </svg>
   );
 }
@@ -410,7 +362,6 @@ export function Welcome() {
         <section className="hx" id="top">
           <HeroLines target="#tour" />
           <div className="hr">
-            <p className="g-pill"><span className="g-av">{["lichess", "devpost", "codeforces", "python", "nasa"].map((id) => <i key={id}><Logo id={id} size={20} /></i>)}</span> <span>{t("hr.pill")}</span></p>
             <h1>
               <span style={{ display: "block" }}>{t("z.h1a")}</span><span className="b" style={{ display: "block" }}>{t("z.h1m")}</span><span className="b" style={{ display: "block" }}>{t("z.h1b")}</span>
             </h1>
@@ -449,7 +400,6 @@ export function Welcome() {
         </section>
 
       <Steps />
-        <Tagline />
         <Features />
 
         <Faq />

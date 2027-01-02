@@ -58,7 +58,7 @@ export function createLock(
   scene.add(lock);
   const black = new THREE.MeshPhysicalMaterial({ color: 0x0c0c10, metalness: 0.5, roughness: 0.46, clearcoat: 0.6, clearcoatRoughness: 0.3 });
   const steel = new THREE.MeshPhysicalMaterial({ color: 0x8b8e98, metalness: 1, roughness: 0.28 });
-  const gold = new THREE.MeshStandardMaterial({ color: 0xf5b84a, metalness: 0.8, roughness: 0.3, emissive: 0x7a4a00, emissiveIntensity: 0.6 });
+  const gold = new THREE.MeshStandardMaterial({ color: 0x4566d6, metalness: 0.8, roughness: 0.3, emissive: 0x7a4a00, emissiveIntensity: 0.6 });
 
   const total = rings.reduce((a, r) => a + r.width, 0) + GAP * (rings.length - 1);
   const cyl = (r: number, h: number, mat: THREE.Material, x: number) => {

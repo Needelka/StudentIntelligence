@@ -237,12 +237,15 @@ export function Demo() {
           <i />
           <span>{t("z.d.win")}</span>
         </div>
+        <div className="dm-app" aria-hidden>
+          <p>
+            <BrandMark />
+            Student<em>Rise</em>
+          </p>
+          <u />
+        </div>
         <div className={"dm-body" + (scrolling ? " scrolling" : "")} aria-hidden>
           <aside className="dm-side">
-            <p className="dm-brand">
-              <BrandMark />
-              <span>StudentRise</span>
-            </p>
             {SIDE.map((x, i) => (
               <p key={x} className={SIDE_ON[stage] === i ? "on" : ""}>
                 {t(x)}
@@ -257,7 +260,7 @@ export function Demo() {
                   <p className="dm-l">{t("z.d.grade")}</p>
                   <div className="dm-row" data-t="grade">
                     {[8, 9, 10, 11].map((g) => (
-                      <span key={g} className={"dm-chip" + (g === 6 && k >= 1 ? " on" : "")}>
+                      <span key={g} className={"dm-chip" + (g === 10 && k >= 1 ? " on" : "")}>
                         {g}
                       </span>
                     ))}

@@ -14,7 +14,7 @@ export function Stage({ text, extra = 0 }: { text: string; extra?: number }) {
     const g = cv?.getContext("2d");
     if (!cv || !g) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const P = Array.from({ length: 2300 }, (_, i) => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: 0, vy: 0, tx: 0, ty: 0, c: ["#e8ebff", "#aab2ff", "#ffd35a", "#262a9e", "#f5f7fc", "#6f7dff"][i % 6], r: Math.random() * 1.8 + 0.8, on: false }));
+    const P = Array.from({ length: 2300 }, (_, i) => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: 0, vy: 0, tx: 0, ty: 0, c: ["#e8ebff", "#4566d6", "#4566d6", "#262a9e", "#f5f7fc", "#6f7dff"][i % 6], r: Math.random() * 1.8 + 0.8, on: false }));
     let raf = 0;
     aim.current = () => {
       const w = (cv.width = cv.clientWidth);
@@ -76,7 +76,7 @@ export function Stage({ text, extra = 0 }: { text: string; extra?: number }) {
           const edge = (k * 2 * 0.382 * Math.sin(0.9425)) / Math.sin(0.9425 + Math.abs(ang - 0.6283 < 0 ? 0.6283 - ang : ang - 0.6283) * 0 + (ang < 0.6283 ? 0.6283 - ang : ang - 0.6283));
           const tip = Math.abs(ang - 0.6283) / 0.6283;
           if (Math.hypot(a, b) > Math.max(edge * 0.6, k * 2 * (0.4 + 0.6 * tip * tip))) continue;
-          g.fillStyle = ["#e8ebff", "#aab2ff", "#ffd35a"][Math.floor(Math.abs(a / 4 + (b / 4) * 2)) % 3]!;
+          g.fillStyle = ["#e8ebff", "#4566d6", "#4566d6"][Math.floor(Math.abs(a / 4 + (b / 4) * 2)) % 3]!;
           g.beginPath();
           g.arc(x + a, y + b, 1.6, 0, 6.283);
           g.fill();
