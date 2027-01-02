@@ -4,7 +4,7 @@
 .d .op button{cursor:pointer}
 .d .op-miss{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:24px}
 .d .op-miss h2{margin:0 8px 0 0}
-.d .op-miss button{padding:10px 18px;border:1px dashed #4566d6;border-radius:999px;background:none}
+.d .op-miss button{padding:10px 18px;border:1px dashed #5579dd;border-radius:999px;background:none}
 .d .op-cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start}
 .d .op-cols > section{min-width:0;padding:24px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface)}
 .d .op header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
@@ -35,6 +35,6 @@
 .d .op .op-h{margin:20px 0 8px}
 .d .op-exam{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line-strong)}
 .d .op-exam a{color:inherit;font-size:13px}
-.d .op-exam em{grid-column:1;font-size:12px;font-style:normal;color:#4566d6}
+.d .op-exam em{grid-column:1;font-size:12px;font-style:normal;color:#5579dd}
 .d .op-exam button{grid-column:3;grid-row:1;border:0;background:none;font-size:20px;opacity:.5}
 .d .op-cols > section > .op-form,.d .op-cols > section > .op-add{margin-bottom:12px}

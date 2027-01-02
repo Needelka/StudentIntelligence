@@ -2,7 +2,7 @@
 .flow { position: relative; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: #060a1f; color: #f5f7fc; font-family: var(--display); text-align: left; }
 .f-stage { position: absolute; inset: 0; width: 100%; height: 100%; }
 .flow header { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 48px; }
-.flow header i { font-style: normal; color: #4566d6; }
+.flow header i { font-style: normal; color: #5579dd; }
 .flow ol { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .flow ol li { width: 48px; height: 2px; background: #2a3878; }
 .flow ol li.on { background: #e8ebff; }
@@ -55,14 +55,14 @@
 /* interests: a picture and one word */
 .f-icons { display: grid; grid-template-columns: repeat(5, minmax(0, 118px)); gap: 10px; width: 100%; }
 .flow .f-icons button { position: relative; display: grid; justify-items: center; gap: 8px; padding: 14px 4px 10px; border: 2px solid #222f66; border-radius: 18px; background: rgba(17,26,69,.78); font-size: 13.5px; font-weight: 700; line-height: 1.2; transition: transform .18s, border-color .18s, background-color .18s; }
-.flow .f-icons button:hover { transform: translateY(-4px); border-color: #4566d6; }
-.flow .f-icons button[aria-pressed="true"] { border-color: #4566d6; background: #25347a; }
-.f-icons button[aria-pressed="true"]::after { content: "✓"; position: absolute; top: -7px; right: -7px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #4566d6; color: #0a1236; font-size: 13px; }
+.flow .f-icons button:hover { transform: translateY(-4px); border-color: #5579dd; }
+.flow .f-icons button[aria-pressed="true"] { border-color: #5579dd; background: #25347a; }
+.f-icons button[aria-pressed="true"]::after { content: "✓"; position: absolute; top: -7px; right: -7px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #5579dd; color: #0a1236; font-size: 13px; }
 .f-icons svg { width: 46px; height: 46px; transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
 .f-icons button[aria-pressed="true"] svg { transform: scale(1.12); }
 .f-icons span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 @media (max-width: 600px) { .f-icons { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .flow .f-icons button { padding: 10px 2px 8px; font-size: 12.5px; } .f-icons svg { width: 36px; height: 36px; } }
 @media (max-height: 800px) { .flow .f-icons button { padding: 9px 4px 7px; gap: 4px; } .f-icons svg { width: 36px; height: 36px; } }
-.flow form .f-icons button[aria-pressed="true"] { background: #2b3a8c !important; border-color: #4566d6 !important; color: #fff !important; }
+.flow form .f-icons button[aria-pressed="true"] { background: #2b3a8c !important; border-color: #5579dd !important; color: #fff !important; }
 .flow .f-nav button { white-space: nowrap; }
 @media (max-width: 600px) { .flow .f-nav button { padding-inline: 28px; } }

@@ -11,6 +11,7 @@ import { Logo } from "../x/brand";
 import { HeroLines } from "../x/HeroLines";
 import { useLine, useSeen } from "../landing/hooks";
 import { Lock } from "../landing/Lock";
+import { Bento } from "../landing/Bento";
 import { Demo } from "../landing/Demo";
 import { SiteFooter } from "../components/SiteFooter";
 
@@ -212,119 +213,9 @@ function Steps() {
   );
 }
 
-/** The three rules a student is checked against, with no programme attached. */
-function Criteria() {
-  const { t } = useI18n();
-  return (
-    <>
-      {([["z.d.age", "met"], ["z.d.grade", "met"], ["z.d.country", "unknown"]] as const).map(([k, v]) => (
-        <div key={k} className="dm-crit show">
-          <span>{t(k)}</span>
-          <em className={"c-" + v}>{t(`crit.${v}`)}</em>
-        </div>
-      ))}
-    </>
-  );
-}
-
-/** A page, its link and a check mark: thin lines only, so it stays in the background. */
-function SourceArt() {
-  return (
-    <svg className="z-art" viewBox="0 0 320 180" aria-hidden>
-      <g fill="none" stroke="#fff" strokeOpacity="0.16" strokeWidth="1.2">
-        <rect x="62" y="22" width="150" height="150" rx="10" />
-        <path d="M80 48h70M80 66h112M80 80h96M80 94h108M80 116h60" />
-      </g>
-      <path d="M80 138h84" fill="none" stroke="#5b8dff" strokeOpacity="0.75" strokeWidth="1.4" />
-      <path d="M164 138C200 138 196 96 226 92" fill="none" stroke="#5b8dff" strokeOpacity="0.5" strokeWidth="1.2" strokeDasharray="4 5" />
-      <g fill="#0b0b0f" stroke="#4566d6" strokeOpacity="0.7" strokeWidth="1.3">
-        <circle cx="246" cy="86" r="24" />
-        <path d="m236 86 7 7 13-14" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-    </svg>
-  );
-}
-
-/** Steps that rise as entries are logged; the last one is still empty. */
-function GrowthArt() {
-  return (
-    <svg className="z-art" viewBox="0 0 320 180" aria-hidden>
-      <path d="M36 160h250" stroke="#fff" strokeOpacity="0.14" strokeWidth="1.2" />
-      <g fill="#5b8dff" fillOpacity="0.07" stroke="#5b8dff" strokeOpacity="0.45" strokeWidth="1.2">
-        <rect x="52" y="124" width="40" height="36" rx="6" />
-        <rect x="108" y="98" width="40" height="62" rx="6" />
-        <rect x="164" y="76" width="40" height="84" rx="6" />
-      </g>
-      <rect x="220" y="46" width="40" height="114" rx="6" fill="none" stroke="#4566d6" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="4 5" />
-      <path d="M72 108 128 82 184 60 240 30" fill="none" stroke="#fff" strokeOpacity="0.3" strokeWidth="1.2" />
-      <circle cx="240" cy="30" r="4" fill="#4566d6" />
-    </svg>
-  );
-}
-
-function Features() {
-  const { t } = useI18n();
-  return (
-    <section className="z-sec z-feat" id="features">
-      <div className="z-wrap">
-        <div className="z-head z-head2">
-          <h2>{t("z.b.h")}</h2>
-        </div>
-        <div className="z-bento">
-          <Reveal className="z-bx wide dark">
-            <h3>{t("z.b1h")}</h3>
-            <div className="z-mini">
-              {[1, 2, 3].map((n) => (
-                <div key={n}>
-                  <b>{t(`z.g.kind${n}`)}</b>
-                  <em className="z-by">{t(`z.g.by${n}`)}</em>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal className="z-bx">
-            <h3>{t("z.b2h")}</h3>
-            <div className="z-mini light">
-              <Criteria />
-            </div>
-          </Reveal>
-          <Reveal className="z-bx">
-            <h3>{t("z.b3h")}</h3>
-            <SourceArt />
-            <p className="z-say">{t("z.g.src")}</p>
-          </Reveal>
-          <Reveal className="z-bx dark">
-            <h3>{t("z.b4h")}</h3>
-            <div className="z-chat">
-              <p className="q">{t("z.v.q")}</p>
-              <div className="a">
-                <p>{t("z.v.a")}</p>
-                <p>
-                  <b>{t("z.g.a1")}</b>
-                  <small>{t("z.g.a1s")}</small>
-                </p>
-                <p>
-                  <b>{t("z.g.a2")}</b>
-                  <small>{t("z.g.a2s")}</small>
-                </p>
-              </div>
-              <span className="in">{t("z.v.ask")}</span>
-            </div>
-          </Reveal>
-          <Reveal className="z-bx">
-            <h3>{t("z.b5h")}</h3>
-            <GrowthArt />
-            <p className="z-say">{t("z.g.grow")}</p>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Faq() {
   const { t } = useI18n();
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1);
   return (
     <section className="z-sec z-faq" id="faq">
       <div className="z-wrap z-faq-in">
@@ -334,7 +225,7 @@ function Faq() {
           <b>{t("z.f.h2")}</b>
         </h2>
         <ul>
-          {[1, 2, 3, 7].map((q, i) => (
+          {[1, 7, 4, 2, 3, 8, 9, 11, 12].map((q, i) => (
             <li key={q} className={open === i ? "open" : ""}>
               <button aria-expanded={open === i} aria-controls={`fa-${q}`} onClick={() => setOpen(open === i ? -1 : i)}>
                 <span>{t(`z.f.q${q}`)}</span>
@@ -362,6 +253,7 @@ export function Welcome() {
         <section className="hx" id="top">
           <HeroLines target="#tour" />
           <div className="hr">
+            <p className="g-pill"><span className="g-av">{["lichess", "devpost", "codeforces", "python", "nasa"].map((id) => <i key={id}><Logo id={id} size={20} /></i>)}</span> <span>{t("hr.pill")}</span></p>
             <h1>
               <span style={{ display: "block" }}>{t("z.h1a")}</span><span className="b" style={{ display: "block" }}>{t("z.h1m")}</span><span className="b" style={{ display: "block" }}>{t("z.h1b")}</span>
             </h1>
@@ -400,7 +292,7 @@ export function Welcome() {
         </section>
 
       <Steps />
-        <Features />
+        <Bento />
 
         <Faq />
 
@@ -408,9 +300,6 @@ export function Welcome() {
           <h2>{t("z.fin.h")}</h2>
           <p className="fin-sub">{t("z.fin.sub")}</p>
           <Lock />
-          <Link to="/signup" className="btn z-go btn-lg">
-            {t("z.cta")}
-          </Link>
         </section>
 
         <Partners />

@@ -21,7 +21,7 @@ const SHORT: Record<string, [en: string, ru: string, uz: string]> = {
   languages: ["Languages", "Языки", "Tillar"],
 };
 
-const B = "#4566d6", Y = "#4566d6", W = "#f5f7fc";
+const B = "#5579dd", Y = "#5579dd", W = "#f5f7fc";
 const line = { fill: "none", strokeWidth: 2.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
 const ART: Record<string, ReactNode> = {

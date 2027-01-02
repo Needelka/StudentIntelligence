@@ -1,3 +1,4 @@
+import { PICK_KEY } from "../landing/Lock";
 import { Orb } from "../x/Orb";
 import { Stage } from "../x/Stage";
 import { InterestPick } from "../x/InterestPick";
@@ -45,6 +46,16 @@ export function validateBirth(iso: string, t: (k: string) => string): string | n
 // only what the first results need; the rest is asked later, by Ustoz or on the profile page
 const STEPS = ["x.q2", "x.q3", "x.q4", "x.q5"] as const;
 
+/** Grade and country chosen on the home page before signing up. */
+function picked(): { grade: string; country: string } {
+  try {
+    const v = JSON.parse(localStorage.getItem(PICK_KEY) ?? "{}") as { grade?: number; country?: string };
+    return { grade: v.grade ? String(v.grade) : "", country: v.country ?? "" };
+  } catch {
+    return { grade: "", country: "" };
+  }
+}
+
 export function Onboarding() {
   const { t, lang } = useI18n();
   const { profile, setProfile } = useSession();
@@ -57,8 +68,8 @@ export function Onboarding() {
   const [error, setError] = useState<Error | null>(null);
 
   const [birth, setBirth] = useState(p.birthDate ?? "");
-  const [country, setCountry] = useState(p.country ?? "");
-  const [grade, setGrade] = useState(p.grade ? String(p.grade) : "");
+  const [country, setCountry] = useState(p.country ?? picked().country);
+  const [grade, setGrade] = useState(p.grade ? String(p.grade) : picked().grade);
   const [gradYear, setGradYear] = useState<number | null>(p.graduationYear ?? null);
   const [interests, setInterests] = useState<Interest[]>(p.interests);
   const [consent, setConsent] = useState(false);

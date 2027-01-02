@@ -21,7 +21,7 @@ export function Climb({ done, now, view, pick, label }: { done: boolean[]; now: 
       <defs>
         <radialGradient id="d-ball" cx="35%" cy="30%" r="70%">
           <stop offset="0" stopColor="#fff6d5" />
-          <stop offset=".55" stopColor="#4566d6" />
+          <stop offset=".55" stopColor="#5579dd" />
           <stop offset="1" stopColor="#b9861a" />
         </radialGradient>
       </defs>
